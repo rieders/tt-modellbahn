@@ -1,0 +1,124 @@
+# Alle Einzeldateien für die beiden DFPlayer (gleicher SD-Inhalt auf beiden Karten).
+#
+# Jeder Eintrag ist eine Gruppe mit einer oder mehreren Varianten. Varianten einer
+# Gruppe bekommen fortlaufende Nummern im selben SD-Ordner – die Firmware wählt
+# daraus zufällig. kanal = empfohlener Kanal: A (Lautsprecher bei der Schmiede),
+# B (Bahnhof), AB (beide).
+#
+# Quellen:  sprache: "<Text>", stimme: <name>, effekt: lautsprecher|werkstatt
+#           synth: <erzeuger aus klangsynthese.py>, seed: <zahl>, weitere Parameter
+
+stimmen:
+  ansager: { modell: de_DE-thorsten-medium, length_scale: 1.05, tonhoehe: 1.0 }
+  schmied: { modell: de_DE-thorsten-medium, length_scale: 0.78, tonhoehe: 0.80, noise_scale: 0.75 }
+
+ordner:            # DFPlayer-Ordnernummer → Name
+  1: durchsage
+  2: schmied
+  3: voegel
+  4: feuer
+
+gruppen:
+  # ---------------------------------------------------------------- Durchsagen (B)
+  - id: gong
+    ordner: durchsage
+    kanal: B
+    varianten:
+      - { synth: gong }
+  - id: ansage_einfahrt
+    ordner: durchsage
+    kanal: B
+    varianten:
+      - { sprache: "Gleis eins. Einfahrt Regionalbahn nach Lindenau. Vorsicht bei der Einfahrt.", stimme: ansager, effekt: lautsprecher }
+  - id: ansage_verspaetung
+    ordner: durchsage
+    kanal: B
+    varianten:
+      - { sprache: "Information zu Regionalexpress 4711 nach Bergheim, planmäßige Abfahrt 14 Uhr 12. Dieser Zug fährt heute circa zehn Minuten später. Grund dafür ist eine Störung im Betriebsablauf.", stimme: ansager, effekt: lautsprecher }
+  - id: ansage_durchfahrt
+    ordner: durchsage
+    kanal: B
+    varianten:
+      - { sprache: "Achtung am Gleis zwei. Ein Zug fährt durch. Bitte Vorsicht und zurückbleiben.", stimme: ansager, effekt: lautsprecher }
+  - id: ansage_zurueckbleiben
+    ordner: durchsage
+    kanal: B
+    varianten:
+      - { sprache: "Bitte zurückbleiben!", stimme: ansager, effekt: lautsprecher }
+
+  # ---------------------------------------------------------------- Schmied (A)
+  - id: hammer_serie
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { synth: hammer_serie, seed: 1 }
+      - { synth: hammer_serie, seed: 2 }
+      - { synth: hammer_serie, seed: 3 }
+  - id: hammer_einzel
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { synth: hammer_einzel, seed: 1 }
+      - { synth: hammer_einzel, seed: 2 }
+  - id: fehlschlag
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { synth: fehlschlag, seed: 1 }
+      - { synth: fehlschlag, seed: 2 }
+  - id: ausruf_fehlschlag
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { sprache: "Autsch! Mein Daumen!", stimme: schmied, effekt: werkstatt }
+      - { sprache: "Au! Verflixt und zugenäht!", stimme: schmied, effekt: werkstatt }
+      - { sprache: "Himmeldonnerwetter nochmal!", stimme: schmied, effekt: werkstatt }
+  - id: hammer_faellt
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { synth: hammer_faellt, seed: 1 }
+      - { synth: hammer_faellt, seed: 2 }
+  - id: feierabend
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { sprache: "So. Jetzt ist Feierabend!", stimme: schmied, effekt: werkstatt }
+      - { sprache: "Mir reicht's. Feierabend für heute!", stimme: schmied, effekt: werkstatt }
+  - id: tuer
+    ordner: schmied
+    kanal: A
+    varianten:
+      - { synth: tuer, seed: 1, knarren: 1.3 }
+      - { synth: tuer, seed: 2, knarren: 0.9 }
+
+  # ---------------------------------------------------------------- Vögel (A und B)
+  - id: vogel
+    ordner: voegel
+    kanal: AB
+    varianten:
+      - { synth: vogel, art: kuckuck,     seed: 1, name: kuckuck }
+      - { synth: vogel, art: kuckuck,     seed: 2, name: kuckuck }
+      - { synth: vogel, art: kohlmeise,   seed: 1, name: kohlmeise }
+      - { synth: vogel, art: kohlmeise,   seed: 2, name: kohlmeise }
+      - { synth: vogel, art: amsel,       seed: 1, name: amsel }
+      - { synth: vogel, art: amsel,       seed: 2, name: amsel }
+      - { synth: vogel, art: buchfink,    seed: 1, name: buchfink }
+      - { synth: vogel, art: buchfink,    seed: 2, name: buchfink }
+      - { synth: vogel, art: spatz,       seed: 1, name: spatz }
+      - { synth: vogel, art: spatz,       seed: 2, name: spatz }
+      - { synth: vogel, art: ringeltaube, seed: 1, name: ringeltaube }
+      - { synth: vogel, art: buntspecht,  seed: 1, name: buntspecht }
+      - { synth: vogel, art: rotkehlchen, seed: 1, name: rotkehlchen }
+
+  # ---------------------------------------------------------------- Feuer der Esse (A)
+  - id: feuer
+    ordner: feuer
+    kanal: A
+    varianten:
+      - { synth: feuer, seed: 1, dauer: 4.0 }
+      - { synth: feuer, seed: 2, dauer: 5.5 }
+      - { synth: feuer, seed: 3, dauer: 3.0 }
+      - { synth: feuer, seed: 4, dauer: 4.5 }
+      - { synth: feuer, seed: 5, dauer: 6.0 }
+      - { synth: feuer, seed: 6, dauer: 3.5 }

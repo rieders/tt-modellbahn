@@ -1,0 +1,8 @@
+# Virtuelle Python-Umgebung (lokal, nicht einchecken)
+.venv/
+__pycache__/
+
+# Heruntergeladene Stimmen (~60 MB) und erzeugte Ausgabe
+# (ausgabe/firmware/*.h gehört ins private Firmware-Repo, nicht hierher)
+.cache/
+ausgabe/

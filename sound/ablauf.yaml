@@ -1,0 +1,76 @@
+# Ablaufpläne, Hintergrund-Szenen und Vorrang für die beiden DFPlayer-Kanäle A und B.
+#
+# Zeiten in Ablaufplänen (t, ms) meinen den hörbaren Beginn relativ zum Start des
+# Ablaufs. Die Firmware schickt den Play-Befehl zur Zeit t; der DFPlayer startet
+# 100–300 ms später. Lichtereignisse werden deshalb in ablauf.h um
+# licht_vorhalt_ms verschoben, damit sie zum hörbaren Klang passen.
+#
+# Ein Ablauf belegt seine Kanäle für seine ganze Dauer. Ein Ablauf mit höherem
+# Vorrang nimmt einem niedrigeren nur die Kanäle weg, die er selbst braucht –
+# der andere Kanal spielt weiter.
+
+dfplayer:
+  startverzoegerung_ms: [100, 300]
+  licht_vorhalt_ms: 200
+
+vorrang:          # höhere Zahl gewinnt
+  durchsage: 3
+  gag: 2
+  hintergrund: 1
+
+zustaende: [esse, licht]          # Lichtereignisse heißen <zustand>_an / <zustand>_aus
+zustand_start: { esse: an, licht: an }
+
+ablaeufe:
+  schmied_gag:
+    vorrang: gag
+    schritte:
+      - { t: 0,     kanal: A, gruppe: hammer_serie }
+      - { t: 3600,  kanal: A, gruppe: hammer_serie }
+      - { t: 7150,  kanal: A, gruppe: fehlschlag }
+      - { t: 7850,  kanal: A, gruppe: hammer_faellt }
+      - { t: 8950,  kanal: A, gruppe: ausruf_fehlschlag }
+      - { t: 11600, kanal: A, gruppe: feierabend }   # kurze Kunstpause davor
+      - { t: 14100, licht: esse_aus }
+      - { t: 15100, licht: licht_aus }
+      - { t: 15600, kanal: A, gruppe: tuer }
+
+  durchsage_einfahrt:
+    vorrang: durchsage
+    schritte:
+      - { t: 0,    kanal: B, gruppe: gong }
+      - { t: 3250, kanal: B, gruppe: ansage_einfahrt }
+  durchsage_verspaetung:
+    vorrang: durchsage
+    schritte:
+      - { t: 0,    kanal: B, gruppe: gong }
+      - { t: 3250, kanal: B, gruppe: ansage_verspaetung }
+  durchsage_durchfahrt:
+    vorrang: durchsage
+    schritte:
+      - { t: 0,    kanal: B, gruppe: gong }
+      - { t: 3250, kanal: B, gruppe: ansage_durchfahrt }
+  durchsage_zurueckbleiben:
+    vorrang: durchsage
+    schritte:
+      - { t: 0,    kanal: B, gruppe: ansage_zurueckbleiben }
+
+szenen:           # Hintergrund, laufen dauerhaft mit Vorrang "hintergrund"
+  voegel:
+    gruppe: vogel
+    kanaele: [A, B]               # zufällig auf einem freien Kanal
+    pause_ms: [3000, 20000]
+    lautstaerke_prozent: [45, 90]
+  feuer:
+    gruppe: feuer
+    kanaele: [A]
+    pause_ms: [300, 3000]
+    lautstaerke_prozent: [55, 80]
+    bedingung: esse_an
+
+vorschau:         # nur für die Probehör-Datei am PC
+  dauer_s: 120
+  seed: 42
+  ereignisse:
+    - { t_s: 40, ablauf: schmied_gag }
+    - { t_s: 95, ablauf: durchsage_durchfahrt }
