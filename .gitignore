@@ -1,0 +1,46 @@
+# --- Zugangsdaten / Geheimnisse ---
+.env
+*.env
+secrets.*
+*secret*
+*password*
+*passwort*
+credentials*
+*.key
+*.pem
+*.p12
+
+# --- Rocrail: Laufzeit- und Konfigurationsdateien mit möglichen Zugangsdaten ---
+# Nur bereinigte Vorlagen (*.example.xml) einchecken
+rocrail/**/rocrail.ini
+rocrail/**/rocview.ini
+rocrail/**/*.ini
+rocrail/**/*.log
+rocrail/**/*.trc
+rocrail/**/backup/
+!rocrail/**/*.example.*
+
+# --- Firmware gehört NICHT in dieses Repo (siehe privates Repo) ---
+*.ino
+*.cpp
+*.c
+*.hex
+*.elf
+*.bin
+platformio.ini
+.pio/
+
+# --- KiCad ---
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
+
+# --- System / Editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.tmp
+*.bak
