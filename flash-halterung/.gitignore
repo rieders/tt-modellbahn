@@ -1,0 +1,4 @@
+# STL-Dateien erst committen, wenn die Maße vom echten Wagendecoder-Layout stammen.
+# Ausnahme: Lochprobe (unabhängig vom Layout).
+*.stl
+!gehaeuse/flash_halterung_lochprobe.stl

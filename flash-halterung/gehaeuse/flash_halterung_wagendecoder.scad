@@ -1,0 +1,368 @@
+// =====================================================================
+// Flash-Halterung für den Wagendecoder (TT-Modellbahn)
+// =====================================================================
+// Parametrische Programmier-/Testhalterung („Nadelbett“):
+//  - Basis mit Fach für die Platine und 2 Passstiften
+//  - Pogo-Pins (P75) von unten auf 2 Gleispads + 3 UPDI-Pads
+//  - Klappdeckel mit Scharnier (Stift aus 1,75-mm-Filament), drückt die
+//    Platine auf die Pins; Magnete halten ihn geschlossen
+//  - 4 Test-LEDs (3 mm) vorn, Kabelausgang hinten zum Programmierpult
+//  - Bodenplatte (M2-Schrauben) mit Kabelbinder-Zugentlastung
+//
+// Alle Platinenmaße, Passlöcher und Padpositionen kommen aus dem
+// Wagendecoder-Layout (zentrale Datei, siehe unten). Ändert sich das
+// Layout, passt sich die Halterung automatisch an.
+//
+// Koordinaten: x = Platinenlänge (links→rechts), y = von vorn (LEDs)
+// nach hinten (Scharnier), z nach oben. Einheiten mm.
+// Druckbett max. 220 × 220 mm.
+// =====================================================================
+
+include <../../wagendecoder/hardware/wagendecoder_mass.scad>
+
+/* [Ausgabe] */
+// Welches Teil? zusammenbau = Vorschau, druckplatte = alle Druckteile
+teil = "zusammenbau"; // [zusammenbau, druckplatte, basis, deckel, boden, lochprobe]
+// Deckelwinkel in der Vorschau (0 = zu)
+deckel_winkel = 0; // [0:5:110]
+
+/* [Pogo-Pins P75] */
+// Gesamtlänge P75 (Datenblatt prüfen)
+pogo_laenge     = 16.5;
+// Bohrung: P75 direkt eingepresst ca. 1,0–1,1 (Lochprobe drucken!); mit Hülse R75 ca. 1,7
+pogo_bohrung    = 1.1;
+// Überstand der Spitze über den Fachboden = genutzter Federweg (P75: ca. 2/3 des Hubs)
+pogo_ueberstand = 1.5;
+// Freies Ende unten zum Anlöten
+pogo_schwanz    = 4.0;
+
+/* [Basis] */
+wand         = 2.0;
+// Deckenstärke der Basis (Fachboden liegt darin)
+deck_t       = 4.0;
+// Rand links/rechts neben der Platine (Platz für Magnete)
+rand_x       = 11.0;
+// Rand vor/hinter der Platine unter dem Deckel
+rand_y       = 6.0;
+// Tiefe des LED-Streifens vorn
+led_streifen = 13.0;
+// Spiel der Platine im Fach (je Seite)
+spiel        = 0.15;
+// Freiraum unter den Pin-Enden für Kabel
+kabel_raum   = 3.0;
+
+/* [Passstifte] */
+passstift_spiel = 0.1;   // Radius-Untermaß gegenüber Passloch
+passstift_ueber = 1.0;   // Überstand über Platinenoberseite
+
+/* [Deckel und Scharnier] */
+deckel_d         = 6.0;
+scharnier_spalt  = 0.4;
+// Bohrung für Scharnierstift (1,75-mm-Filament)
+scharnier_stift  = 1.9;
+// Breite der beiden Scharnierlaschen der Basis
+lasche_b         = 10.0;
+
+/* [Magnete] */
+magnet_d     = 5.0;
+magnet_h     = 2.0;
+magnet_spiel = 0.2;
+
+/* [LEDs] */
+led_d        = 3.0;
+led_kragen_d = 3.9;
+led_abstand  = 10.0;
+led_texte    = ["1", "2", "3", "4"];
+
+/* [Kabel und Boden] */
+kabel_d        = 6.0;
+boden_d        = 2.0;
+dom            = 6.0;    // Schraubdom (quadratisch)
+schraube_kern  = 1.6;    // M2 in Kunststoff
+schraube_d     = 2.4;    // Durchgang M2
+schraube_kopf  = 4.2;    // Senkkopf M2
+
+/* [Sonstiges] */
+beschriftung = true;
+$fn = 48;
+
+// ---------------------------------------------------------------------
+// Abgeleitete Maße
+// ---------------------------------------------------------------------
+pogo_fuehrung = pogo_laenge - pogo_ueberstand - pogo_schwanz;
+
+L        = platine_l + 2 * rand_x;              // Breite (x)
+deckel_y0 = led_streifen;                       // Deckelvorderkante
+deckel_t = platine_b + 2 * rand_y;              // Tiefe der Deckelzone
+r        = deckel_d / 2;                        // Scharnierradius
+achse_y  = deckel_y0 + deckel_t + r + scharnier_spalt;
+T        = achse_y + r;                         // Tiefe (y)
+H        = platine_d + pogo_fuehrung + pogo_schwanz + kabel_raum; // Höhe Basis
+achse_z  = H + r;
+
+z_fach   = H - platine_d;                       // Fachboden
+z_block  = z_fach - pogo_fuehrung;              // Unterkante Pin-Führung
+z_decke  = H - deck_t;                          // Unterseite Decke
+
+bx0 = rand_x;                                   // Platinenecke in der Halterung
+by0 = deckel_y0 + rand_y;
+
+magnet_y = deckel_y0 + magnet_d / 2 + 2;
+magnet_x = [rand_x / 2, L - rand_x / 2];
+
+dome_pos = [
+    [wand + dom / 2,     wand + dom / 2],
+    [L - wand - dom / 2, wand + dom / 2],
+    [wand + dom / 2,     T - wand - dom / 2],
+    [L - wand - dom / 2, T - wand - dom / 2],
+];
+
+alle_pads = concat(pads_gleis, pads_updi);
+
+// Layout-Koordinaten -> Draufsicht in der Halterung. Liegen die Pads auf
+// der Oberseite, wird die Platine um die Längsachse gewendet (y gespiegelt).
+function tp(p) = pads_unten ? [p[0], p[1]] : [p[0], platine_b - p[1]];
+function tr(q) = pads_unten ? q : [q[0], platine_b - q[1] - q[3], q[2], q[3], q[4]];
+function led_x(i) = L / 2 + (i - (len(led_texte) - 1) / 2) * led_abstand;
+
+// ---------------------------------------------------------------------
+// Plausibilitätsprüfungen
+// ---------------------------------------------------------------------
+assert(pogo_fuehrung >= 4, "Pin-Führung zu kurz: pogo_laenge/ueberstand/schwanz prüfen");
+assert(deck_t > platine_d + 1, "deck_t zu klein für das Platinenfach");
+assert(magnet_h + magnet_spiel < deck_t - 1, "Magnet zu hoch für deck_t");
+assert(L <= 220 && T <= 220, "Teil größer als Druckbett");
+for (p = concat(alle_pads, passloecher))
+    assert(p[0] > 0 && p[0] < platine_l && p[1] > 0 && p[1] < platine_b,
+           str("Pad/Passloch außerhalb der Platine: ", p));
+
+echo(str("Flash-Halterung Wagendecoder ", wd_rev, ": Basis ", L, " × ", T, " × ", H,
+         " mm, Deckel ", deckel_d, " mm, Pin-Führung ", pogo_fuehrung, " mm"));
+
+// ---------------------------------------------------------------------
+// Basis
+// ---------------------------------------------------------------------
+module pogo_block() {
+    // Pin-Führung unter dem Fach, Flanken 45° -> stützenfrei druckbar
+    d_unten = pogo_bohrung + 4;
+    hoehe = z_decke - z_block + 0.01;
+    intersection() {
+        hull() for (p = alle_pads) {
+            q = tp(p);
+            translate([bx0 + q[0], by0 + q[1], z_block])
+                cylinder(d1 = d_unten, d2 = d_unten + 2 * hoehe, h = hoehe);
+        }
+        translate([wand, wand, 0]) cube([L - 2 * wand, T - 2 * wand, H]);
+    }
+}
+
+module scharnierlasche(x0) {
+    translate([x0, 0, 0]) hull() {
+        translate([0, achse_y - r, H - 0.01]) cube([lasche_b, 2 * r, 0.01]);
+        translate([0, achse_y, achse_z]) rotate([0, 90, 0]) cylinder(r = r, h = lasche_b);
+    }
+}
+
+module basis() {
+    difference() {
+        union() {
+            difference() {
+                cube([L, T, H]);
+                translate([wand, wand, -1]) cube([L - 2 * wand, T - 2 * wand, z_decke + 1]);
+            }
+            pogo_block();
+            for (d = dome_pos)
+                translate([d[0] - dom / 2, d[1] - dom / 2, 0]) cube([dom, dom, z_decke + 0.01]);
+            scharnierlasche(0);
+            scharnierlasche(L - lasche_b);
+        }
+
+        // Platinenfach mit Eckfreistichen
+        translate([bx0 - spiel, by0 - spiel, z_fach])
+            cube([platine_l + 2 * spiel, platine_b + 2 * spiel, platine_d + 1]);
+        for (cx = [bx0 - spiel, bx0 + platine_l + spiel], cy = [by0 - spiel, by0 + platine_b + spiel])
+            translate([cx, cy, z_fach]) cylinder(d = 1.0, h = platine_d + 1, $fn = 16);
+
+        // Freiraum für Bauteile auf der Padseite
+        for (q0 = bauteile_padseite) {
+            q = tr(q0);
+            translate([bx0 + q[0] - 0.3, by0 + q[1] - 0.3, z_fach - q[4] - 0.3])
+                cube([q[2] + 0.6, q[3] + 0.6, q[4] + 1]);
+        }
+
+        // Pogo-Bohrungen
+        for (p = alle_pads) {
+            q = tp(p);
+            translate([bx0 + q[0], by0 + q[1], -1]) cylinder(d = pogo_bohrung, h = H + 2, $fn = 24);
+        }
+
+        // Magnete
+        for (x = magnet_x)
+            translate([x, magnet_y, H - magnet_h - magnet_spiel])
+                cylinder(d = magnet_d + magnet_spiel, h = magnet_h + magnet_spiel + 1);
+
+        // LEDs: Durchgang oben, Senkung für den Kragen von innen
+        for (i = [0 : len(led_texte) - 1]) {
+            translate([led_x(i), led_streifen * 0.6, -1]) cylinder(d = led_d + 0.2, h = H + 2);
+            translate([led_x(i), led_streifen * 0.6, z_decke - 1])
+                cylinder(d = led_kragen_d + 0.3, h = deck_t - 1.2 + 1);
+        }
+
+        // Beschriftung der LEDs
+        if (beschriftung)
+            for (i = [0 : len(led_texte) - 1])
+                translate([led_x(i), 1.8, H - 0.5]) linear_extrude(1)
+                    text(led_texte[i], size = 2.5, halign = "center",
+                         font = "Liberation Sans:style=Bold");
+
+        // Griffmulde unter der Deckelvorderkante
+        translate([L / 2, deckel_y0, H - 2]) cylinder(r = 4, h = 3);
+
+        // Scharnierstift
+        translate([-1, achse_y, achse_z]) rotate([0, 90, 0]) cylinder(d = scharnier_stift, h = L + 2);
+
+        // Kabelausgang hinten, nach unten offen (Boden klemmt das Kabel)
+        translate([L / 2, T - wand - 1, 0]) {
+            translate([-kabel_d / 2, 0, -1]) cube([kabel_d, wand + 2, kabel_d / 2 + 1]);
+            translate([0, 0, kabel_d / 2]) rotate([-90, 0, 0]) cylinder(d = kabel_d, h = wand + 2);
+        }
+
+        // Kernlöcher M2 in den Domen
+        for (d = dome_pos)
+            translate([d[0], d[1], -1]) cylinder(d = schraube_kern, h = z_decke - 1, $fn = 16);
+    }
+
+    // Passstifte (oben angefast)
+    for (h = passloecher) {
+        q = tp(h);
+        ds = h[2] - 2 * passstift_spiel;
+        translate([bx0 + q[0], by0 + q[1], z_fach - 0.01]) {
+            cylinder(d = ds, h = platine_d + passstift_ueber - 0.4 + 0.01, $fn = 24);
+            translate([0, 0, platine_d + passstift_ueber - 0.4])
+                cylinder(d1 = ds, d2 = ds - 0.4, h = 0.4, $fn = 24);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Deckel (in geschlossener Lage modelliert)
+// ---------------------------------------------------------------------
+module deckel() {
+    knoechel_x0 = lasche_b + scharnier_spalt;
+    difference() {
+        union() {
+            difference() {
+                translate([0, deckel_y0, H]) cube([L, achse_y - deckel_y0, deckel_d]);
+                // Aussparung für die Scharnierlaschen der Basis
+                for (x0 = [-1, L - lasche_b - scharnier_spalt])
+                    translate([x0, achse_y - r - scharnier_spalt, H - 1])
+                        cube([lasche_b + scharnier_spalt + 1, 2 * r + scharnier_spalt + 2, deckel_d + 2]);
+            }
+            translate([knoechel_x0, achse_y, achse_z]) rotate([0, 90, 0])
+                cylinder(r = r, h = L - 2 * knoechel_x0);
+        }
+
+        translate([-1, achse_y, achse_z]) rotate([0, 90, 0]) cylinder(d = scharnier_stift, h = L + 2);
+
+        // Freiraum für Bauteile auf der Gegenseite (Rest drückt die Platine flach)
+        for (q0 = bauteile_gegenseite) {
+            q = tr(q0);
+            translate([bx0 + q[0] - 0.3, by0 + q[1] - 0.3, H - 1])
+                cube([q[2] + 0.6, q[3] + 0.6, q[4] + 0.3 + 1]);
+        }
+
+        // Freiraum für die Passstifte
+        for (h = passloecher) {
+            q = tp(h);
+            translate([bx0 + q[0], by0 + q[1], H - 1])
+                cylinder(d = h[2] + 0.6, h = passstift_ueber + 0.5 + 1, $fn = 24);
+        }
+
+        // Magnete
+        for (x = magnet_x)
+            translate([x, magnet_y, H - 1])
+                cylinder(d = magnet_d + magnet_spiel, h = magnet_h + magnet_spiel + 1);
+
+        if (beschriftung)
+            translate([L / 2, by0 + platine_b / 2, H + deckel_d - 0.5]) linear_extrude(1)
+                text("WAGENDECODER", size = 3.5, halign = "center", valign = "center",
+                     font = "Liberation Sans:style=Bold");
+    }
+}
+
+// ---------------------------------------------------------------------
+// Bodenplatte
+// ---------------------------------------------------------------------
+module boden() {
+    difference() {
+        cube([L, T, boden_d]);
+        for (d = dome_pos) {
+            translate([d[0], d[1], -1]) cylinder(d = schraube_d, h = boden_d + 2, $fn = 16);
+            translate([d[0], d[1], -0.01])
+                cylinder(d1 = schraube_kopf, d2 = schraube_d, h = (schraube_kopf - schraube_d) / 2, $fn = 24);
+        }
+        // Schlitze für Kabelbinder (Zugentlastung) vor dem Kabelausgang
+        for (sx = [-1, 1])
+            translate([L / 2 + sx * (kabel_d / 2 + 2) - 0.8, T - wand - 10, -1]) cube([1.6, 3.2, boden_d + 2]);
+    }
+}
+
+// ---------------------------------------------------------------------
+// Lochprobe für die Pogo-Bohrung (0,9 … 1,3 mm)
+// ---------------------------------------------------------------------
+module lochprobe() {
+    masse = [0.9, 1.0, 1.05, 1.1, 1.15, 1.2, 1.3];
+    difference() {
+        cube([len(masse) * 6 + 2, 12, pogo_fuehrung]);
+        for (i = [0 : len(masse) - 1]) {
+            translate([4 + i * 6, 4, -1]) cylinder(d = masse[i], h = pogo_fuehrung + 2, $fn = 24);
+            translate([4 + i * 6, 9.5, pogo_fuehrung - 0.5]) linear_extrude(1)
+                text(str(masse[i] * 100), size = 2, halign = "center", valign = "center");
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Darstellung der Platine und Pins (nur Vorschau)
+// ---------------------------------------------------------------------
+module platine_vorschau() {
+    color("darkgreen") translate([bx0, by0, z_fach]) difference() {
+        cube([platine_l, platine_b, platine_d]);
+        for (h = passloecher) { q = tp(h); translate([q[0], q[1], -1]) cylinder(d = h[2], h = 3, $fn = 24); }
+    }
+    color("gold") for (p = alle_pads) { q = tp(p);
+        translate([bx0 + q[0], by0 + q[1], z_fach - 0.05]) cylinder(d = pad_d, h = 0.05); }
+    color("silver") for (p = alle_pads) { q = tp(p);
+        translate([bx0 + q[0], by0 + q[1], z_fach - pogo_laenge + pogo_ueberstand])
+            cylinder(d = 1.0, h = pogo_laenge - pogo_ueberstand, $fn = 12); }
+    color("black") for (q0 = bauteile_gegenseite) { q = tr(q0);
+        translate([bx0 + q[0] + 1, by0 + q[1] + 1, H]) cube([q[2] - 2, q[3] - 2, q[4] - 0.2]); }
+}
+
+module zusammenbau() {
+    color("lightgray") basis();
+    color("steelblue")
+        translate([0, achse_y, achse_z]) rotate([-deckel_winkel, 0, 0])
+            translate([0, -achse_y, -achse_z]) deckel();
+    color("dimgray") translate([0, 0, -boden_d]) boden();
+    platine_vorschau();
+    for (i = [0 : len(led_texte) - 1])
+        color("red", 0.8) translate([led_x(i), led_streifen * 0.6, H - 1.2]) {
+            cylinder(d = led_d, h = 3.5);
+            translate([0, 0, 3.5]) sphere(d = led_d);
+        }
+}
+
+// Druckteile: Basis aufrecht, Deckel mit der Oberseite nach unten, Boden flach
+module druckplatte() {
+    basis();
+    translate([0, -5, 0]) rotate([180, 0, 0]) translate([0, 0, -(H + deckel_d)]) deckel();
+    translate([L + 8, 0, 0]) boden();
+}
+
+if      (teil == "zusammenbau") zusammenbau();
+else if (teil == "druckplatte") druckplatte();
+else if (teil == "basis")       basis();
+else if (teil == "deckel")      rotate([180, 0, 0]) translate([0, 0, -(H + deckel_d)]) deckel();
+else if (teil == "boden")       boden();
+else if (teil == "lochprobe")   lochprobe();
