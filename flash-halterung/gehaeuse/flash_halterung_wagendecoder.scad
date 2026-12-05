@@ -5,7 +5,8 @@
 //  - Basis mit Fach für die Platine und 2 Passstiften
 //  - Pogo-Pins (P75) von unten auf 2 Gleispads + 3 UPDI-Pads
 //  - Klappdeckel mit Scharnier (Stift aus 1,75-mm-Filament), drückt die
-//    Platine auf die Pins; Magnete halten ihn geschlossen
+//    Platine auf die Pins; Magnete (verdeckt, Druckpause) halten ihn
+//    geschlossen, optional zusätzlich rastende Schnapphaken
 //  - 4 Test-LEDs (3 mm) vorn, Kabelausgang hinten zum Programmierpult
 //  - Bodenplatte (M2-Schrauben) mit Kabelbinder-Zugentlastung
 //
@@ -64,9 +65,23 @@ scharnier_stift  = 1.9;
 lasche_b         = 10.0;
 
 /* [Magnete] */
-magnet_d     = 5.0;
-magnet_h     = 2.0;
-magnet_spiel = 0.2;
+// Durchmesser der Magnete
+magnet_d      = 5.0;
+// Gesamthöhe je Tasche (Standard: zwei gestapelte 5 × 1 mm)
+magnet_h      = 2.0;
+// Zugabe auf Durchmesser und Höhe der Tasche
+magnet_zugabe = 0.1;
+// Wand zwischen Magnet und Trennfläche (0,4 = 2 Lagen à 0,2; Einbau per Druckpause). 0 = Tasche offen, Magnet einkleben
+magnet_wand   = 0.4;
+
+/* [Schnapphaken (optional)] */
+// Rastende Schnapphaken links und rechts am Deckel, falls die Magnete gegen die Pogo-Pins nicht reichen
+schnapper       = false;
+schnapper_b     = 6.0;   // Breite (y)
+schnapper_d     = 1.2;   // Armstärke (x), bestimmt die Federkraft
+schnapper_nase  = 0.6;   // Eingriff der Rastnase in die Basiswand
+schnapper_tiefe = 5.0;   // Armlänge unter der Trennfläche
+schnapper_spalt = 0.3;   // Abstand Arm – Basiswand
 
 /* [LEDs] */
 led_d        = 3.0;
@@ -109,6 +124,11 @@ by0 = deckel_y0 + rand_y;
 
 magnet_y = deckel_y0 + magnet_d / 2 + 2;
 magnet_x = [rand_x / 2, L - rand_x / 2];
+magnet_tiefe = magnet_h + magnet_zugabe;        // Taschenhöhe
+
+schnapper_y  = magnet_y;                        // Mitte der Schnapphaken (y)
+schnapper_z0 = H - schnapper_tiefe;             // Unterkante Arm / Rastnase
+schnapper_nh = 2 * (schnapper_nase + schnapper_spalt); // Nasenhöhe (45°-Flanken)
 
 dome_pos = [
     [wand + dom / 2,     wand + dom / 2],
@@ -130,7 +150,12 @@ function led_x(i) = L / 2 + (i - (len(led_texte) - 1) / 2) * led_abstand;
 // ---------------------------------------------------------------------
 assert(pogo_fuehrung >= 4, "Pin-Führung zu kurz: pogo_laenge/ueberstand/schwanz prüfen");
 assert(deck_t > platine_d + 1, "deck_t zu klein für das Platinenfach");
-assert(magnet_h + magnet_spiel < deck_t - 1, "Magnet zu hoch für deck_t");
+assert(magnet_wand == 0 || magnet_wand >= 0.2, "magnet_wand: 0 (offen) oder mind. eine Lage (0,2)");
+assert(magnet_wand + magnet_tiefe <= deck_t - 0.8, "Magnettasche zu tief für deck_t (Boden < 0,8 mm)");
+assert(magnet_wand + magnet_tiefe <= deckel_d - 0.8, "Magnettasche zu tief für deckel_d (Rest < 0,8 mm)");
+assert(magnet_x[0] - (magnet_d + magnet_zugabe) / 2 >= wand + 0.8, "Magnettasche zu nah an der Seitenwand");
+assert(!schnapper || schnapper_z0 - 1 > 0, "schnapper_tiefe zu groß");
+assert(!schnapper || schnapper_nase + 0.2 <= wand - 0.8, "Rastnase zu tief für die Wandstärke");
 assert(L <= 220 && T <= 220, "Teil größer als Druckbett");
 for (p = concat(alle_pads, passloecher))
     assert(p[0] > 0 && p[0] < platine_l && p[1] > 0 && p[1] < platine_b,
@@ -138,6 +163,53 @@ for (p = concat(alle_pads, passloecher))
 
 echo(str("Flash-Halterung Wagendecoder ", wd_rev, ": Basis ", L, " × ", T, " × ", H,
          " mm, Deckel ", deckel_d, " mm, Pin-Führung ", pogo_fuehrung, " mm"));
+if (magnet_wand > 0)
+    echo(str("Magnete per Druckpause einlegen: Basis Pause bei Z = ", H - magnet_wand,
+             " mm, Deckel (Oberseite unten gedruckt) Pause bei Z = ", deckel_d - magnet_wand,
+             " mm; je Tasche ", magnet_h, " mm Magnet"));
+if (schnapper) echo("Schnapphaken aktiv");
+
+// Magnettasche an der Trennfläche z_trenn; seite = -1 (Basis, darunter) oder +1 (Deckel, darüber)
+module magnettasche(x, z_trenn, seite) {
+    dt = magnet_d + magnet_zugabe;
+    if (magnet_wand > 0)
+        translate([x, magnet_y, seite < 0 ? z_trenn - magnet_wand - magnet_tiefe : z_trenn + magnet_wand])
+            cylinder(d = dt, h = magnet_tiefe);
+    else
+        translate([x, magnet_y, seite < 0 ? z_trenn - magnet_tiefe : z_trenn - 1])
+            cylinder(d = dt, h = magnet_tiefe + 1);
+}
+
+// Schnapphaken-Querschnitt in der x-z-Ebene (linke Seite, Basiswand bei x = 0)
+module schnapp_profil(zugabe = 0) {
+    polygon([
+        [-1,                        schnapper_z0 - zugabe - (1 - schnapper_spalt)],
+        [schnapper_nase + zugabe,   schnapper_z0 + schnapper_nh / 2],
+        [-1,                        schnapper_z0 + schnapper_nh + zugabe + (1 - schnapper_spalt)],
+    ]);
+}
+
+module schnapp_extrude(b) {
+    translate([0, schnapper_y + b / 2, 0]) rotate([90, 0, 0]) linear_extrude(b) children();
+}
+
+// Arm mit Rastnase (linke Seite), hängt am Deckel
+module schnapparm() {
+    y0 = schnapper_y - schnapper_b / 2;
+    translate([-schnapper_spalt - schnapper_d, y0, schnapper_z0])
+        cube([schnapper_d, schnapper_b, H + deckel_d - schnapper_z0]);
+    translate([-schnapper_spalt - schnapper_d, y0, H])
+        cube([schnapper_d + schnapper_spalt + 0.01, schnapper_b, deckel_d]);
+    schnapp_extrude(schnapper_b) intersection() {
+        schnapp_profil(0);
+        translate([-schnapper_spalt - 0.01, schnapper_z0 - 1]) square([schnapper_nase + schnapper_spalt + 1, schnapper_nh + 2]);
+    }
+}
+
+// Rastnut in der Basiswand (linke Seite)
+module schnappnut() {
+    schnapp_extrude(schnapper_b + 2) schnapp_profil(0.2);
+}
 
 // ---------------------------------------------------------------------
 // Basis
@@ -197,9 +269,13 @@ module basis() {
         }
 
         // Magnete
-        for (x = magnet_x)
-            translate([x, magnet_y, H - magnet_h - magnet_spiel])
-                cylinder(d = magnet_d + magnet_spiel, h = magnet_h + magnet_spiel + 1);
+        for (x = magnet_x) magnettasche(x, H, -1);
+
+        // Rastnuten für die Schnapphaken
+        if (schnapper) {
+            schnappnut();
+            translate([L, 0, 0]) mirror([1, 0, 0]) schnappnut();
+        }
 
         // LEDs: Durchgang oben, Senkung für den Kragen von innen
         for (i = [0 : len(led_texte) - 1]) {
@@ -260,6 +336,10 @@ module deckel() {
             }
             translate([knoechel_x0, achse_y, achse_z]) rotate([0, 90, 0])
                 cylinder(r = r, h = L - 2 * knoechel_x0);
+            if (schnapper) {
+                schnapparm();
+                translate([L, 0, 0]) mirror([1, 0, 0]) schnapparm();
+            }
         }
 
         translate([-1, achse_y, achse_z]) rotate([0, 90, 0]) cylinder(d = scharnier_stift, h = L + 2);
@@ -279,9 +359,7 @@ module deckel() {
         }
 
         // Magnete
-        for (x = magnet_x)
-            translate([x, magnet_y, H - 1])
-                cylinder(d = magnet_d + magnet_spiel, h = magnet_h + magnet_spiel + 1);
+        for (x = magnet_x) magnettasche(x, H, +1);
 
         if (beschriftung)
             translate([L / 2, by0 + platine_b / 2, H + deckel_d - 0.5]) linear_extrude(1)
