@@ -10,3 +10,7 @@ Licht- und Soundknoten: Arduino Nano am BiDiBus plus ESP32, steuert WS2812-LEDs 
 - `gehaeuse/` – 3D-Druck-Teile (STL/STEP/OpenSCAD), Bauraum max. 220 × 220 mm
 - `docs/` – Dokumentation, Fotos, Aufbauanleitung
 
+## Vorgemerkt für Rev 2
+
+- Sound per ESP32-I2S (z. B. MAX98357A) statt DFPlayer prüfen → beliebig viele gleichzeitige Klänge statt zwei Kanälen (Rev 1: 2 DFPlayer, siehe [`../sound/`](../sound/)).
+
