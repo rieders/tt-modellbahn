@@ -1,36 +1,32 @@
 # Trägerplatine T-Display S3 (Teststand / Programmierpult)
 
-**Status:** Konzept freigegeben (2026-12-06), Schaltplan in Arbeit (KiCad 8).
+**Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A als Entwurf fertig (ERC ohne Befund), Layout folgt nach Freigabe.
 Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md)
 
 ## Blockschaltbild
 
 ```
- DC 5,5/2,1 ─┐                                                  ┌──► Klemme ROLLEN (5,08)
- Klemme IN  ─┴► Verpolschutz ─► PTC 2 A ─► TVS 24 V ─► VM ──┐    │
-                (P-FET)                       │            │    │ DPDT-Relais
-                                              ▼            ▼    │ (abgefallen = PROG)
-                                         Step-down     DRV8874 ─► RailCom-Shunt ─┼──► Klemme PROG (5,08)
-                                         5 V / 2 A     OUT1/OUT2   10 Ω ∥ Dioden  │
-                                              │          │  │          │        └──► XH-10 Flash-Halterung
-             +5V_TD ◄── Schottky ◄────────────┤       PGND IPROPI      │             (Gleis A/B, UPDI, LEDs)
-             (T-Display P2-1)                 │          │    │        ▼
-                                              ├► Relais  ▼    ▼   Fenster-Komparator
-                                              └► LED 5V Shunt MCP4017   (2 × LMV331)
-                                                    0,1 Ω  (R_IPROPI,  │
-                                                     │      I2C)       │
-                                                  INA180A1             │
-                                                     │                 │
- ┌──────────── T-Display S3 (ESP32-S3) ──────────────┼─────────────────┼──────┐
- │ GPIO1 ◄── I_SENSE ────────────────────────────────┘                 │      │
- │ GPIO10 ◄── RC_RX (UART1) ◄──────────────────────────────────────────┘      │
- │ GPIO13 ──► DCC_PH (RMT)   GPIO12 ──► DCC_EN (Cutout)   GPIO11 ◄── nFAULT   │
- │ GPIO17/18 ──► UPDI (UART2, 4,7 k) ──► JST-PH-3 + XH-10                     │
- │ GPIO16/21/2 ◄── Encoder A/B/SW (JST-PH-5, Deckel)                          │
- │ GPIO43/44 ═══ I2C ══► TCA9555 (nSLEEP, Relais, LEDs, Test-LEDs, VTGT)      │
- │                   ══► MCP4017   ══► Qwiic (JST-SH-4)                       │
- │ 3V3 (AP2112 auf dem T-Display) ──► Logik der Trägerplatine                 │
- └────────────────────────────────────────────────────────────────────────────┘
+ DC 5,5/2,1 ─┐                                   Shunt 0,1 Ω               ┌──► Klemme ROLLEN (5,0)
+ Klemme IN  ─┴► Verpolschutz ─► PTC 2 A ─► TVS ─► VIN ──┬──[R]──► VM ──┐    │ DPDT-Relais
+                (P-FET)                          │      │  INA180A1    ▼    │ (abgefallen = PROG)
+                                                 ▼      │  (2 V/A)  DRV8874 ─► RailCom-Element ─┼──► Klemme PROG (5,0)
+                                            Step-down   │     │     OUT1/OUT2   10 Ω ∥ Dioden   │
+                                            5 V / 2 A   │     │       │    │          │         └──► XH-10 Flash-Halterung
+             +5V_TD ◄── Schottky ◄───────────────┤      │     │    IPROPI nFAULT      ▼              (Gleis A/B, UPDI, LEDs)
+             (T-Display P2-1)                    ├► Relais    │       │    │   Fenster-Komparator
+                                                 └► LED 5V    │   2,7 k +  │     (2 × LMV331)
+                                                              │   MCP4017  │          │
+ ┌──────────── T-Display S3 (ESP32-S3) ───────────────────────┼────────────┼──────────┼────────┐
+ │ GPIO1 ◄── I_SENSE ─────────────────────────────────────────┘            │          │        │
+ │ GPIO11 ◄── nFAULT (+ rote LED über BAT54A) ─────────────────────────────┘          │        │
+ │ GPIO10 ◄── RC_RX (UART1) ◄─────────────────────────────────────────────────────────┘        │
+ │ GPIO13 ──► DCC_PH (RMT)   GPIO12 ──► DCC_EN (Cutout)                                        │
+ │ GPIO17/18 ──► UPDI (UART2, 4,7 k) ──► JST-PH-3 + XH-10 (Pegelwandler-Footprint unbestückt)  │
+ │ GPIO16/21/2 ◄── Encoder A/B/SW (JST-PH-5, Deckel)                                           │
+ │ GPIO43/44 ═══ I2C ══► TCA9555 (nSLEEP, Relais, LEDs, Test-LEDs, VTGT)                       │
+ │                   ══► MCP4017 (Stromgrenze)   ══► Qwiic (JST-SH-4)                          │
+ │ 3V3 des T-Display bleibt offen; Logik der Trägerplatine über eigenen LDO AP2112K-3.3 (5 V)  │
+ └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Funktion
@@ -38,11 +34,12 @@ Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/p
 ### Versorgung
 
 - Eingang 15–18 V über DC-Buchse oder parallele Schraubklemme.
-- Verpolschutz mit P-MOSFET (AO4407A), das Gate klemmt eine 12-V-Z-Diode.
+- Verpolschutz mit P-MOSFET (AO4407A) in der Plusleitung: Drain am Eingang, Source an der Last. Gate über 1 k + 100 k an GND, 100 nF Source–Gate für sanftes Einschalten, 12-V-Z-Diode begrenzt U_GS.
 - Danach PTC 2 A und TVS SMBJ24A.
 - Step-down **AP63205** (fest 5 V, 2 A, 32 V Eingang, kaum Außenbeschaltung).
 - Der +5V-Pin des T-Display wird über eine Schottky-Diode gespeist. So versorgt ein USB-Kabel ohne Netzteil nicht die ganze Trägerplatine rückwärts.
-- Die Logik (Expander, Komparatoren, INA180, Poti) läuft an den 3,3 V des T-Display. Sie braucht unter 20 mA.
+- Die Logik (Expander, Komparatoren, INA180, Poti) läuft an einem eigenen LDO AP2112K-3.3 (aus +5V, 600 mA). Sie braucht unter 20 mA und bleibt auch bei gezogenem T-Display definiert. Die 3V3-Pins des T-Display sind nicht verbunden, damit nicht zwei Regler gegeneinander arbeiten.
+- D3 (B5819W): Anode an +5V, Kathode an +5V_TD. Die Trägerplatine speist das T-Display, vom USB des T-Display fließt nichts in die Trägerplatine zurück.
 
 ### DCC-Endstufe DRV8874
 
@@ -55,18 +52,20 @@ Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/p
 
 - Der Sollwert entsteht über ITRIP: I = VREF / (R_IPROPI · 455 µA/A).
   - VREF ist ein fester Teiler mit 2,5 V.
-  - R_IPROPI = 2,2 kΩ + Digitalpoti MCP4017 (50 kΩ, I2C).
-- Damit sind etwa 2,5 A bis 0,1 A einstellbar.
+  - R_IPROPI = 2,7 kΩ + Digitalpoti MCP4017 (50 kΩ, I2C).
+- Damit sind etwa 2,0 A bis 0,1 A einstellbar. Die Obergrenze von 2,0 A schützt die Relaiskontakte (HFD4: 2 A).
 - Programmiergleis: 250 mA.
 - Einschaltwert (Poti in Mitte): ca. 200 mA, also sicher.
 
 ### Strommessung und Kurzschluss
 
-- Shunt 0,1 Ω in PGND, dahinter INA180A1 (20 V/V), also 2 V/A an GPIO1 (ADC1). Messbereich bis ca. 1,5 A.
+- Shunt 0,1 Ω auf der **High-Side** (VIN → VM), dahinter INA180A1 (20 V/V), also 2 V/A an GPIO1 (ADC1). Messbereich bis ca. 1,5 A.
+  - Nicht in PGND: Am DRV8874 dürfen GND und PGND höchstens ±0,3 V auseinanderliegen, ein Kurzschluss würde das überschreiten.
+  - Der INA180 verträgt bis 26 V Gleichtaktspannung.
 - Ein DCC-ACK (60 mA) ergibt 120 mV.
 - Kurzschlussabschaltung dreistufig:
   1. ITRIP begrenzt sofort.
-  2. Der DRV8874 schaltet bei hartem Kurzschluss selbst ab (nFAULT, rote LED in Hardware).
+  2. IMODE = 20 kΩ (Cycle-by-Cycle): nFAULT geht schon beim Erreichen von ITRIP auf LOW. Bei hartem Kurzschluss (> 6 A) schaltet der DRV8874 selbst ab und versucht es nach 2 ms erneut. Die rote LED hängt in Hardware an nFAULT.
   3. Die Firmware schaltet ab, wenn I_SENSE über der Grenze liegt (z. B. 100 ms), und meldet es auf dem Display.
 
 ### Gleisausgänge
@@ -118,7 +117,7 @@ Das passt genau zum 10-adrigen Kabel aus [`flash-halterung/README.md`](../../../
 
 - Grün: 5 V (fest).
 - Gelb: Gleis aktiv (Expander).
-- Rot: Fehler (nFAULT oder Expander).
+- Rot: Fehler. nFAULT und Expander-Pin P03 sind über eine Doppeldiode BAT54A ODER-verknüpft. So bleibt GPIO11 ein sauberes nFAULT-Signal, und der Expander kann den DRV-Ausgang nicht überlasten.
 - Sie sitzen an der Vorderkante und leuchten durch Lichtleiter-Bohrungen im Deckel.
 
 ## Bauteilauswahl
@@ -150,6 +149,8 @@ Alle LCSC-Nummern und Lagerbestände stammen aus der JLCPCB-Teile-API, abgefragt
 | VTGT-Schalter | AO3401A | C15127 | SOT-23 | **Basic** | 1,3 M |
 | DC-Buchse 5,5/2,1 (24 V 3 A) | DC-005C-20A | C84007 | THT | Ext | 10494 |
 | Schraubklemme 5,0 mm (3×) | KF301-5.0-2P | C474881 | THT | Ext | 163432 |
+| ODER-Diode rote LED | BAT54A,215 | C130910 | SOT-23 | Ext | 93890 |
+| Pegelwandler (unbestückt) | BSS138 | C52895 | SOT-23 | Ext | 66201 |
 | Buchsenleiste 1×12 (2×) | HX PM2.54-1x12P ZC | C41417324 | THT | Ext | 869 |
 | Flash-Halterung | S10B-XH-A-1 | C491718 | THT, rechtwinklig | Ext | 11169 |
 | UPDI | S3B-PH-K-S | C157929 | THT, rechtwinklig | Ext | 93946 |
@@ -159,6 +160,8 @@ Alle LCSC-Nummern und Lagerbestände stammen aus der JLCPCB-Teile-API, abgefragt
 | Elko VM 47 µF 35 V | MVK35V47M6.3*6 | C165542 | SMD 6,3 | Ext | 2151 |
 | Kerko 10 µF 50 V | CL31A106KBHNNNE | C13585 | 1206 | **Basic** | 4,0 M |
 | Kerko 22 µF 25 V (5 V-Ausgang) | CL32A226KAJNNNE | C52306 | 1210 | Ext | 62971 |
+| LDO 3,3 V Logik | AP2112K-3.3TRG1 | C51118 | SOT-23-5 | Ext | 24882 |
+| Kerko 10 µF 25 V (LDO) | CL21A106KAYNNNE | C15850 | 0805 | **Basic** | |
 | Kleinteile (10 k, 100 nF usw.) | | C25804, C14663 … | 0603 | **Basic** | |
 
 Zur Bauteilwahl:
@@ -202,8 +205,72 @@ Zur Bauteilwahl:
 
 1. **Einbaulage:** Die Trägerplatine sitzt parallel zur schrägen Front, auf geneigten Domen.
 2. **Logikpegel:** Der Wagendecoder läuft mit 3,3 V, UPDI geht direkt. Für 5-V-Ziele gibt es einen unbestückten Footprint für einen Pegelwandler.
-3. **Strom:** Messbereich 1,5 A, Begrenzung bis 2,5 A einstellbar.
+3. **Strom:** Messbereich 1,5 A, Begrenzung bis **2,0 A** einstellbar (ursprünglich 2,5 A; nach Review wegen der 2-A-Relaiskontakte reduziert, R_IPROPI fest 2,7 k).
 4. **Bestückung:** THT-Teile (Klemmen, Buchsen, Stecker, Buchsenleisten) werden selbst gelötet. Die JLCPCB-BOM/CPL enthält nur SMD, die THT-Teile stehen in einer separaten Liste.
 5. **Tasten:** BOOT/KEY bekommen Druckstifte senkrecht durch die Front. RST bleibt unbedient.
 
-**Noch offen:** Die Board-Maße des T-Display V1.2 sind nicht nachgemessen (Pin 1 bis USB-Kante, Reihenabstand). Bis dahin gelten die LilyGO-Werte 24,00 / 22,86 mm.
+6. **Schaltplan-Review (2026-12-06):** Verpolschutz-Gate mit 1 k / 100 k / 100 nF; eigener 3,3-V-LDO, T-Display-3V3 offen; Stromgrenze max. 2,0 A wegen Relais; D3 bleibt (Anode +5V → Kathode +5V_TD), im Schaltplan beschriftet.
+7. **T-Display V1.2 nachgemessen:** Footprint nach den offiziellen LilyGO-Werten (Pin 1 24,00 mm ab USB-Kante, Reihenabstand 22,86 mm). Details in [`prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md).
+
+## Schaltplan (Rev A, Entwurf)
+
+- PDF: [`traeger_tdisplay_schaltplan.pdf`](traeger_tdisplay_schaltplan.pdf)
+- KiCad-Projekt: `traeger_tdisplay.kicad_pro`
+- Blätter: Versorgung, Endstufe, RailCom, Steuerung
+- Eigene Symbole: `lib/traeger.kicad_sym` (DRV8874PWP, T-Display-S3, AO4407A)
+
+Der Schaltplan wird aus [`tools/schaltung.py`](tools/schaltung.py) **erzeugt**. Diese Datei ist die einzige Quelle für Bauteile, Werte, Netze, Footprints und LCSC-Nummern.
+Jeder Pin bekommt dabei ein Netzlabel, die Verbindungen ergeben sich also aus den Namen und nicht aus gezeichneten Leitungen.
+
+Werkzeug: **KiCad 10** (10.0.8). `kicad-cli` ist nicht im PATH. Die Skripte suchen es in dieser Reihenfolge: PATH, Umgebungsvariable `KICAD_CLI`, `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe` (siehe [`tools/kicad_pfad.py`](tools/kicad_pfad.py)).
+
+```
+cd tools
+python gen.py            # Schaltplan, Symbolbibliothek und Projektdateien erzeugen (danach kicad-cli upgrade auf KiCad-10-Format)
+python pruefe.py         # Netzliste aus KiCad gegen schaltung.py prüfen
+python pruefe.py --lcsc  # zusätzlich LCSC-Nummern/Lager über die JLCPCB-API prüfen
+```
+
+## Fertigungsdaten (JLCPCB)
+
+Die Fertigungsdaten erzeugt [`fertigung.py`](fertigung.py) im Projektordner. Es ruft nur `kicad-cli` auf und braucht keine Plugins:
+
+```
+python fertigung.py            # Schaltplan-PDF, Stücklisten, Gerber, Bohrdaten, CPL
+python fertigung.py --nur-bom  # nur PDF und Stücklisten (geht schon ohne Platine)
+```
+
+Die Dateien landen in `fertigung/`:
+
+| Datei | Inhalt |
+|---|---|
+| `traeger_tdisplay_gerber.zip` | Gerber und Excellon-Bohrdaten (PTH/NPTH getrennt) |
+| `traeger_tdisplay_bom_jlcpcb.csv` | BOM für JLCPCB: nur SMD, ohne DNP. Spalten: Comment, Designator, Footprint, LCSC Part # |
+| `traeger_tdisplay_cpl_jlcpcb.csv` | Bestückungsdaten (CPL), nur SMD |
+| `traeger_tdisplay_tht_selbst.csv` | THT-Teile zum Selbstlöten und unbestückte Teile |
+
+Ob ein Teil SMD oder THT ist, liest das Skript aus dem `(attr …)` des Footprints.
+
+Änderungen bitte in `schaltung.py` machen, nicht im KiCad-Editor. Sonst überschreibt der nächste Lauf von `gen.py` sie.
+
+Stand der Prüfung (2026-12-06):
+
+- ERC: 0 Verstöße.
+- Netzliste: 334 Pins, 0 Abweichungen, keine Netze mit nur einem Anschluss.
+- Alle LCSC-Nummern sind bei JLCPCB gefunden und am Lager.
+
+Pin-Zuordnungen nach Datenblatt:
+
+| Bauteil | Pins |
+|---|---|
+| DRV8874 (PWP) | 1 EN, 2 PH, 3 nSLEEP, 4 nFAULT, 5 VREF, 6 IPROPI, 7 IMODE, 8 OUT1, 9 PGND, 10 OUT2, 11 VM, 12 VCP, 13 CPH, 14 CPL, 15 GND, 16 PMODE, PAD |
+| AP63205 | 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 BST |
+| INA180A1 (Pinout A) | 1 OUT, 2 GND, 3 IN+, 4 IN−, 5 VS |
+| MCP4017 | 1 VDD, 2 VSS, 3 SCL, 4 SDA, 5 B, 6 W; I2C-Adresse 0x2F, Einschaltwert Mitte |
+| HFD4/5-SR | 1/8 Spule; COM 3/6, NC 2/7, NO 4/5 (wie Omron G6K-2). Eigener Footprint nötig: Raster 3,2/2,2/2,2 mm, Reihen 6,35 mm |
+
+Offen für das Layout:
+
+- Eigene Footprints anlegen: T-Display (2 × 12 Buchsen, Reihenabstand 22,86 mm), HFD4-SR, DC-005C (Lötfahnen 1,5 × 0,8 mm).
+- Am T-Display V1.2 nachmessen: Pin 1 bis USB-Kante (24,00 mm) und Reihenabstand.
+

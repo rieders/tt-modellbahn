@@ -36,6 +36,8 @@ platformio.ini
 fp-info-cache
 *.lck
 _autosave-*
+# ERC-/DRC-Berichte (werden bei jedem Lauf neu erzeugt)
+*.rpt
 
 # --- System / Editor ---
 .DS_Store
@@ -44,3 +46,5 @@ desktop.ini
 .vscode/
 *.tmp
 *.bak
+__pycache__/
+*.pyc

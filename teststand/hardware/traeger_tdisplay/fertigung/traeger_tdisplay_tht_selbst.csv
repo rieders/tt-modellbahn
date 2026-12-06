@@ -1,0 +1,12 @@
+Anzahl,Bezeichner,Wert,Hersteller-Nr.,LCSC,Footprint,Hinweis
+1,J1,"DC 15–18 V (5,5/2,1)",DC-005C-20A,C84007,traeger:DC-005C,Montageart unbekannt (Footprint fehlt noch)
+1,J2,IN 15–18 V,KF301-5.0-2P,C474881,TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,
+1,J3,ROLLEN,KF301-5.0-2P,C474881,TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,
+1,J4,PROG,KF301-5.0-2P,C474881,TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm,
+1,J7,Encoder,B5B-PH-K-S,C157993,Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical,
+1,J8,UPDI,S3B-PH-K-S,C157929,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,
+1,J9,Flash-Halterung,S10B-XH-A-1,C491718,Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal,
+1,K1,HFD4/5-SR,,C64399,traeger:Relay_DPDT_Hongfa_HFD4-SR,Montageart unbekannt (Footprint fehlt noch)
+1,U8,LilyGO T-Display S3,"2 × Buchsenleiste 1×12, RM 2,54",,traeger:T-Display-S3_Buchsenleisten,Montageart unbekannt (Footprint fehlt noch)
+0,Q3,BSS138,,C52895,Package_TO_SOT_SMD:SOT-23,unbestückt (DNP)
+0,"R36,R37",4k7,,C23162,Resistor_SMD:R_0603_1608Metric,unbestückt (DNP)

@@ -3,7 +3,7 @@
 Grundlage für Trägerplatine (`hardware/traeger_tdisplay/`) und Pult-Gehäuse (`gehaeuse/`).
 Diese Datei ist die **verbindliche Pinbelegung**. Ändert sich etwas, zuerst hier nachziehen.
 
-**Stand:** freigegeben (2026-12-06); V1.2-Maße noch nicht nachgemessen
+**Stand:** freigegeben (2026-12-06); Maße nachgemessen an V1.2 (2026-12-06)
 
 ## Board-Daten (offizielle LilyGO-Quellen)
 
@@ -15,18 +15,18 @@ Quellen: Repo [Xinyuan-LilyGO/T-Display-S3](https://github.com/Xinyuan-LilyGO/T-
 - Pins: `examples/factory/pin_config.h`
 
 Die Maße wurden aus den STEP-Dateien vermessen. Das LilyGO-Material trägt den Aufdruck „V1.0 22-5-18“.
-Unterschiede zu **V1.2** sind nirgends offiziell dokumentiert, deshalb vor dem Layout am eigenen Board nachmessen (siehe unten).
+Unterschiede zu **V1.2** sind nirgends offiziell dokumentiert. Die wichtigen Maße sind deshalb am eigenen V1.2-Board nachgemessen (siehe unten). Wo Messung und LilyGO-Modell abweichen, gilt die Messung.
 
 Koordinaten: Blick auf die **Displayseite**, USB-C unten, y ab USB-Kante der Platine.
 
 | Merkmal | Wert |
 |---|---|
-| Platine | 25,51 × 60,78 mm, 1,20 mm dick, Eckradius 1,0 mm |
-| Länge mit USB-C | 61,98 mm (USB-C steht 1,20 mm über) |
+| Platine | **25,51 × 61,05 mm** (nachgemessen an V1.2; LilyGO-Modell 60,78 mm), 1,20 mm dick, Eckradius 1,0 mm |
+| Länge mit USB-C | **ca. 64,5 mm**: Die USB-C-Buchse steht **ca. 3,5 mm** über die Platinenkante (nachgemessen an V1.2; LilyGO-Modell nur 1,20 mm) |
 | Gesamthöhe | 9,88 mm. Davon liegen 6,38 mm von der Platine bis zur Glasoberfläche und 3,5 mm auf der Rückseite. |
 | USB-C | an der Schmalseite y = 0, mittig, 8,95 mm breit, Mid-Mount zur Displayseite |
-| Stiftleisten | 2 × 12 Pins im Raster 2,54 mm, Reihenabstand **22,86 mm** (9 × 2,54) |
-| Pin 1 beider Leisten | auf der USB-Seite, **24,00 mm** ab USB-Kante; Pin 12 bei 51,94 mm |
+| Stiftleisten | 2 × 12 Pins im Raster 2,54 mm, Reihenabstand **22,86 mm** (9 × 2,54), nachgemessen an V1.2 |
+| Pin 1 beider Leisten | auf der USB-Seite, **24,00 mm** ab Platinenkante (USB-Seite; gemessen 24,25 mm), Pin 1 → Pin 12 = 27,94 mm; Pin 12 bei 51,94 mm |
 | Lage der Leisten | P1 links, P2 rechts; Reihen ca. 1,3 mm von der Längskante |
 | Befestigungslöcher | 2 × Ø 1,9 mm, 3,12 mm vor dem Ende gegenüber USB, Abstand 20,02 mm |
 | Displayglas | 25,95 × 49,87 mm, y = 6,66 … 56,53 mm |
@@ -73,9 +73,30 @@ Frei an den Leisten sind GPIO 1, 2, 3, 10, 11, 12, 13, 16, 17, 18, 21, 43, 44.
 - **Kein LiPo am T-Display:** Ohne USB verbindet Q4 den Akku direkt mit +5V. Der Akku läge dann an den 5 V der Trägerplatine.
 - **GPIO15:** Bei Versorgung über den Pin muss die Firmware GPIO15 auf HIGH setzen (LCD/Peripherie). An USB geschieht das automatisch.
 
-### Vor dem Layout am eigenen V1.2-Board messen
+### Nachgemessen an V1.2 (2026-12-06)
 
-Mit dem Messschieber prüfen: Abstand Pin 1 bis USB-Kante (24,00), Reihenabstand (22,86) sowie Lage der Tasten und Befestigungslöcher.
+| Maß | Messung V1.2 | LilyGO-Modell (V1.0) |
+|---|---|---|
+| Platine (ohne USB-Buchse) | 61,05 × 25,51 mm | 60,78 × 25,51 mm |
+| USB-Platinenkante → Mitte Pin 1 | 24,25 mm | 24,00 mm |
+| Pin 1 → Pin 12 | 27,94 mm | 27,94 mm (11 × 2,54) |
+| Reihenabstand der Stiftleisten | 22,86 mm | 22,86 mm |
+| Antennenkante → Mitte Pin 12 | 9,18 mm | 8,84 mm |
+| Überstand USB-Buchse | ca. 3,5 mm | 1,20 mm |
+
+Raster und Reihenabstand sind bestätigt. Die Längenmaße stimmen im Rahmen der Messgenauigkeit mit dem LilyGO-Modell überein (Abweichung 0,25–0,34 mm).
+Die Einzelmaße 24,25 + 27,94 + 9,18 = 61,37 mm ergeben etwas mehr als die gemessene Länge von 61,05 mm, auch das liegt innerhalb der Messgenauigkeit.
+
+**Festlegung:**
+
+- **Footprint:** nach den offiziellen LilyGO-Werten. Pin 1 liegt 24,00 mm von der USB-Platinenkante, Raster 2,54 mm, Reihenabstand 22,86 mm.
+- **Gehäuse:** Die Board-Lage bekommt **±0,3 mm Toleranz** (Taschen und Anschläge um 0,3 mm größer, Display-Fenster und Druckstifte entsprechend). Als Platinenmaß gilt 61,05 × 25,51 mm.
+- **USB-Öffnung, großzügig:**
+  - Die Buchse steht ca. 3,5 mm über (LilyGO-Modell: 1,2 mm).
+  - Die Öffnung bekommt ca. 14 × 8 mm für den Stecker-Überwurf, plus die ±0,3 mm Lagetoleranz.
+  - Die Vorderkante der Buchse liegt ca. 0,5 mm hinter der Wand-Außenfläche, damit der Stecker voll einrastet.
+- **Antennen-Freiraum:** ab ca. 52 mm von der USB-Kante bis über das Platinenende hinaus (61,05 mm plus Zugabe), kein Kupfer.
+- **Trägerplatine:** Die Buchse liegt oberhalb der Trägerplatine und braucht dort keinen Ausschnitt.
 
 ## Pinbelegung Trägerplatine
 
@@ -116,7 +137,7 @@ TCA9555, Port 0:
 | P00 | `DRV_nSLEEP` | Pull-down, d. h. nach dem Einschalten schläft die Endstufe |
 | P01 | `REL_ROLLEN` | Relais angezogen = Rollenprüfstand, abgefallen = Programmiergleis |
 | P02 | `LED_GLEIS` | gelb |
-| P03 | `LED_FEHLER` | rot, Open-Drain-Betrieb, ODER-verknüpft mit nFAULT |
+| P03 | `LED_FEHLER` | rot, LOW = an; über Doppeldiode BAT54A mit nFAULT ODER-verknüpft (GPIO11 bleibt reines nFAULT) |
 | P04 | `VTGT_EN` | 3,3 V auf UPDI-VCC schalten, standardmäßig aus |
 | P05–P07 | Reserve | |
 

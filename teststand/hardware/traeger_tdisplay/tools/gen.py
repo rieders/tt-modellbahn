@@ -1,0 +1,59 @@
+"""Erzeugt Projekt, Bibliothek und Schaltplan der Trägerplatine.
+
+    python gen.py        (aus tools/)
+"""
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+
+from eigene_symbole import library, library_file  # noqa: E402
+from kicad_gen import PROJECT, Library, Writer, save, uid  # noqa: E402
+from kicad_pfad import kicad_cli, kicad_share  # noqa: E402
+import schaltung as sch  # noqa: E402
+
+OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
+
+
+def projekt_dateien(lib):
+    os.makedirs(os.path.join(OUT, 'lib', 'traeger.pretty'), exist_ok=True)
+    save(library_file(lib), os.path.join(OUT, 'lib', 'traeger.kicad_sym'))
+    with open(os.path.join(OUT, 'sym-lib-table'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('(sym_lib_table\n  (version 7)\n  (lib (name "traeger")(type "KiCad")'
+                '(uri "${KIPRJMOD}/lib/traeger.kicad_sym")(options "")(descr "Eigene Symbole Trägerplatine"))\n)\n')
+    with open(os.path.join(OUT, 'fp-lib-table'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('(fp_lib_table\n  (version 7)\n  (lib (name "traeger")(type "KiCad")'
+                '(uri "${KIPRJMOD}/lib/traeger.pretty")(options "")(descr "Eigene Footprints Trägerplatine"))\n)\n')
+    pro = os.path.join(OUT, PROJECT + '.kicad_pro')
+    data = json.load(open(pro, encoding='utf-8')) if os.path.exists(pro) else {}
+    if 'board' not in data:      # neues Projekt aus der KiCad-10-Vorlage
+        vorlage = os.path.join(kicad_share(), 'template', 'kicad.kicad_pro')
+        data = {**json.load(open(vorlage, encoding='utf-8')), **{k: v for k, v in data.items() if k == 'sheets'}}
+    data['meta']['filename'] = PROJECT + '.kicad_pro'
+    data['sheets'] = [[uid('root'), 'Root']] + [[uid('sheet/' + s.filename), s.name] for s in sch.BLAETTER]
+    json.dump(data, open(pro, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
+
+
+def main():
+    lib = Library(custom=library())
+    projekt_dateien(lib)
+    w = Writer(lib, uid('root'), 'Trägerplatine T-Display S3', 'A (Entwurf)', '2026-12-06',
+               'tt-modellbahn / Lok-Teststand', ['Spur TT – Programmierpult', 'Erzeugt aus tools/schaltung.py'])
+    uuids = [uid('sheet/' + s.filename) for s in sch.BLAETTER]
+    for s, u in zip(sch.BLAETTER, uuids):
+        save(w.sheet_file(s, u), os.path.join(OUT, s.filename))
+    save(w.root_file(sch.BLAETTER, uuids, sch.ROOT_BLOCKS, sch.ROOT_NOTES), os.path.join(OUT, PROJECT + '.kicad_sch'))
+    # auf das aktuelle KiCad-10-Format hochstufen (Bibliothek und Schaltplan)
+    cli = kicad_cli()
+    subprocess.run([cli, 'sym', 'upgrade', '--force', os.path.join(OUT, 'lib', 'traeger.kicad_sym')],
+                   check=True, capture_output=True)
+    for datei in [PROJECT + '.kicad_sch'] + [s.filename for s in sch.BLAETTER]:
+        subprocess.run([cli, 'sch', 'upgrade', '--force', os.path.join(OUT, datei)], check=True, capture_output=True)
+    n = sum(len(s.parts()) for s in sch.BLAETTER)
+    print(f'{len(sch.BLAETTER)} Blätter, {n} Bauteile geschrieben nach {OUT}')
+
+
+if __name__ == '__main__':
+    main()

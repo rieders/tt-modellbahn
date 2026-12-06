@@ -1,0 +1,53 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "traeger_tdisplay.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "62c3a3fe-f2c5-5b2f-80f6-3d75b28b3344",
+      "Root"
+    ],
+    [
+      "1fa11529-edce-5181-a3df-95440682848f",
+      "Versorgung"
+    ],
+    [
+      "cc6f4348-847c-53e8-ab99-20a0cd59e545",
+      "Endstufe"
+    ],
+    [
+      "3b3635dc-cd23-54f2-86ed-512fa215f2d8",
+      "RailCom"
+    ],
+    [
+      "98ef2253-417b-5e0c-a279-1ba11301ffd1",
+      "Steuerung"
+    ]
+  ],
+  "text_variables": {}
+}
