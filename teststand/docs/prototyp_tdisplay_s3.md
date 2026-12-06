@@ -1,0 +1,136 @@
+# Prototyp Teststand mit LilyGO T-Display S3
+
+Grundlage für Trägerplatine (`hardware/traeger_tdisplay/`) und Pult-Gehäuse (`gehaeuse/`).
+Diese Datei ist die **verbindliche Pinbelegung**. Ändert sich etwas, zuerst hier nachziehen.
+
+**Stand:** freigegeben (2026-12-06); V1.2-Maße noch nicht nachgemessen
+
+## Board-Daten (offizielle LilyGO-Quellen)
+
+Quellen: Repo [Xinyuan-LilyGO/T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3).
+
+- Schaltplan: `schematic/T_Display_S3.pdf`
+- Pinmap: `image/T-DISPLAY-S3.jpg`
+- 3D-Modelle: `dimensions/t-display-s3-pcb.stp` und `t-display-s3-full.stp`
+- Pins: `examples/factory/pin_config.h`
+
+Die Maße wurden aus den STEP-Dateien vermessen. Das LilyGO-Material trägt den Aufdruck „V1.0 22-5-18“.
+Unterschiede zu **V1.2** sind nirgends offiziell dokumentiert, deshalb vor dem Layout am eigenen Board nachmessen (siehe unten).
+
+Koordinaten: Blick auf die **Displayseite**, USB-C unten, y ab USB-Kante der Platine.
+
+| Merkmal | Wert |
+|---|---|
+| Platine | 25,51 × 60,78 mm, 1,20 mm dick, Eckradius 1,0 mm |
+| Länge mit USB-C | 61,98 mm (USB-C steht 1,20 mm über) |
+| Gesamthöhe | 9,88 mm. Davon liegen 6,38 mm von der Platine bis zur Glasoberfläche und 3,5 mm auf der Rückseite. |
+| USB-C | an der Schmalseite y = 0, mittig, 8,95 mm breit, Mid-Mount zur Displayseite |
+| Stiftleisten | 2 × 12 Pins im Raster 2,54 mm, Reihenabstand **22,86 mm** (9 × 2,54) |
+| Pin 1 beider Leisten | auf der USB-Seite, **24,00 mm** ab USB-Kante; Pin 12 bei 51,94 mm |
+| Lage der Leisten | P1 links, P2 rechts; Reihen ca. 1,3 mm von der Längskante |
+| Befestigungslöcher | 2 × Ø 1,9 mm, 3,12 mm vor dem Ende gegenüber USB, Abstand 20,02 mm |
+| Displayglas | 25,95 × 49,87 mm, y = 6,66 … 56,53 mm |
+| Aktive Fläche | 22,70 × 42,72 mm, y = 12,18 … 54,90 mm, mittig (170 × 320 px) |
+| Tasten BOOT (GPIO0) / KEY (GPIO14) | **nicht seitlich**: Taster auf der Displayseite neben dem USB-C, Betätigung senkrecht zur Platine. Mitte jeweils ca. 3,5–4 mm von der Längskante, y ≈ 2,2 mm. Stößel 2,8 × 2,1 mm. |
+| Taste RST | seitlich an der P1-Kante, y ≈ 10,3 mm, auf der Rückseite (zeigt zur Trägerplatine) |
+| Antenne | Ende gegenüber USB, Bauteilfreiraum ab y ≈ 53,6 mm. Die Kupferlage ist nicht modelliert, **ab y ≈ 52 mm frei halten**. |
+
+### Belegung der Stiftleisten
+
+| Pin | P1 | P2 |
+|---|---|---|
+| 1 | 3V3 | +5V |
+| 2 | GND | GND |
+| 3 | GND | NC |
+| 4 | NC | NC |
+| 5 | GPIO16 | GPIO13 |
+| 6 | GPIO21 | GPIO12 |
+| 7 | GPIO17 | GPIO11 |
+| 8 | GPIO18 | GPIO10 |
+| 9 | GPIO44 | GPIO3 |
+| 10 | GPIO43 | GPIO2 |
+| 11 | GND | GPIO1 |
+| 12 | GND | 3V3 |
+
+Schaltplan und Pinmap stimmen überein.
+
+**Intern belegt:**
+
+- LCD (8080, GPIO 39–42, 45–48)
+- LCD-Steuerung (5–9)
+- Backlight 38
+- Power-Enable 15
+- Akku-ADC 4
+- Tasten 0 und 14
+- USB 19/20
+- PSRAM/Flash
+
+Frei an den Leisten sind GPIO 1, 2, 3, 10, 11, 12, 13, 16, 17, 18, 21, 43, 44.
+
+### Versorgung über +5V-Pin (P2-1)
+
+- **Rückspeisung in USB:** Der Pin hängt hinter der Schottky-Diode D3 (VBUS → +5V). Einspeisen ist laut LilyGO zulässig, in USB-VBUS wird nicht zurückgespeist.
+- **Kein LiPo am T-Display:** Ohne USB verbindet Q4 den Akku direkt mit +5V. Der Akku läge dann an den 5 V der Trägerplatine.
+- **GPIO15:** Bei Versorgung über den Pin muss die Firmware GPIO15 auf HIGH setzen (LCD/Peripherie). An USB geschieht das automatisch.
+
+### Vor dem Layout am eigenen V1.2-Board messen
+
+Mit dem Messschieber prüfen: Abstand Pin 1 bis USB-Kante (24,00), Reihenabstand (22,86) sowie Lage der Tasten und Befestigungslöcher.
+
+## Pinbelegung Trägerplatine
+
+| GPIO | Leiste | Funktion | Richtung | Bemerkung |
+|---|---|---|---|---|
+| 1 | P2-11 | `I_SENSE` | analog | INA180-Ausgang, ADC1_CH0 (ADC1, weil ADC2 mit WLAN kollidiert) |
+| 2 | P2-10 | `ENC_SW` | ein | Encoder-Taster, Pull-up + RC |
+| 10 | P2-8 | `RC_RX` | ein | RailCom-Detektor → UART1 RX, 250 kBd |
+| 11 | P2-7 | `DRV_nFAULT` | ein | Open-Drain, Pull-up 10 k |
+| 12 | P2-6 | `DCC_EN` | aus | DRV8874 EN: 1 = treiben, 0 = Bremse (= RailCom-Cutout); Pull-down |
+| 13 | P2-5 | `DCC_PH` | aus | DRV8874 PH, DCC-Signal per RMT; Pull-down |
+| 16 | P1-5 | `ENC_A` | ein | PCNT, Pull-up + RC |
+| 21 | P1-6 | `ENC_B` | ein | PCNT, Pull-up + RC |
+| 17 | P1-7 | `UPDI_TX` | aus | UART2 TX, über 4,7 kΩ auf die UPDI-Leitung (SerialUPDI) |
+| 18 | P1-8 | `UPDI_RX` | ein | UART2 RX, direkt an der UPDI-Leitung |
+| 43 | P1-10 | `I2C_SCL` | | 4,7 k Pull-up; Qwiic-Stecker |
+| 44 | P1-9 | `I2C_SDA` | | 4,7 k Pull-up; Qwiic-Stecker |
+| 3 | P2-9 | Reserve | | Strapping-Pin (JTAG-Quelle), nur auf Testpad, nicht beschaltet |
+| 0 / 14 | (Board) | Tasten BOOT / KEY | | Druckstifte im Deckel |
+
+Zu GPIO43/44 (Wunsch Benutzer):
+
+- GPIO43 ist U0TXD. Das ROM gibt beim Booten Text darauf aus.
+- Liegt SCL auf 43, entstehen dabei keine gültigen Start-Bedingungen auf dem Bus. Deshalb SCL = 43 und SDA = 44.
+- Geflasht und geloggt wird über natives USB (CDC), UART0 wird nicht gebraucht.
+
+### I2C-Teilnehmer auf der Trägerplatine
+
+| Adresse | Baustein | Aufgabe |
+|---|---|---|
+| 0x20 | TCA9555 (16 E/A) | Ausgänge siehe unten |
+| 0x2F | MCP4017 (Digitalpoti 50 k, Rheostat) | Strombegrenzung der Endstufe (R_IPROPI) |
+
+TCA9555, Port 0:
+
+| Pin | Signal | Bemerkung |
+|---|---|---|
+| P00 | `DRV_nSLEEP` | Pull-down, d. h. nach dem Einschalten schläft die Endstufe |
+| P01 | `REL_ROLLEN` | Relais angezogen = Rollenprüfstand, abgefallen = Programmiergleis |
+| P02 | `LED_GLEIS` | gelb |
+| P03 | `LED_FEHLER` | rot, Open-Drain-Betrieb, ODER-verknüpft mit nFAULT |
+| P04 | `VTGT_EN` | 3,3 V auf UPDI-VCC schalten, standardmäßig aus |
+| P05–P07 | Reserve | |
+
+TCA9555, Port 1:
+
+| Pin | Signal | Bemerkung |
+|---|---|---|
+| P10–P13 | `TLED1`–`TLED4` | Test-LEDs der Flash-Halterung |
+| P14–P17 | Reserve | auf Lötpads, z. B. für einen Summer |
+
+Sicherer Zustand nach Reset: Die Expander-Ausgänge sind hochohmig. Dadurch ist nSLEEP = 0 und das Relais abgefallen (Programmiergleis).
+Das Digitalpoti startet in Mittelstellung, das entspricht etwa 200 mA. Erst die Firmware schaltet die Endstufe frei.
+
+## Hinweise
+
+- Nur die **Nicht-Touch-Variante** verwenden. Bei der Touch-Variante belegt der Touchcontroller GPIO 16, 17, 18 und 21.
+- Der 4-polige Stecker auf dem T-Display (G/3V/43/44) führt dieselben Leitungen wie unser Qwiic-Stecker. Dort nichts zusätzlich anschließen.

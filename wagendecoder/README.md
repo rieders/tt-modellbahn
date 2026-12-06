@@ -11,6 +11,11 @@ Funktionsdecoder für Wagen auf Basis ATtiny1616 (DCC, NmraDcc), Adressen ab 900
 - `docs/` – Dokumentation, Fotos, Aufbauanleitung
 
 
+## Festlegungen
+
+- **Logikpegel 3,3 V:** Der ATtiny1616 läuft mit 3,3 V und damit mit höchstens 10 MHz (Speed-Grade 2,7–4,5 V).
+  Das Programmierpult (Lok-Teststand) spricht UPDI direkt mit 3,3 V an, ohne Pegelwandler.
+
 ## Zentrale Maßdatei
 
 [`hardware/wagendecoder_mass.scad`](hardware/wagendecoder_mass.scad) enthält Platinenmaße, Passlöcher, Testpads (2 × Gleis, 3 × UPDI) und Bauteilzonen.
