@@ -1,0 +1,197 @@
+(footprint "Relay_DPDT_Hongfa_HFD4-SR"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Hongfa HFD4 DPDT-Signalrelais, SMD Typ S, 10 x 6,5 mm; Lötbild nach Datenblatt")
+	(tags "relay DPDT Hongfa HFD4 SMD")
+	(property "Reference" "REF**"
+		(at 0 -5.6 0)
+		(layer "F.SilkS")
+		(uuid "3cb73e1e-3946-599a-be1c-62cdd4f58a1c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Relay_DPDT_Hongfa_HFD4-SR"
+		(at 0 5.8 0)
+		(layer "F.Fab")
+		(uuid "ff9aead7-bc42-526e-b836-8edc875da27c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a04a6f2e-be21-5d60-884c-642b5627fc33")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Hongfa HFD4 DPDT-Signalrelais, SMD Typ S, 10 x 6,5 mm; Lötbild nach Datenblatt"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f908968a-55d7-5ffc-a931-ffac29bb51d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.12 -2)
+		(end -5.12 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "734ab9b3-4bae-50c3-a01e-fe07393e8ef9")
+	)
+	(fp_line
+		(start -5.12 2)
+		(end -4.5 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e8f7d38f-9f5f-5455-91b5-bc35005eb933")
+	)
+	(fp_line
+		(start 5.12 -2)
+		(end 5.12 2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "607028c7-e184-5355-9c9f-d00ab3e23416")
+	)
+	(fp_circle
+		(center -4.6 4.7)
+		(end -4.45 4.7)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3aa0a0a7-cf4c-589e-8bb7-fc621d8f3607")
+	)
+	(fp_rect
+		(start -5.4 -4.55)
+		(end 5.4 4.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "214b3dbb-358e-5aec-9959-b3d83de5b539")
+	)
+	(fp_line
+		(start -5 2.25)
+		(end -4 3.25)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "601bc2e4-328e-5685-9865-7e2ecd68f116")
+	)
+	(fp_rect
+		(start -5 -3.25)
+		(end 5 3.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "92141713-a245-5cf9-9f34-663ac5699a93")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "727d90ac-d49c-50fe-bdb7-25b0346cdafe")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.8 3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "76ab9323-66cf-5117-b24d-93348ab91102")
+	)
+	(pad "2" smd roundrect
+		(at -0.6 3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "8f82a0bb-7953-593a-8416-661df494e22d")
+	)
+	(pad "3" smd roundrect
+		(at 1.6 3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "1a3989ab-d993-5f7e-b9ab-1266d49b590f")
+	)
+	(pad "4" smd roundrect
+		(at 3.8 3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "44495110-52ba-5071-bc69-5fdc9c397b1b")
+	)
+	(pad "5" smd roundrect
+		(at 3.8 -3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "b3ca2971-21d0-5520-91d3-b5a88d260332")
+	)
+	(pad "6" smd roundrect
+		(at 1.6 -3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "5f1fd218-593e-5bdb-a85c-04283040751e")
+	)
+	(pad "7" smd roundrect
+		(at -0.6 -3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "6fb2b5de-cb5d-5ac2-a4d5-8aefca1c7397")
+	)
+	(pad "8" smd roundrect
+		(at -3.8 -3.175)
+		(size 0.8 2.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "02710c81-0efd-58b3-bf28-dc607ae93fac")
+	)
+	(embedded_fonts no)
+)

@@ -70,7 +70,7 @@ Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/p
 
 ### Gleisausgänge
 
-- DPDT-Relais HFD4/5-SR (2 A) schaltet beide Pole um.
+- DPDT-Relais HFD4/5-SR (Nennstrom 1 A / 30 V DC, max. Schaltstrom 2 A) schaltet beide Pole um.
 - Abgefallen: PROG und Flash-Halterung. Angezogen: ROLLEN.
 - Das jeweils andere Gleis ist dadurch allpolig getrennt.
 - Bidirektionale TVS SMBJ24CA am Ausgang.
@@ -143,7 +143,7 @@ Alle LCSC-Nummern und Lagerbestände stammen aus der JLCPCB-Teile-API, abgefragt
 | TVS Eingang | SMBJ24A | C123819 | SMB | Ext | 44782 |
 | TVS Gleis | SMBJ24CA | C78416 | SMB | Ext | 54176 |
 | Schottky +5V_TD | B5819W | C8598 | SOD-123 | **Basic** | 1,84 M |
-| Relais DPDT 5 V 2 A | HFD4/5-SR | C64399 | SMD | Ext | 22722 |
+| Relais DPDT 5 V (Nenn 1 A, max. 2 A) | HFD4/5-SR | C64399 | SMD | Ext | 22722 |
 | Relaistreiber | AO3400A | C20917 | SOT-23 | **Basic** | 1,05 M |
 | Freilaufdiode | 1N4148W | C81598 | SOD-123 | **Basic** | 3,63 M |
 | VTGT-Schalter | AO3401A | C15127 | SOT-23 | **Basic** | 1,3 M |
@@ -211,13 +211,20 @@ Zur Bauteilwahl:
 
 6. **Schaltplan-Review (2026-12-06):** Verpolschutz-Gate mit 1 k / 100 k / 100 nF; eigener 3,3-V-LDO, T-Display-3V3 offen; Stromgrenze max. 2,0 A wegen Relais; D3 bleibt (Anode +5V → Kathode +5V_TD), im Schaltplan beschriftet.
 7. **T-Display V1.2 nachgemessen:** Footprint nach den offiziellen LilyGO-Werten (Pin 1 24,00 mm ab USB-Kante, Reihenabstand 22,86 mm). Details in [`prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md).
+8. **Relais-Kontaktstrom (Datenblatt Hongfa HFD4, Rev. 1.00, 2024):**
+   - Kontaktlast (ohmsch), **Nennwert: 1 A bei 30 V DC** (0,3 A bei 125 V AC).
+   - **Maximaler Schaltstrom: 2 A**, max. Schaltleistung 60 W. Zertifiziert ist 2 A / 30 V DC nur bis 40 °C Umgebung, bei 85 °C 1 A / 30 V DC.
+   - Einen eigenen Dauerstrom nennt das Datenblatt nicht.
+   - **Folge:** Die Stromgrenze von max. 2,0 A liegt **nicht unter dem Nennstrom**. Sie liegt genau auf dem Maximalwert.
+   - Im Normalbetrieb ziehen TT-Loks deutlich unter 1 A, und das Programmiergleis ist auf 250 mA begrenzt. Kritisch ist nur das obere Ende der Einstellung.
+   - **Offen:** Stromgrenze auf ≤ 1 A senken oder ein Relais mit höherem Nennstrom verwenden. Unabhängig davon schaltet die Firmware das Relais nur bei abgeschalteter Endstufe (stromlos).
 
 ## Schaltplan (Rev A, Entwurf)
 
 - PDF: [`traeger_tdisplay_schaltplan.pdf`](traeger_tdisplay_schaltplan.pdf)
 - KiCad-Projekt: `traeger_tdisplay.kicad_pro`
 - Blätter: Versorgung, Endstufe, RailCom, Steuerung
-- Eigene Symbole: `lib/traeger.kicad_sym` (DRV8874PWP, T-Display-S3, AO4407A)
+- Eigene Symbole: `lib/traeger.kicad_sym` (DRV8874PWP, T-Display-S3, AO4407A, HFD4-SR)
 
 Der Schaltplan wird aus [`tools/schaltung.py`](tools/schaltung.py) **erzeugt**. Diese Datei ist die einzige Quelle für Bauteile, Werte, Netze, Footprints und LCSC-Nummern.
 Jeder Pin bekommt dabei ein Netzlabel, die Verbindungen ergeben sich also aus den Namen und nicht aus gezeichneten Leitungen.
@@ -271,6 +278,6 @@ Pin-Zuordnungen nach Datenblatt:
 
 Offen für das Layout:
 
-- Eigene Footprints anlegen: T-Display (2 × 12 Buchsen, Reihenabstand 22,86 mm), HFD4-SR, DC-005C (Lötfahnen 1,5 × 0,8 mm).
+- Eigene Footprints (erzeugt von `tools/footprints.py`, Bibliothek `lib/traeger.pretty`): T-Display (2 × 12 Buchsen, Reihenabstand 22,86 mm, Sperrfläche unter der Antenne ab 53 mm von der USB-Kante), HFD4-SR (Lötbild Typ S), DC-005C (Langlöcher 1,6 × 0,9 mm).
 - Am T-Display V1.2 nachmessen: Pin 1 bis USB-Kante (24,00 mm) und Reihenabstand.
 

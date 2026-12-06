@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 from eigene_symbole import library, library_file  # noqa: E402
+import footprints  # noqa: E402
 from kicad_gen import PROJECT, Library, Writer, save, uid  # noqa: E402
 from kicad_pfad import kicad_cli, kicad_share  # noqa: E402
 import schaltung as sch  # noqa: E402
@@ -20,6 +21,7 @@ OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..'))
 def projekt_dateien(lib):
     os.makedirs(os.path.join(OUT, 'lib', 'traeger.pretty'), exist_ok=True)
     save(library_file(lib), os.path.join(OUT, 'lib', 'traeger.kicad_sym'))
+    footprints.alle(os.path.join(OUT, 'lib', 'traeger.pretty'))
     with open(os.path.join(OUT, 'sym-lib-table'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('(sym_lib_table\n  (version 7)\n  (lib (name "traeger")(type "KiCad")'
                 '(uri "${KIPRJMOD}/lib/traeger.kicad_sym")(options "")(descr "Eigene Symbole Trägerplatine"))\n)\n')
@@ -48,6 +50,8 @@ def main():
     # auf das aktuelle KiCad-10-Format hochstufen (Bibliothek und Schaltplan)
     cli = kicad_cli()
     subprocess.run([cli, 'sym', 'upgrade', '--force', os.path.join(OUT, 'lib', 'traeger.kicad_sym')],
+                   check=True, capture_output=True)
+    subprocess.run([cli, 'fp', 'upgrade', '--force', os.path.join(OUT, 'lib', 'traeger.pretty')],
                    check=True, capture_output=True)
     for datei in [PROJECT + '.kicad_sch'] + [s.filename for s in sch.BLAETTER]:
         subprocess.run([cli, 'sch', 'upgrade', '--force', os.path.join(OUT, datei)], check=True, capture_output=True)
