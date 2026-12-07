@@ -1,6 +1,6 @@
 # Trägerplatine T-Display S3 (Teststand / Programmierpult)
 
-**Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A als Entwurf fertig (ERC ohne Befund), Layout folgt nach Freigabe.
+**Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A fertig (ERC ohne Befund). Layout Rev A geroutet (2026-12-07): DRC 0 Fehler, 0 offene Verbindungen. Vor der Bestellung in KiCad sichten (siehe [Layout](#layout-rev-a)).
 Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md)
 
 ## Blockschaltbild
@@ -14,7 +14,7 @@ Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/p
                                             5 V / 2 A   │     │       │    │          │         └──► XH-10 Flash-Halterung
              +5V_TD ◄── Schottky ◄───────────────┤      │     │    IPROPI nFAULT      ▼              (Gleis A/B, UPDI, LEDs)
              (T-Display P2-1)                    ├► Relais    │       │    │   Fenster-Komparator
-                                                 └► LED 5V    │   2,7 k +  │     (2 × LMV331)
+                                                 └► LED 5V    │   5,6 k +  │     (2 × LMV331)
                                                               │   MCP4017  │          │
  ┌──────────── T-Display S3 (ESP32-S3) ───────────────────────┼────────────┼──────────┼────────┐
  │ GPIO1 ◄── I_SENSE ─────────────────────────────────────────┘            │          │        │
@@ -52,8 +52,8 @@ Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/p
 
 - Der Sollwert entsteht über ITRIP: I = VREF / (R_IPROPI · 455 µA/A).
   - VREF ist ein fester Teiler mit 2,5 V.
-  - R_IPROPI = 2,7 kΩ + Digitalpoti MCP4017 (50 kΩ, I2C).
-- Damit sind etwa 2,0 A bis 0,1 A einstellbar. Die Obergrenze von 2,0 A schützt die Relaiskontakte (HFD4: 2 A).
+  - R_IPROPI = 5,6 kΩ + Digitalpoti MCP4017 (50 kΩ, I2C).
+- Damit sind etwa 1,0 A bis 0,1 A einstellbar. Die Obergrenze von 1,0 A schützt die Relaiskontakte (HFD4: Nennstrom 1 A), Rechnung unter „Entscheidungen“ Punkt 8.
 - Programmiergleis: 250 mA.
 - Einschaltwert (Poti in Mitte): ca. 200 mA, also sicher.
 
@@ -205,19 +205,28 @@ Zur Bauteilwahl:
 
 1. **Einbaulage:** Die Trägerplatine sitzt parallel zur schrägen Front, auf geneigten Domen.
 2. **Logikpegel:** Der Wagendecoder läuft mit 3,3 V, UPDI geht direkt. Für 5-V-Ziele gibt es einen unbestückten Footprint für einen Pegelwandler.
-3. **Strom:** Messbereich 1,5 A, Begrenzung bis **2,0 A** einstellbar (ursprünglich 2,5 A; nach Review wegen der 2-A-Relaiskontakte reduziert, R_IPROPI fest 2,7 k).
+3. **Strom:** Messbereich 1,5 A, Begrenzung bis **1,0 A** einstellbar (ursprünglich 2,5 A; wegen des Relais-Nennstroms reduziert, R_IPROPI fest 5,6 k – siehe Punkt 8).
 4. **Bestückung:** THT-Teile (Klemmen, Buchsen, Stecker, Buchsenleisten) werden selbst gelötet. Die JLCPCB-BOM/CPL enthält nur SMD, die THT-Teile stehen in einer separaten Liste.
 5. **Tasten:** BOOT/KEY bekommen Druckstifte senkrecht durch die Front. RST bleibt unbedient.
 
-6. **Schaltplan-Review (2026-12-06):** Verpolschutz-Gate mit 1 k / 100 k / 100 nF; eigener 3,3-V-LDO, T-Display-3V3 offen; Stromgrenze max. 2,0 A wegen Relais; D3 bleibt (Anode +5V → Kathode +5V_TD), im Schaltplan beschriftet.
+6. **Schaltplan-Review (2026-12-06):** Verpolschutz-Gate mit 1 k / 100 k / 100 nF; eigener 3,3-V-LDO, T-Display-3V3 offen; Stromgrenze wegen Relais reduziert (zuerst 2,0 A, endgültig 1,0 A, siehe Punkt 8); D3 bleibt (Anode +5V → Kathode +5V_TD), im Schaltplan beschriftet.
 7. **T-Display V1.2 nachgemessen:** Footprint nach den offiziellen LilyGO-Werten (Pin 1 24,00 mm ab USB-Kante, Reihenabstand 22,86 mm). Details in [`prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md).
-8. **Relais-Kontaktstrom (Datenblatt Hongfa HFD4, Rev. 1.00, 2024):**
-   - Kontaktlast (ohmsch), **Nennwert: 1 A bei 30 V DC** (0,3 A bei 125 V AC).
-   - **Maximaler Schaltstrom: 2 A**, max. Schaltleistung 60 W. Zertifiziert ist 2 A / 30 V DC nur bis 40 °C Umgebung, bei 85 °C 1 A / 30 V DC.
-   - Einen eigenen Dauerstrom nennt das Datenblatt nicht.
-   - **Folge:** Die Stromgrenze von max. 2,0 A liegt **nicht unter dem Nennstrom**. Sie liegt genau auf dem Maximalwert.
-   - Im Normalbetrieb ziehen TT-Loks deutlich unter 1 A, und das Programmiergleis ist auf 250 mA begrenzt. Kritisch ist nur das obere Ende der Einstellung.
-   - **Offen:** Stromgrenze auf ≤ 1 A senken oder ein Relais mit höherem Nennstrom verwenden. Unabhängig davon schaltet die Firmware das Relais nur bei abgeschalteter Endstufe (stromlos).
+8. **Relais-Kontaktstrom – erledigt (2026-12-06): Stromgrenze ≤ 1 A, R_IPROPI fest 5,6 k.**
+   - Datenblatt Hongfa HFD4 (Rev. 1.00, 2024): Kontaktlast ohmsch **Nennwert 1 A bei 30 V DC**; maximaler Schaltstrom 2 A (zertifiziert nur bis 40 °C), max. 60 W.
+   - Bisher 2,7 k ergab max. 2,0 A, also genau den Maximalwert und nicht unter dem Nennstrom. Deshalb jetzt **5,6 k (LCSC C23189)**.
+   - **Rechnung:** ITRIP = VREF / (R_IPROPI · A_IPROPI)
+     - VREF = 3,3 V · 33 k / (10 k + 33 k) = 2,533 V, A_IPROPI = 450 µA/A
+     - R_IPROPI = 5,6 k + R_WB. Für das MCP4017-503 gilt R_WB = Code · 50 k / 127 (393,7 Ω je Schritt) + ca. 100 Ω Schleiferwiderstand.
+
+     | Einstellung | Code | R_IPROPI | ITRIP |
+     |---|---|---|---|
+     | **max. (Poti 0)** | 0 | 5,70 k | **0,99 A** |
+     | **Einschaltwert** (MCP4017 Power-on = Mitte) | 3Fh = 63 | 30,5 k | **185 mA** |
+     | **Programmiergleis 250 mA** | 43 | 22,6 k | **249 mA** (Code 42 → 253 mA) |
+     | min. (Poti voll) | 127 | 55,7 k | 0,10 A |
+
+   - Toleranz: Der Stromspiegel des DRV8874 hat ±7,5 % (0,4–1 A) bzw. ±30 mA (unter 0,4 A). Dazu kommen 1 % Widerstände und die 3,3-V-Toleranz. Die Obergrenze liegt dadurch bei ca. 0,91–1,07 A. Für TT-Loks (deutlich unter 1 A) und das Programmiergleis reicht das.
+   - **Hinweis für die Firmware:** maximale Stromgrenze **1 A**, d. h. Poti-Code nie unter 0 (Hardware-Anschlag). Programmiergleis mit Code ≥ 43 (≤ 250 mA). Das Relais nur bei abgeschalteter Endstufe umschalten (stromlos).
 
 ## Schaltplan (Rev A, Entwurf)
 
@@ -238,6 +247,46 @@ python pruefe.py         # Netzliste aus KiCad gegen schaltung.py prüfen
 python pruefe.py --lcsc  # zusätzlich LCSC-Nummern/Lager über die JLCPCB-API prüfen
 ```
 
+## Layout (Rev A)
+
+| Oberseite | Unterseite (gespiegelt) |
+|---|---|
+| ![Oberseite](docs/layout_rev_a_oben.png) | ![Unterseite](docs/layout_rev_a_unten.png) |
+
+Ablauf (KiCad-Python `"C:\Program Files\KiCad\10.0\bin\python.exe" -I …`, aus dem Projektordner):
+
+```
+tools\platine.py --neu      # Platine aus dem Schaltplan, freigegebene Platzierung (Tabelle PLATZ)
+tools\route.py              # Thermovias, Vorrouten, Sperrflächen, Freerouting, GND-Flächen
+tools\nacharbeit.py         # gezielte Handkorrekturen am übernommenen Lauf (siehe Skriptkopf)
+tools\pruefe_layout.py      # sechs Layoutvorgaben
+python -I tools\layout_bilder.py   # PNGs nach docs/ (System-Python mit matplotlib)
+```
+
+- **Vorrouten** (`tools/vorrouten.py`, fixiert): Leistungspfad Eingang → Q1 → F1 → R4 → VM. Kelvin-Leitungen R4 → INA180 (0,25 mm). Step-down-Schleife. Obere Pinreihe des DRV8874. Fanout des INA180.
+  - DRV8874: C14 um 180° gedreht und C15 um 0,5 mm verschoben, damit CPH/CPL kreuzungsfrei laufen und VM senkrecht zwischen den C15-Pads zur VM-Schiene gehen kann. Die GND-Pins gehen direkt aufs Exposed Pad.
+  - INA180: Kelvin-Leitungen und R4 umschließen Pin 1/2/5. ISENSE_RAW und GND laufen mit 0,14 mm durch den Kanal zwischen den Pinreihen. +3V3 springt 3 mm über B.Cu zu C9 (C9 dafür gedreht). Das ist die einzige Signalleitung auf B.Cu unter dem INA180.
+- **Sperrflächen während Freerouting:** B.Cu unter INA180, DRV8874 und den Komparatoren U6/U7 (geschlossene GND-Fläche). F.Cu über dem INA180 (kein Anschluss an die Kelvin-Pins). 0,6 mm Randstreifen, weil Freerouting den Kantenabstand nicht kennt. Dauerhaft: keine Leiterbahnen unter L1.
+- **Freerouting** 2.6 (Java mit `-Xmx6g`) in zwei Stufen:
+  1. nur Verbindungen herstellen, max. 15 min; Zwischenstand in `freerouting/` (nicht im Repo)
+  2. Optimierung auf dem Zwischenstand, max. 20 Durchgänge bzw. 15 min
+
+  Die Ergebnisse streuen von Lauf zu Lauf. Übernommen ist der erste vollständig verbundene Lauf (Lauf 5 von 6). `tools/nacharbeit.py` verlegt dort den Anschluss von TP5 weg vom Kelvin-Eingang IN−.
+- **Prüfung** (`tools/pruefe_layout.py`): alle sechs Punkte ok.
+  - Kelvin-Anschluss: je eine 0,25-mm-Leitung an U3 Pin 3/4.
+  - Leistungspfad: ≥ 0,8 mm (VM/OUT ≥ 0,5 mm). Ausnahmen: Pinreihe DRV8874 mit 0,4 mm, VIN-Abzweig zum Step-down-Eingang mit 0,6 mm.
+  - RailCom-Netze: ≥ 3 mm vom Schaltknoten.
+  - Step-down: keine Leiterbahn unter L1.
+  - B.Cu ohne Signalleitungen unter INA180, DRV8874 und Komparatoren.
+  - Antennenbereich kupferfrei.
+- **DRC** (kicad-cli, mit Schaltplanabgleich): 0 Fehler, 0 offene Verbindungen. 132 Warnungen:
+  - 130 × Bestückungsdruck (Referenzen überlappen sich, liegen auf Pads oder am Rand; die Fertigung beschneidet sie). Nur Optik.
+  - 2 × `track_dangling`: Freerouting-Reststücke von 0,0005 mm an Knicken, elektrisch bedeutungslos.
+- **Kennzahlen:** 277 Vias (266 × 0,6/0,3 mm, 11 × 0,8/0,4 mm im Leistungspfad und an C11/D2), davon 12 Thermovias unter dem DRV8874.
+  - Leiterbahnbreiten: VIN_RAW/VIN_PROT 1,0 mm (Pinanschlüsse 0,8 mm). VIN 1,0/0,8 mm, Abzweig Step-down 0,6 mm. TRK_A, ROLL_A/B, PROG_A/B durchgehend 0,8 mm. VM/OUT1/OUT2 0,5 mm (VM ab R4 0,8 mm), an der Pinreihe des DRV8874 0,4 mm, OUT2 kurz 0,3 mm (≤ 1 mm, Freerouting-Einschnürung am Pin). Kelvin 0,25 mm.
+
+**Vor der Bestellung sichten:** Das Layout ist autogeroutet. Unter Step-down, Eingang, DRV8874, INA180 und Komparatoren ist die GND-Fläche auf B.Cu geschlossen. Unter dem T-Display und links davon ist sie von Signalleitungen in viele Inseln zerteilt. Für einen ersten Prototyp reicht das. Für Rev B lohnt Handrouting der Logikleitungen (ESP32 ↔ TCA9555/RailCom/Flash-Halterung) auf F.Cu.
+
 ## Fertigungsdaten (JLCPCB)
 
 Die Fertigungsdaten erzeugt [`fertigung.py`](fertigung.py) im Projektordner. Es ruft nur `kicad-cli` auf und braucht keine Plugins:
@@ -253,7 +302,7 @@ Die Dateien landen in `fertigung/`:
 |---|---|
 | `traeger_tdisplay_gerber.zip` | Gerber und Excellon-Bohrdaten (PTH/NPTH getrennt) |
 | `traeger_tdisplay_bom_jlcpcb.csv` | BOM für JLCPCB: nur SMD, ohne DNP. Spalten: Comment, Designator, Footprint, LCSC Part # |
-| `traeger_tdisplay_cpl_jlcpcb.csv` | Bestückungsdaten (CPL), nur SMD |
+| `traeger_tdisplay_cpl_jlcpcb.csv` | Bestückungsdaten (CPL), nur SMD. Drehungen für JLCPCB korrigiert: SOT-23/-5/-6, TSOT-23, SOT-363 und Elko +180°, SOIC/TSSOP/HTSSOP +270° (Tabelle `DREH_KORREKTUR` in `fertigung.py`). In der Bestückungsvorschau von JLCPCB trotzdem kontrollieren, besonders K1, J5, D1–D10 |
 | `traeger_tdisplay_tht_selbst.csv` | THT-Teile zum Selbstlöten und unbestückte Teile |
 
 Ob ein Teil SMD oder THT ist, liest das Skript aus dem `(attr …)` des Footprints.

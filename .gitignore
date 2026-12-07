@@ -38,6 +38,15 @@ fp-info-cache
 _autosave-*
 # ERC-/DRC-Berichte (werden bei jedem Lauf neu erzeugt)
 *.rpt
+# Lokaler Verlauf von KiCad 10 (Datei > Lokaler Verlauf)
+.history/
+# Freerouting-Zwischendateien (Specctra)
+*.dsn
+*.ses
+# Zwischenstände und Protokolle von tools/route.py
+freerouting/
+# Norton-Arbeitsordner
+_norton_/
 
 # --- System / Editor ---
 .DS_Store

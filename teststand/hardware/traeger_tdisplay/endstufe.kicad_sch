@@ -3517,7 +3517,7 @@
 		)
 		(uuid "f8caef6b-4115-5620-9323-77b7936be660")
 	)
-	(text "Stromgrenze: VREF = 3,3 V · 33k/43k = 2,53 V; R_IPROPI = 2,7 k + MCP4017 (0…50 k, Rheostat W–B).\n  Poti 0 → max. ca. 2,0 A (Relais HFD4: Kontakte 2 A), Mitte (Einschaltwert, 25 k) → ca. 0,2 A, Prog.-Gleis 250 mA → ca. 20 k.\nIMODE = 20 k: Cycle-by-Cycle-Begrenzung, nFAULT meldet ITRIP sofort; Überstrom > 6 A mit Auto-Retry.\nEN = 0 (bei nSLEEP = 1): Bremse, beide Low-Side-FETs an = RailCom-Cutout.\nShunt auf der High-Side, weil GND/PGND am DRV8874 max. ±0,3 V auseinander liegen dürfen.\nRelais nur bei abgeschalteter Endstufe umschalten (Firmware)."
+	(text "Stromgrenze: VREF = 3,3 V · 33k/43k = 2,53 V; R_IPROPI = 5,6 k + MCP4017 (0…50 k, Rheostat W–B).\n  Poti 0 → max. ca. 0,99 A (Relais HFD4: Nennstrom 1 A), Einschaltwert 3Fh → ca. 185 mA, Prog.-Gleis 250 mA → Code 43 (≈ 17 k).\nIMODE = 20 k: Cycle-by-Cycle-Begrenzung, nFAULT meldet ITRIP sofort; Überstrom > 6 A mit Auto-Retry.\nEN = 0 (bei nSLEEP = 1): Bremse, beide Low-Side-FETs an = RailCom-Cutout.\nShunt auf der High-Side, weil GND/PGND am DRV8874 max. ±0,3 V auseinander liegen dürfen.\nRelais nur bei abgeschalteter Endstufe umschalten (Firmware)."
 		(exclude_from_sim no)
 		(at 90 240 0)
 		(effects
@@ -9830,7 +9830,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2k7"
+		(property "Value" "5k6"
 			(at 57.15 132.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9874,7 +9874,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C13167"
+		(property "LCSC" "C23189"
 			(at 54.61 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -10881,7 +10881,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias"
+		(property "Footprint" "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm"
 			(at 246.38 59.69 0)
 			(hide yes)
 			(show_name no)

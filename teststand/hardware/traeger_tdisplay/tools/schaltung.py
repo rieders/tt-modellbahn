@@ -24,7 +24,7 @@ TP = 'TestPoint:TestPoint_Pad_D1.5mm'
 # Alle Nummern über die JLCPCB-Teile-API geprüft (tools/pruefe_lcsc.py).
 LCSC_R = {  # 0603, 1 %
     '10R': None, '100R': 'C22775', '270R': 'C22966', '470R': 'C23179', '680R': 'C23228',
-    '1k': 'C21190', '1k5': 'C22843', '2k2': 'C4190', '2k7': 'C13167', '4k7': 'C23162', '10k': 'C25804',
+    '1k': 'C21190', '1k5': 'C22843', '2k2': 'C4190', '2k7': 'C13167', '5k6': 'C23189', '4k7': 'C23162', '10k': 'C25804',
     '20k': 'C4184', '33k': 'C4216', '47k': 'C25819', '100k': 'C25803', '180k': 'C22827',
     '220k': 'C22961',
 }
@@ -124,14 +124,14 @@ U_DRV = Part(ref('U'), 'traeger:DRV8874PWP', 'DRV8874PWPR',
              {1: 'DCC_EN', 2: 'DCC_PH', 3: 'DRV_nSLEEP', 4: 'DRV_nFAULT', 5: 'DRV_VREF', 6: 'DRV_IPROPI',
               7: 'DRV_IMODE', 8: 'OUT1', 9: 'GND', 10: 'OUT2', 11: 'VM', 12: 'DRV_VCP', 13: 'DRV_CPH',
               14: 'DRV_CPL', 15: 'GND', 16: 'GND', 17: 'GND'},
-             'Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias', 'C1855818')
+             'Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm', 'C1855818')
 C_CP = C('22n', 'DRV_CPH', 'DRV_CPL')
 C_VCP = C('100n', 'DRV_VCP', 'VM')
 R_IMODE = R('20k', 'DRV_IMODE', 'GND', note='IMODE Stufe 2: Cycle-by-Cycle, Auto-Retry')
 R_VR1 = R('10k', '+3V3', 'DRV_VREF')
 R_VR2 = R('33k', 'DRV_VREF', 'GND')
 C_VR = C('100n', 'DRV_VREF', 'GND')
-R_IP = R('2k7', 'DRV_IPROPI', 'IPROPI_POT', note='begrenzt ITRIP auf max. ca. 2,0 A (Relais-Kontakte 2 A)')
+R_IP = R('5k6', 'DRV_IPROPI', 'IPROPI_POT', note='begrenzt ITRIP auf max. ca. 1,0 A (Relais HFD4: Nennstrom 1 A)')
 U_POT = Part(ref('U'), 'Potentiometer_Digital:MCP4017-xxxxLT', 'MCP4017T-503E', {1: '+3V3', 2: 'GND', 3: 'I2C_SCL',
                                                                                 4: 'I2C_SDA', 5: 'GND', 6: 'IPROPI_POT'},
              'Package_TO_SOT_SMD:SOT-363_SC-70-6', 'C478095')
@@ -172,8 +172,8 @@ blatt_endstufe = Sheet('Endstufe', 'endstufe.kicad_sch', 3, [
           [R_RC, D_RC1, D_RC2, D_RC3, D_RC4, D_TVS2]),
     Block('Umschaltung Rollenprüfstand / Programmiergleis', 220, 165, 190, [K_REL, Q_REL, R_RG, R_RGD, D_FW, J_ROLL, J_PROG]),
     Block('', 20, 235, 60, PWR2),
-], notes=[(90, 240, 'Stromgrenze: VREF = 3,3 V · 33k/43k = 2,53 V; R_IPROPI = 2,7 k + MCP4017 (0…50 k, Rheostat W–B).\n'
-                    '  Poti 0 → max. ca. 2,0 A (Relais HFD4: Kontakte 2 A), Mitte (Einschaltwert, 25 k) → ca. 0,2 A, Prog.-Gleis 250 mA → ca. 20 k.\n'
+], notes=[(90, 240, 'Stromgrenze: VREF = 3,3 V · 33k/43k = 2,53 V; R_IPROPI = 5,6 k + MCP4017 (0…50 k, Rheostat W–B).\n'
+                    '  Poti 0 → max. ca. 0,99 A (Relais HFD4: Nennstrom 1 A), Einschaltwert 3Fh → ca. 185 mA, Prog.-Gleis 250 mA → Code 43 (≈ 17 k).\n'
                     'IMODE = 20 k: Cycle-by-Cycle-Begrenzung, nFAULT meldet ITRIP sofort; Überstrom > 6 A mit Auto-Retry.\n'
                     'EN = 0 (bei nSLEEP = 1): Bremse, beide Low-Side-FETs an = RailCom-Cutout.\n'
                     'Shunt auf der High-Side, weil GND/PGND am DRV8874 max. ±0,3 V auseinander liegen dürfen.\n'

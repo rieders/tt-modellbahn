@@ -1,0 +1,3 @@
+# STLs werden aus pult.scad erzeugt (tools/pruefe.py --stl) und nicht eingecheckt
+*.stl
+stl/

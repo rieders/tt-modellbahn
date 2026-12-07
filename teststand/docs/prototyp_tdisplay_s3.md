@@ -146,10 +146,29 @@ TCA9555, Port 1:
 | Pin | Signal | Bemerkung |
 |---|---|---|
 | P10–P13 | `TLED1`–`TLED4` | Test-LEDs der Flash-Halterung |
-| P14–P17 | Reserve | auf Lötpads, z. B. für einen Summer |
+| P14 | `TASTE_F0` | Eingang: Lichttest-Taster F0 im Deckel, schaltet gegen GND (J6-1 / J6-5) |
+| P15 | `TASTE_F1` | Eingang: Lichttest-Taster F1 im Deckel, schaltet gegen GND (J6-2 / J6-5) |
+| P16–P17 | Reserve | auf J6, z. B. für einen Summer |
+
+Die Taster sind 7-mm-Drucktaster (vorverdrahtet). Die Litzen werden direkt in J6 eingelötet, denn Stiftleiste plus Dupont-Buchse passt nicht unter den Deckel.
+Als Pull-up dienen die internen 100-k-Pull-ups des TCA9555. `~INT` ist nicht angeschlossen, die Firmware fragt die Taster zyklisch ab (z. B. alle 20 ms, mit Entprellung).
 
 Sicherer Zustand nach Reset: Die Expander-Ausgänge sind hochohmig. Dadurch ist nSLEEP = 0 und das Relais abgefallen (Programmiergleis).
 Das Digitalpoti startet in Mittelstellung, das entspricht etwa 200 mA. Erst die Firmware schaltet die Endstufe frei.
+
+## Steckbrett-Prototyp (vor der Trägerplatine)
+
+Zum Erproben von Strommessung und ACK-Erkennung, bevor die Trägerplatine da ist, dienen **2 × INA219-Modul** am I2C des T-Display.
+Sie gehören **nur zum Steckbrett-Aufbau**. Auf der Trägerplatine übernehmen INA180 (Shunt) und der IPROPI-Ausgang des DRV8874 diese Aufgabe.
+
+| Modul | Adresse | Messstelle | Zweck |
+|---|---|---|---|
+| INA219 Nr. 1 | 0x40 (Standard) | in einer Gleisleitung hinter der H-Brücke | Gleisstrom, ACK-Impulse (≥ 60 mA für ca. 6 ms) |
+| INA219 Nr. 2 | 0x41 (A0 gebrückt) | Versorgungseingang 15–18 V | Gesamtstrom, Vergleich mit der Gleismessung |
+
+- Die Module haben meist einen Shunt von 0,1 Ω. Damit reicht der Messbereich bis ±3,2 A; mit 12 Bit und Mittelung über 2 Messungen dauert eine Messung etwa 1,1 ms. Das genügt, um einen ACK-Impuls von 6 ms sicher zu erkennen.
+- Gleichtaktbereich 0–26 V: Beide Gleisleitungen liegen zwischen GND und VM, VM also höchstens 26 V (15–18 V passt). In der Gleisleitung wechselt das Vorzeichen mit der DCC-Polarität, die Firmware wertet den Betrag aus.
+- Die Adressen kollidieren nicht mit TCA9555 (0x20) und MCP4017 (0x2F).
 
 ## Hinweise
 

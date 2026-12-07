@@ -151,6 +151,17 @@
 		(uuid "8c392029-90d8-554a-91a9-e0f11126111c")
 	)
 	(fp_rect
+		(start -1.07 17.5)
+		(end 23.93 24)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "67134eb6-0578-5d9e-8467-f707e8538694")
+	)
+	(fp_rect
 		(start 0.08 -30.9)
 		(end 22.78 11.82)
 		(stroke
@@ -213,6 +224,17 @@
 			(font
 				(size 0.8 0.8)
 				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "JST (Rückseite T-Display)"
+		(at 11.43 20.8 0)
+		(layer "F.Fab")
+		(uuid "a49b11d9-cbde-5ef4-8753-baf2f41babf3")
+		(effects
+			(font
+				(size 0.7 0.7)
+				(thickness 0.105)
 			)
 		)
 	)
@@ -418,6 +440,37 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "9990c542-54a7-5748-a251-f2618583224d")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "fae1828e-419c-5ed5-96ba-a1ba0f4467af")
+		(name "JST-Stecker_T-Display")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints not_allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -1.87 24.5) (xy 24.73 24.5) (xy 24.73 13) (xy -1.87 13)
+			)
+		)
 	)
 	(zone
 		(layers "F.Cu" "B.Cu")

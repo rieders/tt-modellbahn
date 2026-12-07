@@ -35,7 +35,27 @@ def projekt_dateien(lib):
         data = {**json.load(open(vorlage, encoding='utf-8')), **{k: v for k, v in data.items() if k == 'sheets'}}
     data['meta']['filename'] = PROJECT + '.kicad_pro'
     data['sheets'] = [[uid('root'), 'Root']] + [[uid('sheet/' + s.filename), s.name] for s in sch.BLAETTER]
+    netzklassen(data)
     json.dump(data, open(pro, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
+
+
+# Netzklassen fürs Layout: Name, Leiterbahn, Abstand, Via-Ø, Via-Bohrung, Netze
+NETZKLASSEN = [
+    ('Leistung', 0.8, 0.25, 0.8, 0.4, ['VIN_RAW', 'VIN_PROT', 'VIN', 'TRK_A', 'ROLL_A', 'ROLL_B', 'PROG_A', 'PROG_B']),
+    # DRV8874-Pins (HTSSOP, 0,65 mm Raster): 0,5 mm passt an die Pins und reicht für max. 1 A
+    ('Leistung_DRV', 0.5, 0.2, 0.8, 0.4, ['VM', 'OUT1', 'OUT2']),
+    ('Versorgung', 0.5, 0.2, 0.6, 0.3, ['GND', '+5V', '+5V_TD', 'SW5', 'VCC_TGT', 'VTGT_SW']),
+    ('Versorgung_fein', 0.4, 0.2, 0.6, 0.3, ['+3V3']),
+]
+
+
+def netzklassen(data):
+    ns = data.setdefault('net_settings', {})
+    basis = next(c for c in ns.get('classes', []) if c['name'] == 'Default')
+    ns['classes'] = [basis] + [{**basis, 'name': n, 'track_width': b, 'clearance': a, 'via_diameter': vd,
+                                'via_drill': vb, 'priority': i}
+                               for i, (n, b, a, vd, vb, _) in enumerate(NETZKLASSEN)]
+    ns['netclass_patterns'] = [{'netclass': n, 'pattern': net} for n, *_, nets in NETZKLASSEN for net in nets]
 
 
 def main():

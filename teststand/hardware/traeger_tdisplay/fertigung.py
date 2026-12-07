@@ -151,22 +151,49 @@ def gerber_und_bohrdaten():
     print(f'Gerber + Bohrdaten: {len(os.listdir(gdir))} Dateien → {os.path.relpath(zipname, HIER)}')
 
 
+# Drehkorrektur KiCad → JLCPCB (Nulllage der JLCPCB-Bibliothek weicht ab), Muster auf den Footprint-Namen.
+# Werte wie in den verbreiteten Tabellen (JLC-Kicad-Tools / kicad-jlcpcb-tools); nach dem Hochladen in der
+# Bestückungsvorschau von JLCPCB kontrollieren (Pin 1, Polarität).
+DREH_KORREKTUR = [
+    (r'^SOT-23', 180),            # SOT-23, SOT-23-5, SOT-23-6
+    (r'^TSOT-23', 180),
+    (r'^SOT-363|^SOT-353|^SC-70', 180),
+    (r'^SOT-223', 180),
+    (r'^SOIC-', 270),
+    (r'^HTSSOP-|^TSSOP-|^MSOP-|^SOP-', 270),
+    (r'^CP_Elec', 180),
+]
+
+
+def dreh_korrektur(package):
+    for muster, grad in DREH_KORREKTUR:
+        if re.search(muster, package):
+            return grad
+    return 0
+
+
 def cpl():
     tmp = os.path.join(tempfile.gettempdir(), PROJEKT + '_pos.csv')
     lauf('pcb', 'export', 'pos', '-o', tmp, '--format', 'csv', '--units', 'mm', '--side', 'both',
          '--smd-only', '--exclude-dnp', PCB)
     ziel = os.path.join(AUS, PROJEKT + '_cpl_jlcpcb.csv')
-    n = 0
+    n, korrigiert = 0, OrderedDict()
     with open(tmp, encoding='utf-8', newline='') as f, open(ziel, 'w', encoding='utf-8', newline='') as g:
         w = csv.writer(g)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         for z in csv.DictReader(f):
             seite = 'Top' if z['Side'].strip().lower() in ('top', 'front') else 'Bottom'
+            k = dreh_korrektur(z['Package'])
+            if k:
+                korrigiert.setdefault((z['Package'], k), []).append(z['Ref'])
+            rot = (float(z['Rot']) + k) % 360
             w.writerow([z['Ref'], f"{float(z['PosX']):.4f}mm", f"{float(z['PosY']):.4f}mm", seite,
-                        f"{float(z['Rot']):.1f}"])
+                        f"{rot:.1f}"])
             n += 1
     print(f'CPL: {n} SMD-Bauteile → {os.path.relpath(ziel, HIER)}')
-    print('Hinweis: Drehungen im JLCPCB-Bestückungsvorschau prüfen (Bibliotheksnullage kann abweichen).')
+    for (pkg, k), refs in korrigiert.items():
+        print(f'  Drehung +{k}°: {pkg} ({", ".join(sorted(refs, key=ref_sort))})')
+    print('Hinweis: Drehungen in der JLCPCB-Bestückungsvorschau prüfen (Bibliotheksnullage kann abweichen).')
 
 
 def main():

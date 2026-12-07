@@ -57,13 +57,19 @@ class Fp:
         self.items.append(f'(pad "{num}" smd roundrect (at {x:.3f} {y:.3f}) (size {sx} {sy}) '
                           f'(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.15) {self._id()})')
 
-    def keepout(self, name, pts):
+    def keepout(self, name, pts, nur_bauteile=False):
+        """Sperrfläche: entweder kein Kupfer (Antenne) oder nur keine Bauteile (Leiterbahnen erlaubt)."""
         p = ' '.join(f'(xy {x:.3f} {y:.3f})' for x, y in pts)
+        if nur_bauteile:
+            lagen, regel = '"F.Cu"', ('(keepout (tracks allowed) (vias allowed) (pads allowed) (copperpour allowed) '
+                                      '(footprints not_allowed))')
+        else:
+            lagen, regel = '"F.Cu" "B.Cu"', ('(keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) '
+                                             '(copperpour not_allowed) (footprints allowed))')
         self.items.append(
-            f'(zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") {self._id()} (name "{name}") (hatch edge 0.5) '
+            f'(zone (net 0) (net_name "") (layers {lagen}) {self._id()} (name "{name}") (hatch edge 0.5) '
             '(connect_pads (clearance 0)) (min_thickness 0.25) (filled_areas_thickness no) '
-            '(keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) '
-            '(footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) '
+            f'{regel} (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) '
             f'(polygon (pts {p})))')
 
     def text_fields(self, ref_xy, val_xy):
@@ -123,6 +129,13 @@ def tdisplay():
     # Antennen-Freiraum: kein Kupfer ab 53 mm von der USB-Kante bis 2 mm über das Platinenende
     a = usb - 53.0
     f.keepout('Antenne_T-Display', [(cx - 14, a), (cx + 14, a), (cx + 14, ende - 2), (cx - 14, ende - 2)])
+    # Rückseite an der USB-Kante: Akkustecker JST 1,25 und I2C-Buchse (4-pol.), evtl. höher als 3,5 mm.
+    # Vorläufig keine Bauteile darunter (Leiterbahnen erlaubt), bis die Höhe nachgemessen ist.
+    j = usb - 11.0
+    f.keepout('JST-Stecker_T-Display', [(cx - 13.3, usb + 0.5), (cx + 13.3, usb + 0.5), (cx + 13.3, j), (cx - 13.3, j)],
+              nur_bauteile=True)
+    f.rect('F.Fab', cx - 12.5, usb - 6.5, cx + 12.5, usb)
+    f.text('F.Fab', cx, usb - 3.2, 'JST (Rückseite T-Display)', 0.7)
     return f, (cx, usb + 5), (cx, -5 * P)
 
 
