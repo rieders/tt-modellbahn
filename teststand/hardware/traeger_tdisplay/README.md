@@ -1,6 +1,6 @@
 # Trägerplatine T-Display S3 (Teststand / Programmierpult)
 
-**Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A fertig (ERC ohne Befund). Layout Rev A geroutet (2026-12-07): DRC 0 Fehler, 0 offene Verbindungen. Vor der Bestellung in KiCad sichten (siehe [Layout](#layout-rev-a)).
+**Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A fertig (ERC ohne Befund). Layout Rev A geroutet und nachgebessert (2026-12-07): DRC 0 Fehler, 0 offene Verbindungen, bestellfertig (siehe [Layout](#layout-rev-a) und [Bestellung](docs/bestellung_jlcpcb.md)).
 Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md)
 
 ## Blockschaltbild
@@ -253,25 +253,30 @@ python pruefe.py --lcsc  # zusätzlich LCSC-Nummern/Lager über die JLCPCB-API p
 |---|---|
 | ![Oberseite](docs/layout_rev_a_oben.png) | ![Unterseite](docs/layout_rev_a_unten.png) |
 
+Bestückungsdruck (3D-Ansicht aus `kicad-cli pcb render`): [`docs/bestueckung_rev_a_oben.png`](docs/bestueckung_rev_a_oben.png). Bestellung: [`docs/bestellung_jlcpcb.md`](docs/bestellung_jlcpcb.md).
+
 Ablauf (KiCad-Python `"C:\Program Files\KiCad\10.0\bin\python.exe" -I …`, aus dem Projektordner):
 
 ```
 tools\platine.py --neu      # Platine aus dem Schaltplan, freigegebene Platzierung (Tabelle PLATZ)
 tools\route.py              # Thermovias, Vorrouten, Sperrflächen, Freerouting, GND-Flächen
 tools\nacharbeit.py         # gezielte Handkorrekturen am übernommenen Lauf (siehe Skriptkopf)
+tools\gnd_naehen.py         # Stitching-Vias: GND-Inseln an die Fläche der anderen Lage anbinden
+tools\beschriftung.py       # Referenzen frei von Pads/Vias/Rand setzen, Polaritätsmarken prüfen
 tools\pruefe_layout.py      # sechs Layoutvorgaben
 python -I tools\layout_bilder.py   # PNGs nach docs/ (System-Python mit matplotlib)
 ```
 
 - **Vorrouten** (`tools/vorrouten.py`, fixiert): Leistungspfad Eingang → Q1 → F1 → R4 → VM. Kelvin-Leitungen R4 → INA180 (0,25 mm). Step-down-Schleife. Obere Pinreihe des DRV8874. Fanout des INA180.
   - DRV8874: C14 um 180° gedreht und C15 um 0,5 mm verschoben, damit CPH/CPL kreuzungsfrei laufen und VM senkrecht zwischen den C15-Pads zur VM-Schiene gehen kann. Die GND-Pins gehen direkt aufs Exposed Pad.
-  - INA180: Kelvin-Leitungen und R4 umschließen Pin 1/2/5. ISENSE_RAW und GND laufen mit 0,14 mm durch den Kanal zwischen den Pinreihen. +3V3 springt 3 mm über B.Cu zu C9 (C9 dafür gedreht). Das ist die einzige Signalleitung auf B.Cu unter dem INA180.
+  - INA180: Kelvin-Leitungen und R4 umschließen Pin 1/2/5. ISENSE_RAW läuft mit 0,2 mm allein durch den Kanal zwischen den Pinreihen zu R5. GND (Pin 2) geht über ein eigenes Via links neben dem Pin direkt auf die GND-Fläche unten; dafür liegt die linke Kelvin-Leitung 0,55 mm weiter links und C9 0,35 mm weiter links. +3V3 springt 3 mm über B.Cu zu C9 (C9 dafür gedreht). Das ist die einzige Signalleitung auf B.Cu unter dem INA180. Mindestbreite auf der ganzen Platine wieder 0,2 mm (`min_track_width`).
 - **Sperrflächen während Freerouting:** B.Cu unter INA180, DRV8874 und den Komparatoren U6/U7 (geschlossene GND-Fläche). F.Cu über dem INA180 (kein Anschluss an die Kelvin-Pins). 0,6 mm Randstreifen, weil Freerouting den Kantenabstand nicht kennt. Dauerhaft: keine Leiterbahnen unter L1.
 - **Freerouting** 2.6 (Java mit `-Xmx6g`) in zwei Stufen:
   1. nur Verbindungen herstellen, max. 15 min; Zwischenstand in `freerouting/` (nicht im Repo)
   2. Optimierung auf dem Zwischenstand, max. 20 Durchgänge bzw. 15 min
 
-  Die Ergebnisse streuen von Lauf zu Lauf. Übernommen ist der erste vollständig verbundene Lauf (Lauf 5 von 6). `tools/nacharbeit.py` verlegt dort den Anschluss von TP5 weg vom Kelvin-Eingang IN−.
+  Die Ergebnisse streuen von Lauf zu Lauf. Übernommen ist der erste vollständig verbundene Lauf (Lauf 5 von 6). `tools/nacharbeit.py` verlegt dort den Anschluss von TP5 weg vom Kelvin-Eingang IN−. Es baut den INA180-Anschluss auf ≥ 0,2 mm um, verbreitert drei 0,15-mm-Einschnürungen an U9 und streicht vier tote Reststücke.
+- **GND-Flächen** (`tools/gnd_naehen.py`): Inselmodus „immer entfernen“ auf beiden Lagen, es bleiben also keine Inseln ohne Verbindung. 43 Stitching-Vias (0,6/0,3 mm): 7 binden Inseln an die Fläche der anderen Lage an (u. a. unter und links vom T-Display, unter den Komparatoren und an J7), 36 bilden ein lockeres Raster (≥ 7 mm Abstand). Ergebnis: 27 Inseln, 26 davon über Vias/THT im Flächenverbund. Die übrige ist 2,9 mm² groß und hängt an einem Pad von U9. Keine Insel unter 10 mm² ohne Anbindung.
 - **Prüfung** (`tools/pruefe_layout.py`): alle sechs Punkte ok.
   - Kelvin-Anschluss: je eine 0,25-mm-Leitung an U3 Pin 3/4.
   - Leistungspfad: ≥ 0,8 mm (VM/OUT ≥ 0,5 mm). Ausnahmen: Pinreihe DRV8874 mit 0,4 mm, VIN-Abzweig zum Step-down-Eingang mit 0,6 mm.
@@ -279,13 +284,14 @@ python -I tools\layout_bilder.py   # PNGs nach docs/ (System-Python mit matplotl
   - Step-down: keine Leiterbahn unter L1.
   - B.Cu ohne Signalleitungen unter INA180, DRV8874 und Komparatoren.
   - Antennenbereich kupferfrei.
-- **DRC** (kicad-cli, mit Schaltplanabgleich): 0 Fehler, 0 offene Verbindungen. 132 Warnungen:
-  - 130 × Bestückungsdruck (Referenzen überlappen sich, liegen auf Pads oder am Rand; die Fertigung beschneidet sie). Nur Optik.
-  - 2 × `track_dangling`: Freerouting-Reststücke von 0,0005 mm an Knicken, elektrisch bedeutungslos.
-- **Kennzahlen:** 277 Vias (266 × 0,6/0,3 mm, 11 × 0,8/0,4 mm im Leistungspfad und an C11/D2), davon 12 Thermovias unter dem DRV8874.
+- **Bestückungsdruck** (`tools/beschriftung.py`): Referenzen 0,8 mm / 0,15 mm, jeweils an der nächsten freien Stelle am Bauteil. Sie liegen nicht auf Pads, Vias, anderem Druck oder am Rand. Montagelöcher haben keine Referenz. R11 (100 k, zwischen R10 und R12) hat keinen freien Platz in Bauteilnähe und steht nur in der Bestückungsliste. Polaritäts- und Pin-1-Marken von Dioden, LEDs, Elko C11, ICs und Transistoren (31 Bauteile) liegen alle frei.
+- **DRC** (kicad-cli, mit Schaltplanabgleich): 0 Fehler, 0 offene Verbindungen. 8 Warnungen, alle an unveränderten Bibliotheksumrissen:
+  - 7 × `silk_edge_clearance`: Umrisse von J1 (DC-Buchse), J2–J4 (Klemmen) und J9 (XH-Stecker). Die Stecker ragen bewusst über die Platinenkante, der Hersteller schneidet den Druck am Rand ab.
+  - 1 × `silk_over_copper`: Umriss von J1 über dem eigenen Pad 1 (Bibliotheksfootprint), wird beim Belichten ausgespart.
+- **Kennzahlen:** 321 Vias (310 × 0,6/0,3 mm, 11 × 0,8/0,4 mm im Leistungspfad und an C11/D2), davon 12 Thermovias unter dem DRV8874 und 43 Stitching-Vias. Platine 100,1 × 72,1 mm.
   - Leiterbahnbreiten: VIN_RAW/VIN_PROT 1,0 mm (Pinanschlüsse 0,8 mm). VIN 1,0/0,8 mm, Abzweig Step-down 0,6 mm. TRK_A, ROLL_A/B, PROG_A/B durchgehend 0,8 mm. VM/OUT1/OUT2 0,5 mm (VM ab R4 0,8 mm), an der Pinreihe des DRV8874 0,4 mm, OUT2 kurz 0,3 mm (≤ 1 mm, Freerouting-Einschnürung am Pin). Kelvin 0,25 mm.
 
-**Vor der Bestellung sichten:** Das Layout ist autogeroutet. Unter Step-down, Eingang, DRV8874, INA180 und Komparatoren ist die GND-Fläche auf B.Cu geschlossen. Unter dem T-Display und links davon ist sie von Signalleitungen in viele Inseln zerteilt. Für einen ersten Prototyp reicht das. Für Rev B lohnt Handrouting der Logikleitungen (ESP32 ↔ TCA9555/RailCom/Flash-Halterung) auf F.Cu.
+**Hinweis:** Das Layout ist autogeroutet. Unter Step-down, Eingang, DRV8874, INA180 und Komparatoren ist die GND-Fläche auf B.Cu geschlossen. Unter dem T-Display und links davon zerteilen Signalleitungen sie weiterhin. Die Teilflächen sind jetzt aber per Stitching-Vias mit der Oberseite verbunden. Für Rev B lohnt Handrouting der Logikleitungen (ESP32 ↔ TCA9555/RailCom/Flash-Halterung) auf F.Cu.
 
 ## Fertigungsdaten (JLCPCB)
 

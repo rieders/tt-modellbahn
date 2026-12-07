@@ -59,7 +59,7 @@ PLATZ = {
     'L1': (17.5, 27.0, 0), 'C5': (24.5, 24.5, 0), 'C6': (24.5, 29.0, 0),
     # --- Strommessung: Shunt zwischen VIN und VM, INA180 direkt daneben (Kelvin) -----------
     'R4': (47.0, 9.5, 0),
-    'U3': (46.0, 14.5, 0), 'C9': (42.5, 14.5, 270), 'R5': (46.0, 18.0, 0), 'C10': (42.5, 18.5, 90),
+    'U3': (46.0, 14.5, 0), 'C9': (42.15, 14.5, 270), 'R5': (46.0, 18.0, 0), 'C10': (42.5, 18.5, 90),
     'C11': (47.5, 3.5, 0),      # Elko VM (Körper innerhalb der Platinenkante)
     # --- DRV8874 (gedreht: OUT1 unten rechts, OUT2/VM oben rechts, Steuerung unten) --------
     'U4': (57.0, 17.0, 90),

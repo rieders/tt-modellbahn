@@ -39,7 +39,7 @@ SPUREN = [
     ('VIN', 0.8, F, [(6.4, 30.2), (8.53, 30.2)]),
     ('VIN', 0.6, F, [(6.4, 32.6), (9.22, 32.6)]),
     # Kelvin-Anschluss Shunt R4 → INA180 (IN+ = Pin 3 VIN, IN− = Pin 4 VM)
-    ('VIN', 0.25, F, [(44.3, 11.0), (43.55, 11.75), (43.55, 15.45), (44.86, 15.45)]),
+    ('VIN', 0.25, F, [(44.3, 11.0), (43.0, 12.3), (43.0, 15.45), (44.86, 15.45)]),
     ('VM', 0.25, F, [(49.7, 11.0), (48.3, 12.4), (48.3, 15.45), (47.14, 15.45)]),
     # VM: R4 → C11 (Elko) und → C12/C13 (Endstufe)
     ('VM', 0.8, F, [(49.96, 9.5), (47.3, 6.2), (46.0, 4.9), (44.8, 3.5)]),
@@ -58,15 +58,16 @@ SPUREN = [
     ('GND', 0.4, F, [(59.28, 14.0), (59.28, 15.6)]),
     ('GND', 0.4, F, [(55.38, 14.0), (55.38, 15.6)]),
     ('GND', 0.4, F, [(54.72, 14.0), (54.72, 15.6)]),
-    # INA180 (U3): Kelvin-Leitungen + R4 umschließen Pin 1/2/5. Einziger Ausgang auf F.Cu ist der Kanal
-    # zwischen den Pinreihen (0,96 mm): ISENSE_RAW und GND mit 0,14 mm hindurch; +3V3 springt 3 mm über B.Cu
-    # zu C9 (gedreht, +3V3-Pad oben) – einzige Signalleitung auf B.Cu unter dem INA180
-    ('ISENSE_RAW', 0.14, F, [(44.86, 13.55), (46.195, 13.55), (46.195, 16.3), (45.18, 17.3), (45.18, 18.0)]),
-    ('GND', 0.14, F, [(44.86, 14.5), (45.855, 14.5), (45.855, 16.0), (44.2, 16.6)]),
+    # INA180 (U3): Kelvin-Leitungen + R4 umschließen Pin 1/2/5. ISENSE_RAW läuft mit 0,2 mm allein durch den
+    # Kanal zwischen den Pinreihen (0,96 mm) zu R5. GND (Pin 2) geht über ein Via links neben dem Pin direkt auf
+    # die GND-Fläche unten; dafür liegt die linke Kelvin-Leitung bei x = 43,0 und C9 bei x = 42,15.
+    # +3V3 springt 3 mm über B.Cu zu C9 (gedreht, +3V3-Pad oben) – einzige Signalleitung auf B.Cu unter dem INA180
+    ('ISENSE_RAW', 0.2, F, [(44.86, 13.55), (46.0, 13.55), (46.0, 16.4), (45.18, 17.22), (45.18, 18.0)]),
+    ('GND', 0.3, F, [(44.86, 14.5), (43.7, 14.5)]),
     ('+3V3', 0.25, F, [(47.14, 13.55), (47.14, 12.5), (45.6, 12.5)]),
-    ('+3V3', 0.25, B, [(45.6, 12.5), (42.5, 12.4)]),
-    ('+3V3', 0.25, F, [(42.5, 12.4), (42.5, 13.72)]),
-    ('GND', 0.3, F, [(42.5, 15.28), (42.5, 16.6)]),
+    ('+3V3', 0.25, B, [(45.6, 12.5), (42.15, 12.4)]),
+    ('+3V3', 0.25, F, [(42.15, 12.4), (42.15, 13.72)]),
+    ('GND', 0.3, F, [(42.15, 15.28), (42.5, 16.6)]),
     # Step-down: GND-Schleife U1 – C2 – C3, SW-Knoten, Bootstrap, Rückführung/Ausgang
     ('GND', 0.6, F, [(11.14, 27.95), (11.47, 28.45), (11.47, 30.2)]),
     ('GND', 0.8, F, [(11.47, 30.2), (10.78, 32.6)]),
@@ -88,8 +89,8 @@ VIAS = [
     ('GND', 55.97, 7.2, 0.6, 0.3), ('GND', 60.6, 9.0, 0.6, 0.3),         # C12, C13
     ('GND', 39.9, 20.5, 0.8, 0.4), ('GND', 39.9, 22.0, 0.8, 0.4),       # TVS D2
     # INA180: GND Pin 2 und C9, +3V3-Sprung
-    ('GND', 44.2, 16.6, 0.6, 0.3), ('GND', 42.5, 16.6, 0.6, 0.3),
-    ('+3V3', 45.6, 12.5, 0.6, 0.3), ('+3V3', 42.5, 12.4, 0.6, 0.3),
+    ('GND', 43.7, 14.5, 0.6, 0.3), ('GND', 42.5, 16.6, 0.6, 0.3),
+    ('+3V3', 45.6, 12.5, 0.6, 0.3), ('+3V3', 42.15, 12.4, 0.6, 0.3),
 ]
 
 # ------------------------------------------------------------------ Sperrflächen: (Name, Lagen, x0, y0, x1, y1, dauerhaft)
