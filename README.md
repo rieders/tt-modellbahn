@@ -12,6 +12,7 @@ Hardware, Gehäuse und Dokumentation für meine Modellbahn in Spur TT (1:120).
 | [teststand](teststand/) | Lok-Teststand / Programmierpult (ESP32) | Planung |
 | [wagendecoder](wagendecoder/) | Wagendecoder (ATtiny1616, DCC) | Planung |
 | [flash-halterung](flash-halterung/) | Pogo-Pin-Programmierhalterung (OpenSCAD) | Planung |
+| [lokpuffer](lokpuffer/) | Pufferspeicher für D&H-Lokdecoder (Polymer-Tantal, nur VS/GND) | Konzept |
 | [rocrail](rocrail/) | Rocrail auf Raspberry Pi 3 | Neuaufsetzen geplant |
 | [docs](docs/) | Allgemeine Dokumentation | laufend |
 

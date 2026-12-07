@@ -1,0 +1,78 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5bc06863-b4c3-5fdb-964d-ec5342f65ce3")
+	(paper "A3")
+	(title_block
+		(title "Lokpuffer für D&H-Decoder")
+		(date "2026-12-06")
+		(rev "A (Entwurf)")
+		(company "tt-modellbahn / Lokpuffer")
+		(comment 1 "Spur TT")
+		(comment 2 "Erzeugt aus tools/schaltung.py")
+	)
+	(lib_symbols)
+	(text "Lokpuffer für Döhler & Haass-Decoder (Spur TT)\nAnschluss NUR an VS (+) und GND (–) des Decoders – nie an Gleis- oder Motoranschlüsse.\nVorbild: D&H SP16A (Drossel, Ladestrombegrenzung mit Entladediode, Spannungsbegrenzung).\nSchaltplan wird aus tools/schaltung.py erzeugt (python gen.py) – Änderungen dort vornehmen.\nBauteile gemeinsam mit dem Wagendecoder (eine JLCPCB-Bestellung)."
+		(exclude_from_sim no)
+		(at 30 100 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "c55573f0-e10b-5fdb-a9e8-b4d208aad9e1")
+	)
+	(sheet
+		(at 30 40)
+		(size 55 30)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1ad090f3-0141-5948-b02f-b145c18008ee")
+		(property "Sheetname" "Puffer"
+			(at 30 39.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "puffer.kicad_sch"
+			(at 30 70.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "lokpuffer"
+				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
