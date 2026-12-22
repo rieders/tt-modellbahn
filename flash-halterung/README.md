@@ -2,11 +2,12 @@
 
 Halterung mit Pogo-Pins zum Programmieren und Testen von Platinen, konstruiert in OpenSCAD (parametrisch).
 
-**Status:** Wagendecoder-Halterung konstruiert und in OpenSCAD geprüft (noch nicht gedruckt, Maße vorläufig – Layout Rev 1 steht noch aus)
+**Status:** Wagendecoder-Halterung konstruiert und gegen das Layout Rev 1 geprüft (noch nicht gedruckt). Umbau auf eine Adapterplatine statt Presssitz der Pogo-Pins folgt (Block 6).
 
 ## Inhalt
 
 - `gehaeuse/` – 3D-Druck-Teile (OpenSCAD), Bauraum max. 220 × 220 mm
+- `tools/pruefe.py` – Kollisionsprüfung gegen die echten Bauteile des Layouts, STL-Export
 - `docs/` – Dokumentation, Fotos, Aufbauanleitung
 
 ## Wagendecoder-Halterung
@@ -46,15 +47,16 @@ In OpenSCAD die Variable `teil` setzen (oder im Customizer wählen):
 | `zusammenbau` | Vorschau mit Platine, Pins und LEDs; `deckel_winkel` klappt den Deckel auf |
 | `druckplatte` | Basis, Deckel, Boden in Druckposition |
 | `basis`, `deckel`, `boden` | Einzelteile als STL |
-| `lochprobe` | Probeleiste mit Bohrungen 0,9–1,3 mm für den Pogo-Presssitz |
+| `lochprobe` | Probeleiste mit Bohrungen 1,2–1,9 mm für den Pogo-Presssitz, zweireihig: volle Führungslänge (11 mm) und flache Stufe (3 mm) |
+| `magnetprobe` | Probeleiste mit offenen Magnettaschen Ø 5,2–5,6 mm (`magnet_d` + 0,2 … 0,6), Tiefe wie in Basis/Deckel, Lochabstand 8 mm |
 
 Basismaße bei den Standardwerten: ca. 72 × 39 × 19 mm (+ 6 mm Deckel, + 2 mm Boden).
 
 ### STL-Dateien
 
-Solange die Maße Platzhalter sind, werden keine STLs der Halterung eingecheckt (siehe `.gitignore` in diesem Ordner).
+Die Maße stammen jetzt aus dem Layout Rev 1. STLs werden trotzdem erst eingecheckt, wenn die Basis auf die
+Adapterplatine umgebaut ist (Block 6); bis dahin `python -I tools/pruefe.py --stl` (schreibt basis, deckel, boden, druckplatte nach `gehaeuse/`).
 Ausnahme: [`gehaeuse/flash_halterung_lochprobe.stl`](gehaeuse/flash_halterung_lochprobe.stl), sie hängt nicht vom Layout ab.
-Die übrigen STLs selbst aus OpenSCAD exportieren (`teil` setzen, F6, Export).
 
 ### Prüfungen
 
@@ -65,13 +67,29 @@ Deckel und Basis überschneiden sich weder geschlossen noch beim Öffnen (60°, 
 die Platine passt ins Fach und kollidiert nicht mit dem Deckel. Mit Schnapphaken: geschlossen kein Überschnitt, die Nasen greifen in die Nuten.
 Magnettaschen: Hohlraum und 0,4-mm-Wand in Basis und Deckel nachgemessen.
 
+Kollisionsprüfung mit dem echten Layout (`python -I tools/pruefe.py`): Die Teile `kollision_deckel` und
+`kollision_basis` schneiden Deckel bzw. Basis mit der Platine und den Bauteilquadern aus
+`wagendecoder/hardware/wagendecoder_bauteile.scad` (Courtyard und größte Bauhöhe je Teil, erzeugt von
+`wagendecoder/hardware/rev1/tools/pruefe_mass.py`). Stand 2026-12-22: beide ohne Schnittvolumen.
+An den Panel-Stegen (x = 14,1 und 44,5 mm, beide Längskanten) hat das Fach Freistiche von 0,4 mm für Stegreste.
+
+### Pogo-Pins
+
+| Parameter | Standard | Bedeutung |
+|---|---|---|
+| `pogo_laenge` | 16,5 | Gesamtlänge P75 |
+| `pogo_bohrung` | 1,3 | Bohrung für den Presssitz; Erfahrungswert P75-B1 aus der Lochprobe (PLA, senkrecht gedruckt). Mit Hülse R75 ca. 1,7 |
+| `pogo_ueberstand` | 1,5 | Überstand der Spitze über dem Fachboden (genutzter Federweg) |
+| `pogo_schwanz` | 4,0 | Freies Ende unten zum Anlöten |
+
 ### Magnete und Schnapphaken
 
 | Parameter | Standard | Bedeutung |
 |---|---|---|
 | `magnet_d` | 5,0 | Magnetdurchmesser |
 | `magnet_h` | 2,0 | Höhe je Tasche (zwei gestapelte 5 × 1 mm) |
-| `magnet_zugabe` | 0,1 | Zugabe auf Durchmesser und Höhe der Tasche |
+| `magnet_zugabe_d` | 0,4 | Zugabe auf den Taschendurchmesser (FDM-Untermaß) → Tasche Ø 5,4 mm; Wert per `magnetprobe` ermitteln |
+| `magnet_zugabe_h` | 0,1 | Zugabe auf die Taschenhöhe → Tasche 2,1 mm tief |
 | `magnet_wand` | 0,4 | Wand zur Trennfläche (2 Lagen à 0,2 mm); `0` = offene Tasche zum Einkleben |
 | `schnapper` | false | Rastende Schnapphaken an beiden Seiten des Deckels |
 | `schnapper_d` / `schnapper_nase` | 1,2 / 0,6 | Armstärke und Rasttiefe – bestimmen die Haltekraft |
@@ -97,17 +115,23 @@ Ist die Rastung zu stramm, `schnapper_nase` verkleinern oder `schnapper_d` dünn
 ### Aufbau
 
 1. `lochprobe` drucken, Pin in die Bohrungen stecken, passenden Wert als `pogo_bohrung` übernehmen.
-2. Basis aufrecht drucken (keine Stützen nötig), Deckel mit der Oberseite nach unten, Boden flach.
+   Erfahrungswert: P75-B1 sitzt bei **1,3 mm** im Presssitz (Lochprobe 2026-12-08, PLA, Bohrung senkrecht gedruckt) – das ist der Standardwert.
+   Gedruckte Löcher unter 2 mm fallen 0,2–0,4 mm kleiner aus als konstruiert. Passt der Pin in der flachen Reihe (3 mm), aber nicht in der hohen (11 mm),
+   liegt es an der Führungslänge, nicht am Durchmesser. Alternativ die Bohrungen der Basis mit einem 1,0- oder 1,1-mm-Bohrer (Stiftenklöbchen, von Hand) nachbohren.
+2. `magnetprobe` drucken, zwei gestapelte Magnete einsetzen; die kleinste Tasche, in die sie ohne Gewalt ganz hineingehen, bestimmt `magnet_zugabe_d` (Tasche minus 5,0 mm).
+3. Basis aufrecht drucken (keine Stützen nötig), Deckel mit der Oberseite nach unten, Boden flach.
    Magnete per **Druckpause** einlegen (OpenSCAD meldet die Höhen im Konsolenfenster, Standardwerte):
-   Basis bei Z = 18,4 mm, Deckel bei Z = 5,6 mm – jeweils vor der ersten Lage über der Tasche (in der Slicer-Vorschau prüfen).
+   Basis bei Z = 18,4 mm, Deckel bei Z = 5,6 mm (Tasche Ø 5,4 × 2,1 mm) – jeweils vor der ersten Lage über der Tasche (in der Slicer-Vorschau prüfen).
+   Die Pausenhöhen hängen nur von `magnet_wand` und der Bauteilhöhe ab, nicht vom Taschendurchmesser.
    Je Tasche zwei 5 × 1 mm gestapelt; Polung so wählen, dass Deckel und Basis sich anziehen (Magnete vorher aneinander markieren).
-3. Pogo-Pins von oben einpressen, bis die Spitze ca. `pogo_ueberstand` (1,5 mm) über dem Fachboden steht; von unten mit einem Tropfen Sekundenkleber sichern.
-4. LEDs von unten einsetzen.
-5. Kabel durch den Ausgang führen, mit Kabelbinder durch die Schlitze im Boden sichern, Litzen an Pins und LEDs löten.
-6. Deckel einsetzen, Filamentstift durchstecken, Enden leicht anschmelzen. Boden anschrauben.
+4. Pogo-Pins von oben einpressen, bis die Spitze ca. `pogo_ueberstand` (1,5 mm) über dem Fachboden steht; von unten mit einem Tropfen Sekundenkleber sichern.
+5. LEDs von unten einsetzen.
+6. Kabel durch den Ausgang führen, mit Kabelbinder durch die Schlitze im Boden sichern, Litzen an Pins und LEDs löten.
+7. Deckel einsetzen, Filamentstift durchstecken, Enden leicht anschmelzen. Boden anschrauben.
 
 ### Offene Punkte
 
-- Maße mit dem echten Wagendecoder-Layout abgleichen.
+- Lötpads oben liegen außerhalb der Deckel-Aussparung: Decoder vor dem Anlöten der Litzen flashen
+  (oder Deckel später an den Enden aussparen).
 - Erst probedrucken: Passstifte (Ø ca. 1 mm) sind filigran; alternativ Stahlstifte vorsehen.
 - Belegung der Test-LEDs mit dem Programmierpult festlegen (`led_texte`).

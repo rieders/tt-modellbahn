@@ -20,10 +20,12 @@
 // =====================================================================
 
 include <../../wagendecoder/hardware/wagendecoder_mass.scad>
+// Echte Bauteilquader aus dem Layout (erzeugt von wagendecoder/hardware/rev1/tools/pruefe_mass.py)
+include <../../wagendecoder/hardware/wagendecoder_bauteile.scad>
 
 /* [Ausgabe] */
 // Welches Teil? zusammenbau = Vorschau, druckplatte = alle Druckteile
-teil = "zusammenbau"; // [zusammenbau, druckplatte, basis, deckel, boden, lochprobe]
+teil = "zusammenbau"; // [zusammenbau, druckplatte, basis, deckel, boden, lochprobe, magnetprobe, kollision_deckel, kollision_basis]
 // Deckelwinkel in der Vorschau (0 = zu)
 deckel_winkel = 0; // [0:5:110]
 
@@ -31,7 +33,9 @@ deckel_winkel = 0; // [0:5:110]
 // Gesamtlänge P75 (Datenblatt prüfen)
 pogo_laenge     = 16.5;
 // Bohrung: P75 direkt eingepresst ca. 1,0–1,1 (Lochprobe drucken!); mit Hülse R75 ca. 1,7
-pogo_bohrung    = 1.1;
+// Achtung: gedruckte Löcher < 2 mm fallen 0,2–0,4 mm kleiner aus; Wert per Lochprobe ermitteln oder 1,0er Bohrung nachbohren
+// ermittelt mit Lochprobe 2026-12-08: 1,3 mm (PLA, Bohrung senkrecht gedruckt)
+pogo_bohrung    = 1.3;
 // Überstand der Spitze über den Fachboden = genutzter Federweg (P75: ca. 2/3 des Hubs)
 pogo_ueberstand = 1.5;
 // Freies Ende unten zum Anlöten
@@ -69,8 +73,8 @@ lasche_b         = 10.0;
 magnet_d      = 5.0;
 // Gesamthöhe je Tasche (Standard: zwei gestapelte 5 × 1 mm)
 magnet_h      = 2.0;
-// Zugabe auf Durchmesser und Höhe der Tasche
-magnet_zugabe = 0.1;
+magnet_zugabe_d = 0.4;   // Zugabe auf den Durchmesser (FDM-Untermaß)
+magnet_zugabe_h = 0.1;   // Zugabe auf die Taschenhöhe
 // Wand zwischen Magnet und Trennfläche (0,4 = 2 Lagen à 0,2; Einbau per Druckpause). 0 = Tasche offen, Magnet einkleben
 magnet_wand   = 0.4;
 
@@ -124,7 +128,8 @@ by0 = deckel_y0 + rand_y;
 
 magnet_y = deckel_y0 + magnet_d / 2 + 2;
 magnet_x = [rand_x / 2, L - rand_x / 2];
-magnet_tiefe = magnet_h + magnet_zugabe;        // Taschenhöhe
+magnet_tiefe = magnet_h + magnet_zugabe_h;      // Taschenhöhe
+magnet_dt    = magnet_d + magnet_zugabe_d;      // Taschendurchmesser
 
 schnapper_y  = magnet_y;                        // Mitte der Schnapphaken (y)
 schnapper_z0 = H - schnapper_tiefe;             // Unterkante Arm / Rastnase
@@ -153,7 +158,10 @@ assert(deck_t > platine_d + 1, "deck_t zu klein für das Platinenfach");
 assert(magnet_wand == 0 || magnet_wand >= 0.2, "magnet_wand: 0 (offen) oder mind. eine Lage (0,2)");
 assert(magnet_wand + magnet_tiefe <= deck_t - 0.8, "Magnettasche zu tief für deck_t (Boden < 0,8 mm)");
 assert(magnet_wand + magnet_tiefe <= deckel_d - 0.8, "Magnettasche zu tief für deckel_d (Rest < 0,8 mm)");
-assert(magnet_x[0] - (magnet_d + magnet_zugabe) / 2 >= wand + 0.8, "Magnettasche zu nah an der Seitenwand");
+// Wand um die Magnettasche: mind. 1,2 mm zur Außenwand (Seite, Deckelvorderkante) und zum Platinenfach
+assert(magnet_x[0] - magnet_dt / 2 >= 1.2, "Magnettasche: Wand zur Seitenwand < 1,2 mm");
+assert(magnet_y - magnet_dt / 2 - deckel_y0 >= 1.2, "Magnettasche: Wand zur Deckelvorderkante < 1,2 mm");
+assert((bx0 - spiel) - (magnet_x[0] + magnet_dt / 2) >= 1.2, "Magnettasche: Wand zum Platinenfach < 1,2 mm");
 assert(!schnapper || schnapper_z0 - 1 > 0, "schnapper_tiefe zu groß");
 assert(!schnapper || schnapper_nase + 0.2 <= wand - 0.8, "Rastnase zu tief für die Wandstärke");
 assert(L <= 220 && T <= 220, "Teil größer als Druckbett");
@@ -164,14 +172,15 @@ for (p = concat(alle_pads, passloecher))
 echo(str("Flash-Halterung Wagendecoder ", wd_rev, ": Basis ", L, " × ", T, " × ", H,
          " mm, Deckel ", deckel_d, " mm, Pin-Führung ", pogo_fuehrung, " mm"));
 if (magnet_wand > 0)
-    echo(str("Magnete per Druckpause einlegen: Basis Pause bei Z = ", H - magnet_wand,
+    echo(str("Magnettasche Ø ", magnet_dt, " × ", magnet_tiefe, " mm. ",
+             "Magnete per Druckpause einlegen: Basis Pause bei Z = ", H - magnet_wand,
              " mm, Deckel (Oberseite unten gedruckt) Pause bei Z = ", deckel_d - magnet_wand,
              " mm; je Tasche ", magnet_h, " mm Magnet"));
 if (schnapper) echo("Schnapphaken aktiv");
 
 // Magnettasche an der Trennfläche z_trenn; seite = -1 (Basis, darunter) oder +1 (Deckel, darüber)
 module magnettasche(x, z_trenn, seite) {
-    dt = magnet_d + magnet_zugabe;
+    dt = magnet_dt;
     if (magnet_wand > 0)
         translate([x, magnet_y, seite < 0 ? z_trenn - magnet_wand - magnet_tiefe : z_trenn + magnet_wand])
             cylinder(d = dt, h = magnet_tiefe);
@@ -254,6 +263,9 @@ module basis() {
             cube([platine_l + 2 * spiel, platine_b + 2 * spiel, platine_d + 1]);
         for (cx = [bx0 - spiel, bx0 + platine_l + spiel], cy = [by0 - spiel, by0 + platine_b + spiel])
             translate([cx, cy, z_fach]) cylinder(d = 1.0, h = platine_d + 1, $fn = 16);
+        // Freistiche für die Reste der Panel-Stege (Längskanten)
+        for (s = stege, cy = [by0 - spiel - steg_rest, by0 + platine_b + spiel])
+            translate([bx0 + s[0] - s[1] / 2 - 0.3, cy, z_fach]) cube([s[1] + 0.6, steg_rest, platine_d + 1]);
 
         // Freiraum für Bauteile auf der Padseite
         for (q0 = bauteile_padseite) {
@@ -386,16 +398,54 @@ module boden() {
 }
 
 // ---------------------------------------------------------------------
-// Lochprobe für die Pogo-Bohrung (0,9 … 1,3 mm)
+// Lochprobe für die Pogo-Bohrung (1,2 … 1,9 mm)
 // ---------------------------------------------------------------------
+// Hinten volle Führungslänge (pogo_fuehrung), vorn eine flache Stufe mit
+// nur 3 mm Materialstärke und denselben Bohrungen: Passt der Pin vorn,
+// hinten aber nicht, scheitert es an der Länge der Führung, nicht am Durchmesser.
+function mass_text(x) = let(z = round(x * 10)) str(floor(z / 10), ",", z % 10);
+
 module lochprobe() {
-    masse = [0.9, 1.0, 1.05, 1.1, 1.15, 1.2, 1.3];
+    masse  = [1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9];
+    abstand = 6;     // Lochabstand
+    stufe_t = 3;     // Materialstärke der flachen Reihe
+    stufe_y = 7;     // Tiefe der flachen Stufe
+    hoch_y  = 12;    // Tiefe des hohen Teils
+    b = len(masse) * abstand + 2;
     difference() {
-        cube([len(masse) * 6 + 2, 12, pogo_fuehrung]);
+        union() {
+            cube([b, stufe_y + 0.01, stufe_t]);
+            translate([0, stufe_y, 0]) cube([b, hoch_y, pogo_fuehrung]);
+        }
         for (i = [0 : len(masse) - 1]) {
-            translate([4 + i * 6, 4, -1]) cylinder(d = masse[i], h = pogo_fuehrung + 2, $fn = 24);
-            translate([4 + i * 6, 9.5, pogo_fuehrung - 0.5]) linear_extrude(1)
-                text(str(masse[i] * 100), size = 2, halign = "center", valign = "center");
+            x = 4 + i * abstand;
+            // flache Reihe (3 mm)
+            translate([x, stufe_y / 2, -1]) cylinder(d = masse[i], h = stufe_t + 2, $fn = 24);
+            // volle Führungslänge
+            translate([x, stufe_y + 4, -1]) cylinder(d = masse[i], h = pogo_fuehrung + 2, $fn = 24);
+            translate([x, stufe_y + 9.5, pogo_fuehrung - 0.5]) linear_extrude(1)
+                text(mass_text(masse[i]), size = 1.8, halign = "center", valign = "center",
+                     font = "Liberation Sans:style=Bold");
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Magnetprobe: Taschen für 2 gestapelte Magnete, Ø magnet_d + 0,2 … 0,6
+// ---------------------------------------------------------------------
+module magnetprobe() {
+    zugaben = [0.2, 0.3, 0.4, 0.5, 0.6];
+    abstand = 8;     // Lochabstand
+    boden_t = 1.2;   // Boden unter der Tasche
+    h = magnet_tiefe + boden_t;
+    difference() {
+        cube([(len(zugaben) - 1) * abstand + 10, 15, h]);
+        for (i = [0 : len(zugaben) - 1]) {
+            x = 5 + i * abstand;
+            translate([x, 5, boden_t]) cylinder(d = magnet_d + zugaben[i], h = magnet_tiefe + 1);
+            translate([x, 11.8, h - 0.5]) linear_extrude(1)
+                text(mass_text(magnet_d + zugaben[i]), size = 2.2, halign = "center", valign = "center",
+                     font = "Liberation Sans:style=Bold");
         }
     }
 }
@@ -413,8 +463,28 @@ module platine_vorschau() {
     color("silver") for (p = alle_pads) { q = tp(p);
         translate([bx0 + q[0], by0 + q[1], z_fach - pogo_laenge + pogo_ueberstand])
             cylinder(d = 1.0, h = pogo_laenge - pogo_ueberstand, $fn = 12); }
-    color("black") for (q0 = bauteile_gegenseite) { q = tr(q0);
-        translate([bx0 + q[0] + 1, by0 + q[1] + 1, H]) cube([q[2] - 2, q[3] - 2, q[4] - 0.2]); }
+    color("black") bauteile_koerper();
+}
+
+// Bauteile der Oberseite laut Layout (bei pads_unten = true oben, Platinenoberseite = H)
+module bauteile_koerper() {
+    for (b = bauteile_ist) { q = tr(b);
+        translate([bx0 + q[0], by0 + q[1], H]) cube([q[2], q[3], q[4]]); }
+}
+
+// Prüfkörper: jeder Schnitt mit Volumen ist eine Kollision (Prüfskript: tools/pruefe.py)
+module kollision_deckel() { intersection() { deckel(); bauteile_koerper(); } }
+module kollision_basis() {
+    intersection() {
+        basis();
+        union() {
+            translate([bx0, by0, z_fach]) difference() {          // Platine mit Passlöchern
+                cube([platine_l, platine_b, platine_d]);
+                for (h = passloecher) { q = tp(h); translate([q[0], q[1], -1]) cylinder(d = h[2], h = 3, $fn = 24); }
+            }
+            bauteile_koerper();
+        }
+    }
 }
 
 module zusammenbau() {
@@ -444,3 +514,6 @@ else if (teil == "basis")       basis();
 else if (teil == "deckel")      rotate([180, 0, 0]) translate([0, 0, -(H + deckel_d)]) deckel();
 else if (teil == "boden")       boden();
 else if (teil == "lochprobe")   lochprobe();
+else if (teil == "magnetprobe") magnetprobe();
+else if (teil == "kollision_deckel") kollision_deckel();
+else if (teil == "kollision_basis")  kollision_basis();
