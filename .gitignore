@@ -57,3 +57,6 @@ desktop.ini
 *.bak
 __pycache__/
 *.pyc
+
+# --- Lokale Einkaufslisten (nicht versionieren) ---
+*Reichelt*.xlsx
