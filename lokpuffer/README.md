@@ -2,13 +2,14 @@
 
 Pufferspeicher für D&H-Lokdecoder in Spur TT. Er überbrückt kurze Stromunterbrechungen (Schmutz, Weichenherzstücke) mit Polymer-Tantal-Kondensatoren. Die Funktionen orientieren sich an D&H SP16A: Drossel, Ladestrombegrenzung mit Entladediode, Spannungsbegrenzung.
 
-**Status:** Konzept und Schaltplan Rev A (Entwurf), wartet auf Freigabe. Layout folgt danach.
+**Status:** Rev A – Schaltplan, Layout (DRC sauber), Panel und Gerber fertig zur Review. Wird unbestückt bestellt und von Hand gelötet ([Aufbau](docs/aufbau.md)).
 
 ## Inhalt
 
-- `hardware/` – KiCad-10-Projekt; der Schaltplan wird aus [`hardware/tools/schaltung.py`](hardware/tools/schaltung.py) erzeugt
+- `hardware/` – KiCad-10-Projekt; Schaltplan und Layout werden per Skript erzeugt (siehe [Platine](#platine-rev-a))
 - `hardware/lokpuffer_schaltplan.pdf` – Schaltplan
-- `docs/` – Fotos und Messergebnisse (folgt)
+- `hardware/fertigung/` – Gerber (Einzelplatine und Panel), LCSC-Warenkorb
+- [`docs/aufbau.md`](docs/aufbau.md) – Lötreihenfolge, Kürzen, Prüfung; später Fotos und Messergebnisse
 
 ## Anschlussplan
 
@@ -34,8 +35,8 @@ Pufferspeicher für D&H-Lokdecoder in Spur TT. Er überbrückt kurze Stromunterb
 
 ```
 VS ──L1 22 µH──┬──R1 100 Ω──Q1 (C→E)──┬── VCAP ──┬── C2…C5 (4 × 100 µF) ── GND
-               │            │          │          ├── C6, C7 Nachrüstpads (unbestückt)
-               │       R2 10 k / D2 15 V          └── EXT+ / EXT– (externer Elko, Variante b)
+               │            │          │          └── an den Trennlinien auf 3/2/1 Kondensatoren kürzbar
+               │       R2 10 k / D2 13 V
                └────────◄── D1 B5819W ─┘   (Entladen: VCAP → Decoder)
 ```
 
@@ -44,47 +45,68 @@ VS ──L1 22 µH──┬──R1 100 Ω──Q1 (C→E)──┬── VCAP �
 | **Entkopplung** | Drossel L1 22 µH (SWPA4030, 1,3 A, 0,29 Ω) | Hält schnelle Vorgänge von den Kondensatoren fern: DCC-Flanken, Motor-PWM, ABC-/Asymmetrie-Erkennung des Decoders. Begrenzt außerdem den Rippelstrom in den Kondensatoren. |
 | **Ladestrombegrenzung** | R1 100 Ω / 1 W (2512) | Ladestrom höchstens ca. 160 mA. Die Zentrale sieht beim Aufgleisen keinen Kurzschluss. |
 | **Entladediode** | D1 B5819W (Schottky 1 A) | Umgeht R1 und Q1 beim Entladen: Der Puffer speist den Decoder mit nur ca. 0,3–0,4 V Verlust. |
-| **Spannungsbegrenzung** | Q1 BC817-40 als Emitterfolger, Z-Diode D2 BZT52C15, R2 10 k, C1 100 nF | VCAP = U_Z − U_BE ≈ **14 V typisch, höchstens 15,0 V**. Damit sind die 16-V-Kondensatoren geschützt. |
-| **Nachrüstpads** | C6, C7 (7343, unbestückt), EXT+/EXT– | Weitere Polymer-Tantal-Kondensatoren von Hand oder ein externer Elko |
+| **Spannungsbegrenzung** | Q1 BC817-40 als Emitterfolger, Z-Diode D2 BZT52C13, R2 10 k, C1 100 nF | VCAP = U_Z − U_BE ≈ **12,3 V typisch, höchstens 13,0 V**. Damit haben die 16-V-Kondensatoren deutlich Abstand zur Nennspannung. |
+| **Kürzbar** | Trennlinien zwischen C2…C5 | 4, 3, 2 oder 1 Kondensator je nach Platz in der Lok |
 
 **Warum die Spannungsbegrenzung auch beim Programmieren hilft:** Liegt VS über VCAP + 0,3 V, sperrt D1. Der Puffer liefert dann keinen Strom, weder zum ACK-Impuls des Decoders (60 mA für 6 ms) noch in die Asymmetrie-Messung. Er springt erst ein, wenn VS wirklich einbricht.
 
-Das funktioniert nur, solange VS deutlich über der Begrenzung liegt: VS ≥ ca. 15,5 V, also Gleisspannung ≥ ca. 17 V. Bei niedrigerer Gleisspannung folgt VCAP der Spannung VS, und der Puffer kann ACK-Impulse abschwächen. → Den Teststand mit 18 V betreiben und den ACK im Testablauf prüfen.
+Das funktioniert nur, solange VS deutlich über der Begrenzung liegt: VS ≥ ca. 13,5 V, also Gleisspannung ≥ ca. 15 V. Bei niedrigerer Gleisspannung folgt VCAP der Spannung VS, und der Puffer kann ACK-Impulse abschwächen. Mit der 13-V-Z-Diode reicht dafür die übliche Gleisspannung von 16–18 V; den ACK trotzdem im Testablauf prüfen.
 
 ### Rechnung
 
 | Größe | Wert |
 |---|---|
-| VCAP (BZT52C15: 13,8–15,6 V bei 5 mA, U_BE ≈ 0,65 V) | 13,1–15,0 V. Bei nur 0,1–0,4 mA Z-Strom typ. ca. 14 V |
-| Belastung der Kondensatoren | max. 15,0 V von 16 V (94 %), typ. 14 V (88 %) |
+| VCAP (BZT52C13: 12,35–13,65 V bei 5 mA, U_BE ≈ 0,65 V) | 11,7–13,0 V. Bei nur 0,1–0,4 mA Z-Strom typ. ca. 12,3 V |
+| Belastung der Kondensatoren | max. 13,0 V von 16 V (81 %), typ. 12,3 V (77 %) |
 | Ladestrom (VS 16 V, Puffer leer) | 16 V / 100 Ω = 160 mA, sinkt exponentiell |
-| Ladezeit (Variante a, 400 µF) | τ = 100 Ω · 400 µF = 40 ms, voll nach ca. 0,2 s |
-| Energie in R1 je Ladung | ½ · C · U² = 39 mJ (400 µF) bzw. 0,25 J (zusätzlich 2200 µF extern). Für einen 2512-Widerstand mit 1 W unkritisch. |
+| Ladezeit (4 Kondensatoren, 400 µF) | τ = 100 Ω · 400 µF = 40 ms, voll nach ca. 0,2 s |
+| Energie in R1 je Ladung | ½ · C · U² ≈ 30 mJ (400 µF). Für einen 2512-Widerstand mit 1 W unkritisch. |
 | Strom der Z-Diode im Betrieb | (VS − U_Z) / 10 k ≈ 0,1–0,3 mA, Ruheverlust des Puffers ca. 2–5 mW |
 
-**Überbrückungszeit:** t ≈ C · (VCAP − U_D1 − U_min) / I_Decoder. Dabei ist VCAP ≈ 14 V, U_D1 ≈ 0,4 V und U_min ≈ 7 V (angenommene Mindestspannung, wird im Test ermittelt).
+**Überbrückungszeit:** t ≈ C · (VCAP − U_D1 − U_min) / I_Decoder. Dabei ist VCAP ≈ 12,3 V, U_D1 ≈ 0,4 V und U_min ≈ 7 V (angenommene Mindestspannung, wird im Test ermittelt).
 
-| Variante | Kapazität | 50 mA | 100 mA | 200 mA |
+| Kondensatoren | Kapazität | 50 mA | 100 mA | 200 mA |
 |---|---|---|---|---|
-| a, 2 × 100 µF | 200 µF | 26 ms | 13 ms | 7 ms |
-| a, 4 × 100 µF | 400 µF | 53 ms | 26 ms | 13 ms |
-| a, 4 + 2 nachgerüstet | 600 µF | 79 ms | 40 ms | 20 ms |
-| b, externer Elko 1000 µF | 1000 µF | 130 ms | 66 ms | 33 ms |
+| 1 | 100 µF | 10 ms | 5 ms | 2 ms |
+| 2 | 200 µF | 20 ms | 10 ms | 5 ms |
+| 3 | 300 µF | 29 ms | 15 ms | 7 ms |
+| 4 | 400 µF | 39 ms | 20 ms | 10 ms |
 
-## Varianten
+Gegenüber der 15-V-Z-Diode sind das etwa 25 % weniger – dafür liegen die Kondensatoren 3 V unter ihrer Nennspannung, und der Puffer stört den ACK schon ab ca. 15 V Gleisspannung nicht mehr.
 
-| | **a) schmal** | **b) externer Elko** |
-|---|---|---|
-| Breite | ca. 6,5 mm (Kondensator 4,3 mm + Rand) | ca. 6,5 mm |
-| Länge | ca. 13 mm Begrenzungsteil + 8 mm je Kondensator. Mit 4 Kondensatoren ca. 45 mm. Zwischen den Kondensatoren gibt es Trennlinien, so lässt sich die Platine auf 3, 2 oder 1 Kondensator kürzen. | ca. 16 mm |
-| Bestückung | C2–C5 bestückt, C6/C7 unbestückt | C2–C5 unbestückt (optional 1 × bestückt), Elko an EXT+/EXT– |
-| Elko | – | ≥ 16 V, empfohlen 25 V, z. B. 470–2200 µF je nach Platz |
+## Platine Rev A
 
-Der Schaltplan ist für beide Varianten gleich. Sie unterscheiden sich nur in Layout und Bestückung (DNP). `fertigung.py` erzeugt im Layout-Schritt je Variante eine eigene JLCPCB-BOM.
+| | |
+|---|---|
+| Maße | 48,5 × 6,5 mm, 0,8 mm, 2 Lagen. Kürzbar auf 38,5 / 28,7 / 18,9 mm (3 / 2 / 1 Kondensator) |
+| Bauhöhe | Oberseite: Drossel 3,0 mm, Kondensatoren 1,9 mm; Unterseite (nur unter Drossel und C2): bis 1,35 mm. Gesamt ca. 5,2 mm am Anschlussende, 2,7 mm ab C3 |
+| Oben | Lötpads VS (+) / GND (–) 2 × 2 mm, Drossel L1, C2…C5 in Längsrichtung (Pluspol links) |
+| Unten | Begrenzungsstufe R1, Q1, D1, D2, R2, C1 (unter L1 und C2, wird also nie abgeschnitten) |
+| Footprints | handlötfreundlich: KiCad-HandSolder-Varianten, SOD-123 und Drossel mit um 0,4 mm verlängerten Pads |
+| Leiterbahnen | Sammelschienen VCAP (oben) und GND (unten) 0,8 mm entlang der Kanten; Leistungsnetze 0,4 mm, nach dem Routing auf mind. 0,3 mm verbreitert – Ausnahme ein 3,6 mm langes VS_L-Stück mit 0,2 mm zwischen zwei Vias unter C2 (kein Pad); GND-Flächen beidseitig |
+| Bestellung | unbestückt als Panel 6 × 1 (48 × 63 mm, Randleisten 5 mm, Mousebites mittig unter C3 und C5) |
+
+![Bestückungsplan](hardware/docs/bestueckungsplan.png)
+
+Layout: [Oberseite](hardware/docs/layout_oben.png) · [Unterseite](hardware/docs/layout_unten.png) · [Panel](hardware/docs/panel_oben.png)
+
+Prüfungen: ERC 0, Netzliste ohne Abweichung, DRC 0 Verstöße / 0 Warnungen mit Schaltplanabgleich,
+`tools/trennpruefung.py`: an jeder Trennlinie gekürzt bleiben alle Verbindungen erhalten.
+
+Erzeugen (aus `hardware/`; KiCad-Python = `"C:\Program Files\KiCad\10.0\bin\python.exe"`):
+
+```
+python -I tools\gen.py                     Schaltplan, Bibliothek, Projekt (ERC: kicad-cli sch erc)
+python -I tools\pruefe.py [--lcsc]          Netzliste gegen schaltung.py, LCSC-Teile über die JLCPCB-API
+KiCad-Python -I tools\route.py              Platine neu (platine.py) + Freerouting, bis DRC und Trennprüfung sauber
+KiCad-Python -I tools\panel.py              Panel 6 × 1
+python -I fertigung.py [--panel]            Gerber, Schaltplan-PDF, LCSC-Warenkorb
+python -I tools\layout_bilder.py            Bilder (--pcb panel\lokpuffer_panel.kicad_pcb), tools\bestueckungsplan.py
+```
 
 ## Bauteile (JLCPCB/LCSC, über die Teile-API geprüft)
 
-Diese Teile gelten auch für den **Wagendecoder** (Pufferstufe und Gleichrichter-Dioden). So ist eine gemeinsame JLCPCB-Bestellung möglich, siehe [`../wagendecoder/README.md`](../wagendecoder/README.md).
+Der Lokpuffer wird unbestückt bestellt; die Teile kommen über den LCSC-Warenkorb [`hardware/fertigung/lokpuffer_lcsc_warenkorb.csv`](hardware/fertigung/lokpuffer_lcsc_warenkorb.csv) (11 Puffer = 10 + 10 %, auf LCSC-Mindestmengen aufgerundet, ca. 29 USD ohne Versand, Stand 2026-12-22). Lagerstand unten: JLCPCB-Teile-API, 2026-12-22.
 
 | Bauteil | Typ | LCSC | Gehäuse | Lager | Klasse |
 |---|---|---|---|---|---|
@@ -92,16 +114,20 @@ Diese Teile gelten auch für den **Wagendecoder** (Pufferstufe und Gleichrichter
 | Drossel 22 µH, 1,3 A | Sunlord SWPA4030S220MT | C83472 | 4 × 4 × 3 mm | 33 649 | Ext |
 | Ladewiderstand 100 Ω 1 W | Uniroyal 25121WF1000T4E | C35218 | 2512 | 27 645 | Ext |
 | Längstransistor NPN | Nexperia BC817-40,215 | C52801 | SOT-23 | 382 881 | Ext |
-| Z-Diode 15 V | BZT52C15 | C2104 | SOD-123 | 107 123 | Ext |
+| Z-Diode 13 V | BZT52C13 | C173428 | SOD-123 | 70 396 | Ext |
 | Schottky-Diode 1 A / 40 V (Entladung) | B5819W | C8598 | SOD-123 | 1,84 M | **Basic** |
 | 10 k | 0603WAF1002T5E | C25804 | 0603 | 49 M | **Basic** |
 | 100 nF X7R 50 V | CC0603KRX7R9BB104 | C14663 | 0603 | 33 M | **Basic** |
 
 Zur Auswahl:
 
-- **Kondensator:** Als Polymer-Tantal mit 16 V und 100 µF ist bei JLCPCB nur der POSCAP 16TQC100MYF gut lieferbar. Die Höhe von 1,9 mm (D2) laut Panasonic-Datenblatt prüfe ich vor dem Layout.
-  - Alternative für mehr Spannungsreserve: 25TQC68MYF (C147772, 68 µF / 25 V, gleiche Bauform, 5195 Stück auf Lager).
-- **Z-Diode:** BZT52C14 ist bei JLCPCB nicht auf Lager. Mit BZT52C13 (C173428, 12,35–13,65 V) läge VCAP bei 11,7–13,0 V. Das schont die Kondensatoren mehr, liefert aber ca. 25 % weniger Energie.
+- **Kondensator:** Als Polymer-Tantal mit 16 V und 100 µF ist bei JLCPCB/LCSC nur der POSCAP 16TQC100MYF gut lieferbar (Höhe 1,9 mm).
+  Alternative mit mehr Spannungsreserve: 25TQC68MYF (C147772, 68 µF / 25 V, gleiche Bauform).
+- **Z-Diode:** BZT52C13 statt C15 (Entscheidung 2026-12-22): Abstand zur 16-V-Nennspannung der POSCAPs, ca. 25 % weniger Energie.
+- **Drossel:** Im Schaltplan steht Sunlord SWPA4030S220MT (C83472); die war bei LCSC am 2026-12-22 nicht abrufbar (JLCPCB: auf Lager).
+  Im LCSC-Warenkorb deshalb der baugleiche Ersatz **Cjiang FNR4030S220MT (C167883)**: 22 µH, 1,2 A, 292 mΩ, 4 × 4 × 3 mm, 40 680 auf Lager.
+  Flachere Option: **FNR4020S220MT (C167838)**, 4 × 4 × 2 mm, 0,87 A, 455 mΩ – senkt die Bauhöhe am Anschlussende von 5,2 auf 4,2 mm.
+  Beide passen auf den Footprint (4 × 4 mm, zwei Pads wie SWPA); Anschlussmaße vor der Bestellung im Datenblatt gegenprüfen.
 
 ## Testablauf am Teststand
 
@@ -109,7 +135,7 @@ Voraussetzung: Teststand mit 18 V Eingang, Lok auf dem Rollenprüfstand bzw. dem
 
 1. **Puffer allein prüfen (vor dem Einbau)**
    - Mit dem Multimeter: kein Kurzschluss zwischen VS–GND und VCAP–GND (Kondensatoren laden sich beim Messen langsam auf).
-   - VS/GND an ein Labornetzteil anschließen, 16 V, Strombegrenzung 300 mA. Erwartet: VCAP 13,1–15,0 V (typ. ca. 14 V), der Ladestrom-Stoß klingt in < 0,5 s ab.
+   - VS/GND an ein Labornetzteil anschließen, 16 V, Strombegrenzung 300 mA. Erwartet: VCAP 11,7–13,0 V (typ. ca. 12,3 V, gemessen am Pluspol von C2), der Ladestrom-Stoß klingt in < 0,5 s ab.
    - Netzteil abschalten. Der Puffer muss sich über eine Last (z. B. 1 k) entladen, D1 leitet.
 2. **Einbau:** Puffer an VS und GND des Decoders löten (Anschlussplan oben), isolieren, Lok zusammenbauen.
 3. **CV lesen mit Puffer (Programmiergleis, max. 250 mA)**
@@ -123,12 +149,16 @@ Voraussetzung: Teststand mit 18 V Eingang, Lok auf dem Rollenprüfstand bzw. dem
    - Mit dem Oszilloskop an VS: Entladekurve aufnehmen, die Spannung beim Neustart des Decoders gibt U_min.
    - Der Teststand misst nach dem Wiedereinschalten den Nachladestrom über INA180/I_SENSE. Spitze ≤ ca. 160 mA plus Fahrstrom.
    - **Überbrückungszeit** = längste Unterbrechung ohne Neustart und ohne Motorstopp. Mit der Rechnung oben vergleichen.
-5. **Ergebnis** mit Decodertyp, Variante, Kapazität und Gleisspannung in `docs/messungen.md` eintragen.
+5. **Ergebnis** mit Decodertyp, Anzahl der Kondensatoren, Kapazität und Gleisspannung in `docs/messungen.md` eintragen.
 
 Die Abschaltfunktion mit einstellbarer Dauer gehört in die Teststand-Firmware (privat, `tt-firmware`).
 
-## Offene Punkte zur Freigabe
+## Entscheidungen (2026-12-22)
 
-1. **Spannungsgrenze:** BZT52C15 ergibt typ. 14 V / max. 15,0 V (deine Vorgabe „ca. 15 V“). Die Alternative BZT52C13 ergibt max. 13,0 V, das schont die Kondensatoren, liefert aber weniger Energie.
-2. **Anzahl der Kondensatoren in Variante a:** 4 Plätze mit Trennlinien (45 mm, kürzbar) oder fest 2 bzw. 3 Plätze? Alternativ beidseitige Bestückung bei halber Länge, das kostet bei JLCPCB mehr.
-3. **Lötpads:** 2 × 2 mm für Litzen an einem Ende, Variante b zusätzlich EXT+/EXT– am anderen Ende.
+- BZT52C13 statt BZT52C15; Variante a mit 4 Kondensatorplätzen (kürzbar), keine Variante b / Nachrüstpads.
+- Lötpads 2 × 2 mm; unbestückt bestellen, handlötfreundliche Footprints, Rohplatinen als Panel.
+
+## Offen
+
+- Review Layout (Stand oben).
+- Nach dem Aufbau: Überbrückungszeit und ACK am Teststand messen (`docs/messungen.md`).

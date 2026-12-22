@@ -6,10 +6,10 @@
 	(paper "A3")
 	(title_block
 		(title "Lokpuffer für D&H-Decoder")
-		(date "2026-12-06")
-		(rev "A (Entwurf)")
+		(date "2026-12-22")
+		(rev "A")
 		(company "tt-modellbahn / Lokpuffer")
-		(comment 1 "Spur TT")
+		(comment 1 "Spur TT – unbestückt, Handlötung")
 		(comment 2 "Erzeugt aus tools/schaltung.py")
 	)
 	(lib_symbols)

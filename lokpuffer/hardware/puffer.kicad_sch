@@ -6,10 +6,10 @@
 	(paper "A3")
 	(title_block
 		(title "Lokpuffer für D&H-Decoder – Puffer")
-		(date "2026-12-06")
-		(rev "A (Entwurf)")
+		(date "2026-12-22")
+		(rev "A")
 		(company "tt-modellbahn / Lokpuffer")
-		(comment 1 "Spur TT")
+		(comment 1 "Spur TT – unbestückt, Handlötung")
 		(comment 2 "Erzeugt aus tools/schaltung.py")
 	)
 	(lib_symbols
@@ -1592,7 +1592,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 16 V"
+	(text "Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 16 V (kürzbar)"
 		(exclude_from_sim no)
 		(at 20 175 0)
 		(effects
@@ -1602,19 +1602,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1452583d-d006-574f-b010-41661addd14d")
-	)
-	(text "Spannungsbegrenzung ca. 14,3 V (max. 15,0 V)"
-		(exclude_from_sim no)
-		(at 130 110 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "3176a583-bff2-596e-a9bc-6d3f9f40bc94")
+		(uuid "16911259-dd38-5cb4-8081-e21b8c143428")
 	)
 	(text "Entkopplung und Ladestrombegrenzung"
 		(exclude_from_sim no)
@@ -1628,7 +1616,7 @@
 		)
 		(uuid "40d9ba84-a4bd-570b-aa1c-a22fdafbfba1")
 	)
-	(text "Laden: VS → L1 → R1 (100 Ω) → Q1 (Emitterfolger) → VCAP. Q1 begrenzt VCAP auf U_Z − U_BE ≈ 14,3 V\n(D2 BZT52C15: 13,8–15,6 V → VCAP 13,1–15,0 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\nzum ACK-Impuls oder in die Asymmetrie-Messung. Erst wenn VS unter VCAP − 0,4 V fällt, speist D1 den Decoder.\nL1 entkoppelt die Kondensatoren für schnelle Vorgänge (DCC-Flanken, Motor-PWM, ABC-Erkennung).\nVariante b: C2–C5 unbestückt, externer Elko (≥ 16 V, empfohlen 25 V) an EXT+ / EXT–."
+	(text "Laden: VS → L1 → R1 (100 Ω) → Q1 (Emitterfolger) → VCAP. Q1 begrenzt VCAP auf U_Z − U_BE ≈ 12,3 V\n(D2 BZT52C13: 12,35–13,65 V → VCAP 11,7–13,0 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\nzum ACK-Impuls oder in die Asymmetrie-Messung. Erst wenn VS unter VCAP − 0,4 V fällt, speist D1 den Decoder.\nL1 entkoppelt die Kondensatoren für schnelle Vorgänge (DCC-Flanken, Motor-PWM, ABC-Erkennung).\nRev A, Variante a: 4 Kondensatorplätze, an den Trennlinien auf 3, 2 oder 1 Kondensator kürzbar."
 		(exclude_from_sim no)
 		(at 20 240 0)
 		(effects
@@ -1641,7 +1629,7 @@
 	)
 	(text "Power-Flag (ERC)"
 		(exclude_from_sim no)
-		(at 300 218.44 0)
+		(at 300 40 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1651,9 +1639,9 @@
 		)
 		(uuid "55a98346-2e83-5192-9c76-055da71002b7")
 	)
-	(text "Nachrüstpads (unbestückt) und Anschluss externer Elko"
+	(text "Spannungsbegrenzung ca. 12,3 V (max. 13,0 V)"
 		(exclude_from_sim no)
-		(at 230 175 0)
+		(at 130 110 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1661,7 +1649,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a7c66f8d-49ab-5576-b55b-3fcb32c35366")
+		(uuid "a80fc194-cef0-5e60-a52a-ea03505639d5")
 	)
 	(text "Anschluss am Decoder (nur VS und GND)"
 		(exclude_from_sim no)
@@ -1707,16 +1695,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 203.2) (xy 234.95 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d2b30c5-8b13-5f0e-920f-4068c88b9f75")
-	)
-	(wire
-		(pts
 			(xy 167.64 57.15) (xy 165.1 57.15)
 		)
 		(stroke
@@ -1727,7 +1705,7 @@
 	)
 	(wire
 		(pts
-			(xy 300.99 232.41) (xy 300.99 234.95)
+			(xy 300.99 53.34) (xy 300.99 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1847,16 +1825,6 @@
 	)
 	(wire
 		(pts
-			(xy 278.13 189.23) (xy 278.13 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "824e9e7d-195a-546c-8f82-b2311619a693")
-	)
-	(wire
-		(pts
 			(xy 173.99 128.27) (xy 171.45 128.27)
 		)
 		(stroke
@@ -1887,16 +1855,6 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 203.2) (xy 247.65 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b50ebac6-6d32-54f9-8aaf-3edee4181ebf")
-	)
-	(wire
-		(pts
 			(xy 175.26 57.15) (xy 177.8 57.15)
 		)
 		(stroke
@@ -1917,16 +1875,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 195.58) (xy 234.95 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cbcffb5d-799c-599d-989d-6a523f9bc43b")
-	)
-	(wire
-		(pts
 			(xy 129.54 67.31) (xy 129.54 69.85)
 		)
 		(stroke
@@ -1934,26 +1882,6 @@
 			(type default)
 		)
 		(uuid "cef738d5-4868-55f1-992a-6d666f7d4507")
-	)
-	(wire
-		(pts
-			(xy 257.81 189.23) (xy 257.81 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d28832ed-3563-5aa6-bc79-f2192b15bb8b")
-	)
-	(wire
-		(pts
-			(xy 247.65 195.58) (xy 247.65 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d3906dcc-ca10-5f81-b3e2-fabda5c4612f")
 	)
 	(wire
 		(pts
@@ -1994,29 +1922,6 @@
 			(type default)
 		)
 		(uuid "fbc947b9-2941-5a71-bb1b-2737f6f3983f")
-	)
-	(global_label "VCAP"
-		(shape passive)
-		(at 234.95 193.04 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "18c18085-33c7-59c3-9aa6-778a0a3e5552")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "Q_B"
 		(shape passive)
@@ -2066,29 +1971,6 @@
 	)
 	(global_label "VCAP"
 		(shape passive)
-		(at 247.65 193.04 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "43456b47-fb7e-5e54-b526-c012a6b651ed")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 247.65 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VCAP"
-		(shape passive)
 		(at 66.04 193.04 90)
 		(fields_autoplaced yes)
 		(effects
@@ -2100,29 +1982,6 @@
 		(uuid "4f5be482-804f-5a35-8b1c-67a2fb07e1de")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 193.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "VCAP"
-		(shape passive)
-		(at 257.81 191.77 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "50c5e8a5-8fd9-5206-a290-5595b8f48d77")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 257.81 191.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2511,7 +2370,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder"
 			(at 143.51 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -2601,7 +2460,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V_HandSolder"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -2666,184 +2525,6 @@
 			(project "lokpuffer"
 				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
 					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 247.65 199.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "044207c5-c7e1-595d-accf-eba26441d837")
-		(property "Reference" "C7"
-			(at 247.65 191.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100µ/16V"
-			(at 247.65 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
-			(at 247.65 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 247.65 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 247.65 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C109085"
-			(at 247.65 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "16TQC100MYF"
-			(at 247.65 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c052abf8-d907-5430-908c-1814cc7c7450")
-		)
-		(pin "2"
-			(uuid "4374015a-5fe1-5b02-915e-097520ee2ca4")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "C7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 278.13 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "16228ae5-6766-5014-baa4-5fa0d56549d1")
-		(property "Reference" "#PWR010"
-			(at 278.13 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 278.13 195.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 278.13 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 278.13 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 278.13 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8c32937c-945c-5eba-ab22-64c6c640f834")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -2921,107 +2602,6 @@
 			(project "lokpuffer"
 				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
 					(reference "#PWR005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 234.95 199.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "1950fab8-736f-5ec2-9276-c3b59658f96e")
-		(property "Reference" "C6"
-			(at 234.95 191.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100µ/16V"
-			(at 234.95 194.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
-			(at 234.95 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 234.95 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C109085"
-			(at 234.95 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "16TQC100MYF"
-			(at 234.95 199.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "69709636-aeba-5859-ad6f-68ca64c1f7d1")
-		)
-		(pin "2"
-			(uuid "fa458dd4-c9af-5a3c-b729-fdb0c605cb0e")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -3183,84 +2763,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 278.13 189.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2ecd30e2-2f72-5c4d-8a1d-e636c56a1504")
-		(property "Reference" "J4"
-			(at 280.67 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EXT – (Elko)"
-			(at 280.67 190.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 278.13 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 278.13 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 278.13 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dbd38660-a36d-5501-95dc-e834a4cd2015")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 20.32 54.61 0)
 		(unit 1)
 		(body_style 1)
@@ -3368,7 +2870,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V_HandSolder"
 			(at 38.1 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3594,7 +3096,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 300.99 234.95 0)
+		(at 300.99 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3603,8 +3105,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "404d2af1-a2a6-572d-89b6-d25daeaf36b6")
-		(property "Reference" "#PWR011"
-			(at 300.99 232.41 0)
+		(property "Reference" "#PWR008"
+			(at 300.99 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3615,7 +3117,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 300.99 238.76 0)
+			(at 300.99 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3625,7 +3127,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 300.99 234.95 0)
+			(at 300.99 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3636,7 +3138,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 234.95 0)
+			(at 300.99 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3647,7 +3149,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 300.99 234.95 0)
+			(at 300.99 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3663,7 +3165,7 @@
 		(instances
 			(project "lokpuffer"
 				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "#PWR011")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
@@ -3768,7 +3270,7 @@
 				)
 			)
 		)
-		(property "Value" "BZT52C15"
+		(property "Value" "BZT52C13"
 			(at 177.8 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3778,7 +3280,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "lokpuffer:D_SOD-123_Hand"
 			(at 177.8 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3811,7 +3313,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2104"
+		(property "LCSC" "C173428"
 			(at 177.8 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3868,7 +3370,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V_HandSolder"
 			(at 66.04 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3971,7 +3473,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Sunlord_SWPA4030S"
+		(property "Footprint" "lokpuffer:L_Sunlord_SWPA4030S_Hand"
 			(at 129.54 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -4072,7 +3574,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "lokpuffer:D_SOD-123_Hand"
 			(at 171.45 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4133,7 +3635,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 300.99 232.41 0)
+		(at 300.99 53.34 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4143,7 +3645,7 @@
 		(dnp no)
 		(uuid "65bb75ab-7e5a-5c5b-991c-d0b0dea06e1d")
 		(property "Reference" "#FLG01"
-			(at 303.53 231.14 0)
+			(at 303.53 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4154,7 +3656,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 303.53 233.68 0)
+			(at 303.53 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4165,7 +3667,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 300.99 232.41 0)
+			(at 300.99 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4176,7 +3678,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 300.99 232.41 0)
+			(at 300.99 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4187,7 +3689,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 300.99 232.41 0)
+			(at 300.99 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4240,7 +3742,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 194.31 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4330,7 +3832,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V_HandSolder"
 			(at 24.13 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -4401,84 +3903,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 257.81 189.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "71e68638-e3d9-5f08-b72f-b4ca74a53c8b")
-		(property "Reference" "J3"
-			(at 260.35 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "EXT + (Elko)"
-			(at 260.35 190.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_2.0x2.0mm"
-			(at 257.81 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 257.81 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 257.81 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d70452cf-2592-5dab-a4dd-0b425f27d8c8")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 153.67 134.62 0)
 		(unit 1)
@@ -4511,7 +3935,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 153.67 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -4678,7 +4102,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
 			(at 143.51 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -4735,160 +4159,6 @@
 			(project "lokpuffer"
 				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
 					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 234.95 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cc0e0d6e-7238-505a-a923-dd9015f3ba00")
-		(property "Reference" "#PWR008"
-			(at 234.95 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 234.95 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 234.95 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 234.95 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1d170f76-38a4-5fca-bd25-2ed8e4f574ed")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "#PWR008")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 247.65 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d1342184-e81a-5051-903e-430baedfd3af")
-		(property "Reference" "#PWR009"
-			(at 247.65 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 247.65 209.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 247.65 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 247.65 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 247.65 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "01fea019-f37a-586d-ac3c-efa0041e1822")
-		)
-		(instances
-			(project "lokpuffer"
-				(path "/5bc06863-b4c3-5fdb-964d-ec5342f65ce3/1ad090f3-0141-5948-b02f-b145c18008ee"
-					(reference "#PWR009")
 					(unit 1)
 				)
 			)

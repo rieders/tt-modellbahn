@@ -35,7 +35,7 @@ Die Auswahl ist vorläufig, bis der Schaltplan für Rev 1 steht.
 | Drossel 22 µH | Sunlord SWPA4030S220MT | C83472 | Entkopplung Puffer (optional) |
 | 100 Ω 1 W | 25121WF1000T4E (2512) | C35218 | Ladestrombegrenzung |
 | NPN | BC817-40,215 | C52801 | Spannungsbegrenzung Puffer (Emitterfolger) |
-| Z-Diode 15 V | BZT52C15 | C2104 | Referenz Spannungsbegrenzung |
+| Z-Diode 13 V | BZT52C13 | C173428 | Referenz Spannungsbegrenzung (Lokpuffer, seit 2026-12-22 statt C15) |
 | Schottky 1 A / 40 V | B5819W | C8598 | Gleichrichter (4 ×) und Entladediode |
 
 Die Pufferkondensatoren liegen hinter dem Gleichrichter. Für den ATtiny1616 (3,3 V) braucht der Wagendecoder zusätzlich einen eigenen 3,3-V-Regler. Der kommt nicht aus dieser Liste.

@@ -87,7 +87,19 @@ Bestückungsplan mit Pin 1/Kathoden: `wagendecoder/hardware/rev1/docs/bestueckun
 **Offen:** Nutzer prüft die Drehungen in der JLCPCB-Vorschau.
 
 ## Block 4 – Lokpuffer
-Schaltplan Rev A (Entwurf) vorhanden. Offen: BZT52C13, 4 Kondensatorplätze, Lötpads 2 × 2 mm, Layout, Gerber, LCSC-Warenkorb, `docs/aufbau.md`.
+
+**Erledigt (22.12., nicht committet):** `lokpuffer/hardware`
+- Schaltung: BZT52C13, nur Variante a mit 4 Kondensatorplätzen (C6/C7 und EXT-Pads entfallen), Lötpads 2 × 2 mm,
+  Handlöt-Footprints (KiCad-HandSolder; SOD-123 und Drossel als eigene Kopien mit +0,4 mm Pads, `tools/footprints.py`). ERC 0.
+- Layout 48,5 × 6,5 × 0,8 mm: oben Lötpads, Drossel, C2–C5 längs; unten Begrenzungsstufe unter L1/C2.
+  Sammelschienen VCAP/GND vorgeroutet, Freerouting für den Rest. DRC 0/0 mit Schaltplanabgleich.
+  `tools/trennpruefung.py`: an jeder Trennlinie gekürzt bleiben alle Verbindungen erhalten (Teil der Routing-Schleife).
+- Panel 6 × 1 (48 × 63 mm, Mousebites unter C3/C5), Gerber für Einzelplatine und Panel (ohne Paste).
+- LCSC-Warenkorb für 11 Puffer (ca. 29 USD), `docs/aufbau.md` mit Lötreihenfolge, Bestückungsplan beider Seiten.
+
+**Freigegeben 22.12.:** Leistungsbahnen nach dem Routing auf ≥ 0,3 mm verbreitert (Rest: 3,6 mm VS_L mit 0,2 mm zwischen zwei Vias),
+Drossel-Ersatz bei LCSC: FNR4030S220MT (C167883) im Warenkorb, flach FNR4020S220MT (C167838) als Option. Bauhöhe 5,2 / 2,7 mm passt.
+Committet als „Lokpuffer Rev A: Layout, Panel, Aufbau“.
 
 ## Block 5 – Licht- und Soundknoten Rev 2
 Nicht begonnen (`lichtknoten/docs/rev2_konzept.md` fehlt).
