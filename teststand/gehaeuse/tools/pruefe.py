@@ -4,6 +4,7 @@ Aufruf (aus teststand/gehaeuse):
     python -I tools/pruefe.py            # Kollisionen
     python -I tools/pruefe.py --bilder   # zusätzlich PNGs nach ../docs/
     python -I tools/pruefe.py --stl      # zusätzlich STLs nach stl/ (nicht im Repo)
+    python -I tools/pruefe.py --modul …  # dasselbe für pult_module.scad (Trägerplatine Rev M)
 
 OpenSCAD wird über PATH, die Umgebungsvariable OPENSCAD oder den Standardpfad gesucht.
 Flächige Berührung (Deckel auf Wand, Halter auf Muldenboden) ergibt Schnittkörper ohne
@@ -18,15 +19,17 @@ import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 GEH = os.path.dirname(HIER)
-SCAD = os.path.join(GEH, 'pult.scad')
+MODUL = '--modul' in sys.argv
+SCAD = os.path.join(GEH, 'pult_module.scad' if MODUL else 'pult.scad')
+PRAEFIX = 'pult_module' if MODUL else 'pult'
 DOCS = os.path.normpath(os.path.join(GEH, '..', 'docs'))
 GRENZE = 0.05
 
 PRUEFUNGEN = {
     'kollision_deckel': 'Deckel ↔ Platine/Bauteile',
     'kollision_wanne': 'Wanne ↔ Platine/Bauteile/Encoder',
-    'kollision_einbau': 'KY-040 + Taster F0/F1 ↔ Bauteile',
-    'kollision_einbau_deckel': 'KY-040 + Taster F0/F1 ↔ Deckel',
+    'kollision_einbau': 'KY-040 + ' + ('Bananenbuchsen' if MODUL else 'Taster F0/F1') + ' ↔ Bauteile',
+    'kollision_einbau_deckel': 'KY-040 + ' + ('Bananenbuchsen' if MODUL else 'Taster F0/F1') + ' ↔ Deckel',
     'kollision_stifte': 'Druckstifte ↔ Bauteile',
     'kollision_deckel_wanne': 'Deckel ↔ Wanne',
     'kollision_halter': 'Flash-Halterung ↔ Wanne',
@@ -101,6 +104,8 @@ def main():
         os.makedirs(DOCS, exist_ok=True)
         for datei, teil, kam in BILDER:
             ganz = ['--imgsize', '1300,1300'] if teil == 'druckplatte' else ['--imgsize', '1600,1100']
+            if MODUL:
+                datei = datei.replace('pult_', PRAEFIX + '_', 1)
             lauf(teil, os.path.join(DOCS, datei), ['--camera', kam, *ganz,
                                                    '--colorscheme', 'Tomorrow', '--projection', 'o' if teil == 'schnitt' else 'p'])
             print('Bild', datei)
@@ -108,7 +113,7 @@ def main():
         ziel = os.path.join(GEH, 'stl')
         os.makedirs(ziel, exist_ok=True)
         for teil in ('wanne', 'deckel', 'stifte', 'knopf'):
-            print(lauf(teil, os.path.join(ziel, f'pult_{teil}.stl')).count('WARNING'), 'Warnungen', teil)
+            print(lauf(teil, os.path.join(ziel, f'{PRAEFIX}_{teil}.stl')).count('WARNING'), 'Warnungen', teil)
     sys.exit(1 if fehler else 0)
 
 
