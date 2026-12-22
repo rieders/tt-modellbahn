@@ -10,12 +10,12 @@
 // der Oberseite (F-Seite), x nach rechts, y nach oben.
 // Hinweis KiCad: dort zeigt y nach unten -> y = platine_b - y_kicad.
 //
-// !!! VORLÄUFIGE WERTE – das Layout (Rev 1) existiert noch nicht. !!!
-// Empfehlung fürs Layout: Passlöcher und Testpads an die Platinenenden,
-// außerhalb der Bauteilzone, damit der Deckel dort gegendrücken kann.
+// Stand: Layout Rev 1 (hardware/rev1, tools/platine.py). Passlöcher und
+// Testpads liegen an den Platinenenden, außerhalb der Bauteilzone; dort
+// drückt der Deckel gegen die Pogo-Pins.
 // =====================================================================
 
-wd_rev          = "Rev 1 (vorläufig)";
+wd_rev          = "Rev 1";
 
 // --- Platine ---------------------------------------------------------
 platine_l       = 50.0;   // Länge (x)
@@ -49,9 +49,19 @@ pads_updi = [             // UPDI, GND, VCC (Raster 2,54 mm)
 // --- Bauteilzonen: [x, y, Länge, Breite, Höhe] --------------------------
 // Auf der Seite OHNE Testpads (bei pads_unten = true: Oberseite).
 // Dort spart der Deckel der Halterung Platz aus.
+// Rev 1: 15–43 mm, höchstes Teil HT7533-1 (SOT-89) max. 1,6 mm.
 bauteile_gegenseite = [
-    [16.0, 0.0, 26.0, 8.0, 1.8],
+    [15.0, 0.0, 28.0, 8.0, 1.6],
 ];
 // Auf der Seite MIT Testpads (meist leer). Dort spart die Basis Platz aus.
 bauteile_padseite = [
 ];
+
+// --- Panel-Stege: x-Mitte, Breite ------------------------------------------
+// An beiden Längskanten bleiben nach dem Heraustrennen aus dem Panel kleine
+// Reste (bis ca. 0,3 mm). Die Halterung spart dort im Fach Platz aus.
+stege = [
+    [14.1, 2.0],
+    [44.5, 2.0],
+];
+steg_rest = 0.4;          // Freistich in y je Seite

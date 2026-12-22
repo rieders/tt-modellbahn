@@ -2,7 +2,7 @@
 
 Funktionsdecoder für Wagen auf Basis ATtiny1616 (DCC, NmraDcc), Adressen ab 9001, RailCom ab Rev 2. Hier liegen Hardware und Doku – die Firmware ist nicht öffentlich.
 
-**Status:** Planung (Rev 1), RailCom ab Rev 2
+**Status:** Rev 1 – Schaltplan und Layout fertig zur Review ([`hardware/rev1`](hardware/rev1/README.md)), RailCom ab Rev 2
 
 ## Inhalt
 
@@ -15,6 +15,14 @@ Funktionsdecoder für Wagen auf Basis ATtiny1616 (DCC, NmraDcc), Adressen ab 900
 
 - **Logikpegel 3,3 V:** Der ATtiny1616 läuft mit 3,3 V und damit mit höchstens 10 MHz (Speed-Grade 2,7–4,5 V).
   Das Programmierpult (Lok-Teststand) spricht UPDI direkt mit 3,3 V an, ohne Pegelwandler.
+- **Versorgung über das UPDI-Pad VCC (Flash-Halterung):** Die Trägerplatine Rev M
+  ([`teststand/hardware/traeger_module`](../teststand/hardware/traeger_module/README.md)) legt 3,3 V vom T-Display über die
+  standardmäßig geschlossene Lötbrücke JP1 an VCC. Der Decoder lässt sich also ohne Gleisspannung flashen. Folgen für den Schaltplan:
+  - VCC-Testpad direkt an die 3,3-V-Schiene des ATtiny1616 (hinter dem Regler), nicht an den Pufferkondensator.
+  - Der 3,3-V-Regler muss Rückspeisung am Ausgang vertragen (Eingang offen, Ausgang 3,3 V von außen). Einen LDO mit
+    Rückstromschutz wählen oder eine Schottky-Diode in Reihe zum Reglerausgang setzen.
+  - Beim Flashen ohne Gleis höchstens ca. 50 mA aus VCC ziehen (LDO des T-Display): Funktionsausgänge und LEDs bleiben
+    aus, bis die Firmware läuft.
 
 ## Gemeinsame Bauteile mit dem Lokpuffer
 
@@ -36,4 +44,5 @@ Die Pufferkondensatoren liegen hinter dem Gleichrichter. Für den ATtiny1616 (3,
 
 [`hardware/wagendecoder_mass.scad`](hardware/wagendecoder_mass.scad) enthält Platinenmaße, Passlöcher, Testpads (2 × Gleis, 3 × UPDI) und Bauteilzonen.
 Mechanische Teile wie die [Flash-Halterung](../flash-halterung/) binden sie ein. Bei Layoutänderungen nur diese Datei anpassen.
-Die Werte sind vorläufig, bis das Layout für Rev 1 steht.
+Die Werte stammen aus dem Layout Rev 1. `hardware/rev1/tools/pruefe_mass.py` gleicht Layout und Maßdatei ab und schreibt
+die echten Bauteilquader nach `hardware/wagendecoder_bauteile.scad` (für die Kollisionsprüfung der Halterung).

@@ -46,9 +46,9 @@ Stand: 2026-12-22
 
 **Watchdog-Reset 18:27:57** (TG0WDT_SYS_RST, PC 0x4037f459 = spinlock_acquire): Kern 0 wartete mit gesperrten Interrupts auf eine Sperre. Wahrscheinlich ein nFAULT-Flankensturm (Eingang offen/schwingend, z. B. Pololu ohne VIN), dann hält faultIsr() auf Kern 1 faultMux fast ständig. Fix: mehr als 32 Flanken je ms → Interrupt 10 ms sperren, Pegel weiter per 1-ms-Takt; Meldung „nFAULT-Flankensturm“. Hypothese noch nicht am Gerät bestätigt.
 
-**Erledigt:** Block 1 committet in `tt-firmware` auf Branch `teststand-0.5`: `51726be` (Firmware 0.5.x) und `2957b5d` (Watchdog-Fix).
+**Erledigt:** Block 1 committet in `tt-firmware`: `51726be` (Firmware 0.5.x), `2957b5d` (Watchdog-Fix), `1ffcb5e` (Env pult_module); per `--ff-only` auf `main` übernommen.
 
-**Nächster Schritt:** Nutzer: Fix prüfen (12 V am Pololu bei laufendem ESP32 aus- und einschalten → Meldung „Flankensturm“, kein Reset). Branch nach `main` übernehmen, wenn gewünscht.
+**Nächster Schritt:** Nutzer: Fix prüfen (12 V am Pololu bei laufendem ESP32 aus- und einschalten → Meldung „Flankensturm“, kein Reset).
 
 **Offene Fragen:**
 - Riss der USB-Verbindung beim Einschalten des Programmiergleises: Brownout/Neustart des ESP32? Beim neuen Mitschnitt auf `--- getrennt` und `[start]` achten.
@@ -65,12 +65,26 @@ Stand: 2026-12-22
 - README „Offen“: Bestellfreigabe erteilt. ACK über CS bestätigt: „CS oder INA219“ 81/81, CS 79/81.
 - Firmware-Env `pult_module` (`board_pult_module.h`, gleiche Pins wie `steckbrett_module`) baut.
 
-**Nächster Schritt:** OK des Nutzers, dann drei Commits: „Rev M Hardware“ und „Gehäuse pult_module“ (tt-modellbahn), „Env pult_module“ (tt-firmware).
+**Erledigt:** committet in `tt-modellbahn` (Branch `teststand-rev-m`, per `--ff-only` auf `main` übernommen): Rev M Hardware, Gehäuse pult_module, Gehäuse pult (Rev A, nachgemessene Maße), Doku Steckbrett-Verdrahtung, Arbeitsstand + `.gitignore` (Reichelt-xlsx). Env pult_module in `tt-firmware`.
 
 **Entschieden:** J3 ist Reserve ohne Stecker, die Haube über J3 entfällt (Gehäuse neu geprüft, keine Kollision). Q1 liegend geht nicht ohne Layout-Umbau, die Haube bleibt.
 
 ## Block 3 – Wagendecoder Rev 1 Phase 2
-Phase 1 (`wagendecoder/docs/rev1_konzept.md`) fertig, Entscheidungen freigegeben. Phase 2 nicht begonnen (kein KiCad-Projekt).
+
+**Erledigt (22.12., nicht committet):** KiCad-Projekt `wagendecoder/hardware/rev1` (Werkzeuge aus Rev A übernommen, Details in der README dort).
+- Schaltplan aus `tools/schaltung.py`, ERC 0/0, Netzliste ok.
+- Layout 50 × 8 × 0,8 mm, Freerouting mit Wiederholung bis DRC sauber: 0 Verstöße, 0 offen, Schaltplanabgleich ok.
+- Panel 6 × 1 (50 × 72 mm, Randleisten, Fiducials, Werkzeuglöcher, Mousebites an x = 14,1/44,5 mm), `tools/panel.py`.
+- Fertigungsdaten Einzelplatine und Panel (`fertigung.py [--panel]`): Gerber, BOM, CPL mit Drehkorrektur (SOT-23/SOT-363 +180°, VQFN +270°).
+- `wagendecoder_mass.scad` mit echten Werten (Zone 15–43 mm, h 1,6 mm, Stege), `tools/pruefe_mass.py` gleicht ab und schreibt `wagendecoder_bauteile.scad`.
+- Flash-Halterung: Prüfteile `kollision_deckel`/`kollision_basis`, `flash-halterung/tools/pruefe.py` → beide ok; Freistiche für Stegreste; STLs exportiert (nicht eingecheckt bis Block 6).
+
+**Abweichungen vom Konzept (Review):** Ausgänge 2 × NX3008NBKS statt 4 × AO3400A (Platz; zweites Extended-Teil), TVS entfällt (kein Platz → Rev 2), LDO-Kondensatoren 0402, UPDI-Widerstand 470 Ω statt 4,7 k (sonst erkennt das ESP32 das Low nicht).
+
+**Freigegeben 22.12.:** NX3008NBKS ok (ACK behält eigenen FET Q1, A4 bleibt Reserve), TVS → Rev 2, 0402-Kondensatoren ok, UPDI 470 Ω ok.
+Bestückungsplan mit Pin 1/Kathoden: `wagendecoder/hardware/rev1/docs/bestueckungsplan.png`. Committet (siehe git log).
+
+**Offen:** Nutzer prüft die Drehungen in der JLCPCB-Vorschau.
 
 ## Block 4 – Lokpuffer
 Schaltplan Rev A (Entwurf) vorhanden. Offen: BZT52C13, 4 Kondensatorplätze, Lötpads 2 × 2 mm, Layout, Gerber, LCSC-Warenkorb, `docs/aufbau.md`.
@@ -80,6 +94,7 @@ Nicht begonnen (`lichtknoten/docs/rev2_konzept.md` fehlt).
 
 ## Block 6 – Adapterplatine Flash-Halterung
 Nicht begonnen (`flash-halterung/hardware/` fehlt).
+**Vorgabe (22.12.):** Deckel mit Aussparungen über den Lötpads (beide Enden), damit der Decoder auch mit angelöteten Litzen geflasht werden kann.
 
 ## Block 7 – Sammelbestellung JLCPCB
 Nicht begonnen (erst nach Freigabe der Blöcke 2–6).
