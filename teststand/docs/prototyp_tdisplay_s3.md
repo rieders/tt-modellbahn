@@ -156,7 +156,53 @@ Als Pull-up dienen die internen 100-k-Pull-ups des TCA9555. `~INT` ist nicht ang
 Sicherer Zustand nach Reset: Die Expander-Ausgänge sind hochohmig. Dadurch ist nSLEEP = 0 und das Relais abgefallen (Programmiergleis).
 Das Digitalpoti startet in Mittelstellung, das entspricht etwa 200 mA. Erst die Firmware schaltet die Endstufe frei.
 
-## Steckbrett-Prototyp (vor der Trägerplatine)
+## Steckbrett mit Modulen (aktueller Aufbau)
+
+Statt der Trägerplatine werden fertige Module verdrahtet. Die GPIO-Nummern bleiben gleich,
+GPIO1 misst aber den CS-Ausgang des DRV8876 statt eines INA180.
+
+**Pololu DRV8876 (4037)**
+
+| Pin am Modul | Anschluss | Bemerkung |
+|---|---|---|
+| EN | GPIO12 | 1 = treiben, 0 = Bremse (beide Gleisleitungen an GND) |
+| PH | GPIO13 | DCC-Signal |
+| nFAULT | GPIO11 | Open-Drain, kein Pull-up auf dem Modul. Der interne Pull-up des ESP32 genügt zum Testen, 10 kΩ nach 3,3 V ist störsicherer. |
+| CS | GPIO1 | ca. 2,5 V/A (2,49 kΩ nach GND auf dem Modul) |
+| SLEEP | 3,3 V | dauerhaft aktiv |
+| PMODE | GND | PH/EN-Modus; muss beim Einschalten anliegen |
+| VIN | INA219 VIN− | 4,5–37 V |
+| OUT1 / OUT2 | Gleis | |
+
+- **Strombegrenzung:** VREF folgt auf dem Modul dem SLEEP-Pin. Bei 3,3 V liegt die Grenze rechnerisch
+  bei ca. 1,3 A. Dauerstrom laut Pololu 1,1 A ohne zusätzliche Kühlung.
+- **nFAULT** meldet auf diesem Modul auch die Strombegrenzung (IMODE mit 20 kΩ an GND), nicht nur
+  Kurzschluss, Übertemperatur und Unterspannung.
+
+**Adafruit INA219 (0x40)**
+
+| Pin am Modul | Anschluss |
+|---|---|
+| VIN+ | Netzteil + |
+| VIN− | Pololu VIN |
+| SDA / SCL | GPIO44 / GPIO43 |
+| VCC / GND | 3,3 V / GND |
+
+Er sitzt **high-side in der Versorgung**, nicht in der Gleisleitung, und misst den Eigenverbrauch des Pololu mit.
+
+**LM2596 (Abwärtswandler)**
+
+- Eingang 15 V bzw. 12 V vom Netzteil, Ausgang auf 5 V eingestellt.
+- **OUT vorerst nicht mit dem T-Display verbinden**, das Board wird über USB versorgt.
+
+**Drehencoder KY-040:** CLK GPIO16, DT GPIO21, SW GPIO2, + an 3,3 V.
+
+Alle Module, das Netzteil und das T-Display haben eine gemeinsame Masse.
+TCA9555, MCP4017, Relais und RailCom sind in diesem Aufbau nicht vorhanden.
+
+## Steckbrett-Prototyp (vor der Trägerplatine) – früherer Aufbau
+
+> Ersetzt durch „Steckbrett mit Modulen“. Dort hat der INA219 mit Adresse 0x40 eine andere Messstelle.
 
 Zum Erproben von Strommessung und ACK-Erkennung, bevor die Trägerplatine da ist, dienen **2 × INA219-Modul** am I2C des T-Display.
 Sie gehören **nur zum Steckbrett-Aufbau**. Auf der Trägerplatine übernehmen INA180 (Shunt) und der IPROPI-Ausgang des DRV8874 diese Aufgabe.
