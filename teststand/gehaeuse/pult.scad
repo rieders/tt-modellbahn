@@ -56,14 +56,18 @@ td_tol     = 0.3;    // Lagetoleranz Board (±)
 usb_b      = 14.0;   // USB-Öffnung (quer)
 usb_h      = 8.0;    // USB-Öffnung (hoch)
 usb_mitte  = 0.4;    // Mitte USB-Buchse über T-Display-Platinenoberseite (Mid-Mount)
-taste_x    = 2.2;    // BOOT/KEY: Abstand von der USB-Kante
-taste_quer = 9.0;    // BOOT/KEY: Abstand von der Mitte quer
+taste_x    = 4.0;    // BOOT/KEY: Abstand von der USB-Kante (nachgemessen 2026-12-10, Tastenmitte)
+taste_quer = td_b / 2 - 2.5;  // BOOT/KEY: Abstand von der Mitte quer (2,5 mm Tastenmitte bis Längskante, nachgemessen)
 taste_h    = 1.6;    // Tastenhöhe über T-Display-Platine
+glas_x     = 6.66;   // Displayglas: Beginn ab USB-Kante
+stift_d    = 2.3;    // Druckstift BOOT/KEY
+stift_loch = 2.9;    // Führungsbohrung: 0,3 mm FDM-Untermaß + ca. 0,3 mm Luft zum Stift
+rohr_d     = 4.6;    // Führungsrohr außen (reicht neben das Glas hinab, daher schlank)
 fenster_rand = 0.5;  // Fenster um die aktive Fläche
 
 /* [Bedienung] */
 enc_pos     = [80.5, 32.5]; // Achse Drehgeber (Platinenkoordinaten): Modul hinter J7, Lötseite frei von J9 (0,3 mm)
-enc_bohrung = 7.3;        // M7-Gewindehals des Drehgebers, mit Mutter am Deckel verschraubt
+enc_bohrung = 7.6;        // M7-Gewindehals des Drehgebers (inkl. FDM-Untermaß), mit Mutter am Deckel verschraubt
 
 /* [Drehgeber-Modul KY-040 – Maße am Modul nachmessen] */
 ky_l      = 26.0;   // Platine in Richtung Stiftleiste
@@ -72,14 +76,15 @@ ky_d      = 1.6;
 ky_enc_ab = 11.5;   // Achse ab der Platinenkante gegenüber der Stiftleiste
 ky_enc_h  = 6.5;    // Platinenoberseite bis Oberkante Drehgeber (liegt am Deckel an)
 ky_loch   = [-6.0, 21.5];  // Befestigungsloch: [quer ab Mitte, längs ab Kante gegenüber Stiftleiste]
-ky_loch_d = 3.0;
+ky_loch_d = 3.4;    // Loch in der Modulplatine (nur Kollisionsmodell)
+ky_zapfen_d = 2.6;  // gedruckter Zapfen am Deckel, unabhängig von ky_loch_d
 ky_dreh   = 90;     // 0 = Stiftleiste nach hinten, 90 = nach links (frei über den Komparatoren),
                     // 180 = nach vorn (Stecker träfe den Lichtschacht von D16)
 ky_stecker = 22;    // gewinkelte Stiftleiste + Dupont-Buchse + Litzenbogen ab Platinenkante
 
 /* [Lichttest-Tasten F0/F1 (7-mm-Drucktaster, vorverdrahtet, an J6)] */
 taster       = [["F0", [30, 77]], ["F1", [44, 77]]];   // im Streifen vor der Platine
-taster_loch  = 7.2;   // Einbauloch 7 mm + Spiel
+taster_loch  = 7.4;   // Einbauloch 7 mm + Spiel + FDM-Untermaß
 taster_koerper_d = 10.0;  // Körper/Lötfahnen unter dem Deckel (Hüllzylinder)
 taster_tiefe = 16.0;  // Einbautiefe unter der Deckelunterseite inkl. Litzen
 dc_achse    = 6.5;        // DC-Buchse: Achse über Platine
@@ -129,6 +134,9 @@ echo(str("Deckel: ", deckel_breit, " × ", deckel_l, " mm, Deckelunterseite ", h
 assert(dock_x1 - u_min <= bett && wanne_y_max - wanne_y_min <= bett, "Wanne passt nicht aufs Druckbett");
 assert(deckel_breit <= bett && deckel_l <= bett, "Deckel passt nicht aufs Druckbett");
 assert(wanne_z_max <= 250, "Wanne zu hoch");
+// Führungsrohre BOOT/KEY: über der T-Display-Platine und trotz Lagetoleranz neben dem Glas
+assert(taste_quer + rohr_d / 2 <= td_b / 2, "Führungsrohr ragt über die Längskante des T-Display");
+assert(taste_x + rohr_d / 2 + td_tol <= glas_x, "Führungsrohr kann das Displayglas treffen");
 
 // ------------------------------------------------------------------ Platinen-Koordinatensystem
 module pk() { translate([0, 0, z0]) rotate([neigung, 0, 0]) children(); }
@@ -261,7 +269,7 @@ module deckel_lokal() {
                 for (t = taster) bei(t[1][0], t[1][1], h_innen - 3) cylinder(d = taster_koerper_d + 1, h = 4);
             }
             // Führungsrohre der Druckstifte
-            for (t = tasten) bei(t[1][0], t[1][1], h_innen - 4) cylinder(d = 5, h = 4.01);
+            for (t = tasten) bei(t[1][0], t[1][1], h_innen - 4) cylinder(d = rohr_d, h = 4.01);
             // KY-040: Stützsäule mit Zapfen ins Befestigungsloch (Verdrehsicherung)
             ky_rahmen() translate([ky_loch[0], ky_loch[1] - ky_enc_ab, 0]) {
                 // zur Stiftleiste hin abgeflacht (Stiftleiste beginnt ky_l - ky_enc_ab - 2,6 ab Achse)
@@ -269,7 +277,7 @@ module deckel_lokal() {
                     cylinder(d = 6, h = ky_enc_h + 0.01);
                     translate([-5, -5, -1]) cube([10, 5 + (ky_l - 2.6 - ky_loch[1]) - 0.4, ky_enc_h + 2]);
                 }
-                translate([0, 0, -ky_d - 0.8]) cylinder(d = ky_loch_d - 0.4, h = ky_d + 0.81);
+                translate([0, 0, -ky_d - 0.8]) cylinder(d = ky_zapfen_d, h = ky_d + 0.81);
             }
             // Lichtschächte LEDs
             for (l = leds) bei(l[1][0], l[1][1], 2.3) cylinder(d = 4.6, h = h_innen - 2.3 + 0.01);
@@ -277,7 +285,7 @@ module deckel_lokal() {
             for (h = pcb_loecher) if (h[0] == "H1" || h[0] == "H2") bei(h[1], h[2], 0.05) cylinder(d = 7, h = h_innen - 0.04);
         }
         fenster_lokal();
-        for (t = tasten) bei(t[1][0], t[1][1], h_innen - 5) cylinder(d = 2.7, h = 10);
+        for (t = tasten) bei(t[1][0], t[1][1], h_innen - 5) cylinder(d = stift_loch, h = 10);
         for (l = leds) bei(l[1][0], l[1][1], 0) cylinder(d = 3.1, h = 30);
         // Drehgeber KY-040 und Lichttest-Tasten
         bei(enc_pos[0], enc_pos[1], h_innen - 1) cylinder(d = enc_bohrung, h = 10);
@@ -293,7 +301,8 @@ module deckel_lokal() {
         for (i = [-3:3]) kasten_uv(pos_drv[0] + i * 3.2 - 0.8, pos_drv[1] - 8, pos_drv[0] + i * 3.2 + 0.8, pos_drv[1] + 8, h_innen - 1, h_innen + deckel_d + 1);
         // Beschriftung
         schrift_deckel("LOK-TESTSTAND", 30, 36, 4.5);
-        for (t = tasten) schrift_deckel(t[0], td_x0 + taste_x + 3.7, t[1][1], 1.8, 90);
+        // BOOT/KEY außen neben den Stiften (zum Fenster hin ist kein Platz)
+        for (t = tasten) schrift_deckel(t[0], t[1][0], t[1][1] + sign(t[1][1] - td_mitte_y) * 4.5, 1.8);
         for (l = leds) schrift_deckel(l[0], l[1][0], pcb_t + 6.5, 1.7, 90);
         for (k = klemmen) schrift_deckel(k[0], (k[1][0] + k[2][0]) / 2, k[1][1] + 6.5, 2.2);
         schrift_deckel("15–18 V", pos_dc[0], 9, 2.2);
@@ -306,7 +315,7 @@ module deckel() pk() deckel_lokal();
 // ------------------------------------------------------------------ Druckstifte, Knopf
 stift_l = (h_innen + deckel_d + 1.5) - (taste_w + 0.3);
 module stift() {
-    cylinder(d = 2.3, h = stift_l);
+    cylinder(d = stift_d, h = stift_l);
     translate([0, 0, stift_l]) cylinder(d = 5, h = 2);
 }
 module stifte_eingebaut() pk() for (t = tasten) bei(t[1][0], t[1][1], taste_w + 0.3) stift();
@@ -336,7 +345,7 @@ module bauteile_lokal() {
     for (y = [td_p1_y, td_p1_y + 22.86]) kasten_uv(td_x0 + 24 - 1.4, y - 1.27, td_x0 + 24 + 27.94 + 1.4, y + 1.27, 0, td_w);
     kasten_uv(td_x0, td_mitte_y - td_b / 2, td_x0 + td_l, td_mitte_y + td_b / 2, td_w - td_rueckseite, td_w + td_pcb_d);
     kasten_uv(td_x0 - 3.5, td_mitte_y - 4.5, td_x0 + 7.5, td_mitte_y + 4.5, td_w + td_pcb_d + usb_mitte - 1.65, td_w + td_pcb_d + usb_mitte + 1.65);
-    kasten_uv(td_x0 + 6.66, td_mitte_y - 12.98, td_x0 + 56.53, td_mitte_y + 12.98, td_w + td_pcb_d, td_w + td_pcb_d + td_glas_ueber);
+    kasten_uv(td_x0 + glas_x, td_mitte_y - 12.98, td_x0 + 56.53, td_mitte_y + 12.98, td_w + td_pcb_d, td_w + td_pcb_d + td_glas_ueber);
 }
 // KY-040: Ursprung = Achse auf Höhe Platinenoberseite, +y = Richtung Stiftleiste
 module ky_rahmen() bei(enc_pos[0], enc_pos[1], h_innen - ky_enc_h) rotate([0, 0, ky_dreh]) children();
