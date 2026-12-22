@@ -1,0 +1,117 @@
+(footprint "PTC_Radial_P5.08mm_W8.0mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "PTC rückstellend radial, RM 5,08 mm, Körper max. 8,0 x 3,2 mm (PFRA 160)")
+	(tags "PTC polyfuse radial PFRA")
+	(property "Reference" "REF**"
+		(at 2.54 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "344e4237-1e7e-57c7-a53d-0f866fb3bf43")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PTC_Radial_P5.08mm_W8.0mm"
+		(at 2.54 2.8 0)
+		(layer "F.Fab")
+		(uuid "9f23a823-fa6c-5ede-8096-d266ae6e734f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "be1196b8-a7b2-577d-a84d-f735bfbb8d04")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "PTC rückstellend radial, RM 5,08 mm, Körper max. 8,0 x 3,2 mm (PFRA 160)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cc4a15f7-c0a8-5be3-9023-b4949a1d3032")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.58 -1.72)
+		(end 6.66 1.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "4bac0365-d46a-5650-acfb-6954e33ebf4a")
+	)
+	(fp_rect
+		(start -1.86 -2)
+		(end 6.94 2)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d99dec1d-410f-5332-b05f-8810c3d9335b")
+	)
+	(fp_rect
+		(start -1.46 -1.6)
+		(end 6.54 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9b0eeefc-5ec3-5b8a-b141-5f15de92a14d")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f843d759-ba47-5091-b46d-c09a693063fc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3c9a8a43-3b53-5f0f-b6a4-fa6edbc654c5")
+	)
+	(pad "2" thru_hole circle
+		(at 5.08 0)
+		(size 1.8 1.8)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "62aba024-739c-54c0-a867-d103a0cf7efe")
+	)
+	(embedded_fonts no)
+)

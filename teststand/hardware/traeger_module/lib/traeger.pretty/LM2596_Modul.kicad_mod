@@ -1,0 +1,199 @@
+(footprint "LM2596_Modul"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "LM2596-Step-down-Modul 43,2 x 21,1 mm, Lochbild 39,75 x 17,5 mm, Langlöcher 1,4 x 2,2 mm (± 0,5 mm quer, ± 0,25 mm längs), Pads 2,8 x 3,4 mm; Höhe 14 mm")
+	(tags "LM2596 DC-DC step down module")
+	(property "Reference" "REF**"
+		(at 0 -12.15 0)
+		(layer "F.SilkS")
+		(uuid "e34f3930-80fe-55c1-a519-4c71f9237598")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LM2596_Modul"
+		(at 0 12.15 0)
+		(layer "F.Fab")
+		(uuid "850a82b4-f8a3-5376-bb2e-f2342b46bbd8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e5baf5a8-cfb9-5efc-a6e2-9195d406b4b6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "LM2596-Step-down-Modul 43,2 x 21,1 mm, Lochbild 39,75 x 17,5 mm, Langlöcher 1,4 x 2,2 mm (± 0,5 mm quer, ± 0,25 mm längs), Pads 2,8 x 3,4 mm; Höhe 14 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d29332ee-1587-54cd-b0ad-0ccdbcfd8e48")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -21.72 -10.67)
+		(end 21.72 10.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "9fe6024b-4dcb-51ee-b937-250a85529590")
+	)
+	(fp_rect
+		(start -21.6 -10.55)
+		(end 21.6 10.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "491aa432-ccba-5423-a784-c017a29e28ef")
+	)
+	(fp_rect
+		(start -21.9 -10.85)
+		(end 21.9 10.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "57d484a2-1997-52f4-bb0e-a2a6cd120cf9")
+	)
+	(fp_rect
+		(start -21.6 -10.55)
+		(end 21.6 10.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "68410a12-fd46-5c7f-9ce6-60ce7825ddc2")
+	)
+	(fp_text user "IN+"
+		(at -15.675 -8.75 0)
+		(layer "F.SilkS")
+		(uuid "14cf3b1f-c240-52b1-982e-d91143acb814")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "IN-"
+		(at -15.675 8.75 0)
+		(layer "F.SilkS")
+		(uuid "ce8dba3b-8e36-5dc8-aea8-44a186e7fcde")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "LM2596 – vor dem Einstecken auf 5,2 V"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "442c158b-acf2-57cb-8355-21156ef48fbc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "OUT+"
+		(at 15.275 -8.75 0)
+		(layer "F.SilkS")
+		(uuid "54f094c2-267c-5890-bf3f-75b6e9a9cb11")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "OUT-"
+		(at 15.275 8.75 0)
+		(layer "F.SilkS")
+		(uuid "66a6073b-139d-514f-8930-a029f8d83ae1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cd58e264-2276-5eb8-827a-9ba98b4cebcb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at -19.875 -8.75)
+		(size 2.8 3.4)
+		(drill oval 1.4 2.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d8bff939-ee4a-573e-bb11-0328efb87e98")
+	)
+	(pad "2" thru_hole oval
+		(at -19.875 8.75)
+		(size 2.8 3.4)
+		(drill oval 1.4 2.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3667094c-3613-5f20-9056-a95bbc87c1b8")
+	)
+	(pad "3" thru_hole oval
+		(at 19.875 -8.75)
+		(size 2.8 3.4)
+		(drill oval 1.4 2.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2656f076-809a-5b37-9e51-8df62a88b865")
+	)
+	(pad "4" thru_hole oval
+		(at 19.875 8.75)
+		(size 2.8 3.4)
+		(drill oval 1.4 2.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "737d3bfb-f2f2-538a-8312-65d8fffffff0")
+	)
+	(embedded_fonts no)
+)

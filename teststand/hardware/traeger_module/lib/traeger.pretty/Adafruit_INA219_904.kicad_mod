@@ -1,0 +1,328 @@
+(footprint "Adafruit_INA219_904"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Adafruit INA219 #904 (STEMMA QT) auf 1x6 Buchsenleiste RM 2,54; 2 Bohrungen M2,5 für Abstandsbolzen unter den hinteren Modullöchern (Raster 20,32 mm)")
+	(tags "Adafruit INA219 904 current sensor")
+	(property "Reference" "REF**"
+		(at 6.35 2.8 0)
+		(layer "F.SilkS")
+		(uuid "710b8100-a158-53d8-b738-5e9c01fcd1bf")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Adafruit_INA219_904"
+		(at 6.35 -10 0)
+		(layer "F.Fab")
+		(uuid "5ffe36c5-8301-545d-9678-a5fefd144577")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "540880b0-bab0-5ed3-b9b5-8a5400741d89")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Adafruit INA219 #904 (STEMMA QT) auf 1x6 Buchsenleiste RM 2,54; 2 Bohrungen M2,5 für Abstandsbolzen unter den hinteren Modullöchern (Raster 20,32 mm)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0f5273b5-2250-56bd-8015-fddaf93a281f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.33 -1.33)
+		(end 14.03 1.33)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "99e7efce-92c7-596f-9a8b-aa6b6bc315f9")
+	)
+	(fp_circle
+		(center -3.81 -15.24)
+		(end -1.21 -15.24)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "2b1bdb9d-1230-56fb-9cbc-ae52938ce200")
+	)
+	(fp_circle
+		(center 16.51 -15.24)
+		(end 19.11 -15.24)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "8b35b06d-5545-52b6-b071-863b15ce358a")
+	)
+	(fp_rect
+		(start -6.35 -17.78)
+		(end 19.05 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "f66ab8de-0ad8-5be1-8cb1-4d1137e7885d")
+	)
+	(fp_rect
+		(start -1.8 -1.8)
+		(end 14.5 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0199c1a7-9a75-5ea5-a985-5cf5971ead0f")
+	)
+	(fp_circle
+		(center -3.81 -15.24)
+		(end -0.96 -15.24)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e580a57c-60fd-5922-9b7e-ce08e041148b")
+	)
+	(fp_circle
+		(center 16.51 -15.24)
+		(end 19.36 -15.24)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d89d7acd-b4f1-5cb1-93f4-f9502d7ca8e8")
+	)
+	(fp_rect
+		(start -6.35 -17.78)
+		(end 19.05 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "29832f21-0fd0-5e01-876e-bcf5dffc8284")
+	)
+	(fp_circle
+		(center -3.81 0)
+		(end -2.56 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a2a314f4-4554-5f0d-8e3b-e0396a797f9d")
+	)
+	(fp_circle
+		(center 16.51 0)
+		(end 17.76 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b7521b5b-d66b-5e97-9416-48af3b1993c8")
+	)
+	(fp_text user "INA219"
+		(at 6.35 -4.2 0)
+		(layer "F.SilkS")
+		(uuid "bd9842bf-b4ee-53de-b3bb-e1421609a913")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "VCC"
+		(at 0 -2.4 0)
+		(layer "F.Fab")
+		(uuid "c153fff7-e719-5dcd-9649-2ce7e04f616f")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "c7df1bf4-27bc-5c09-bc29-2f114220cceb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "GND"
+		(at 2.54 -2.4 0)
+		(layer "F.Fab")
+		(uuid "7863f474-312e-5d97-9ded-80eb44ba7d2b")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(fp_text user "SCL"
+		(at 5.08 -2.4 0)
+		(layer "F.Fab")
+		(uuid "2b62a579-c84c-5328-8007-45e3eca593e6")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(fp_text user "INA219 (Modul 25,4 x 20,3)"
+		(at 6.35 -8 0)
+		(layer "F.Fab")
+		(uuid "783adfc5-35ec-5efe-b084-ebbf65843051")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "SDA"
+		(at 7.62 -2.4 0)
+		(layer "F.Fab")
+		(uuid "7ca0706d-4a5f-5ee3-bb64-112e355b3e1c")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(fp_text user "VIN-"
+		(at 10.16 -2.4 0)
+		(layer "F.Fab")
+		(uuid "7d88c021-749c-5a14-8025-c022dbdec881")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(fp_text user "VIN+"
+		(at 12.7 -2.4 0)
+		(layer "F.Fab")
+		(uuid "b8799d2e-2caf-54af-b6b1-20e82c7a594c")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -3.81 -15.24)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4b46302d-acaf-5e34-95cb-294175f96acb")
+	)
+	(pad "" np_thru_hole circle
+		(at 16.51 -15.24)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d2f8df74-3262-5866-8fe1-b5fb2acc0c1f")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ff83d7e5-9740-5ce4-b40c-396fb07a9d5c")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "30e77ae4-99c1-55ad-a10b-25fdbc469b69")
+	)
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "35da3598-7e2a-5373-bf24-846876a510d6")
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b4503ba6-a2fa-5631-b6d7-8d34cb14a44c")
+	)
+	(pad "5" thru_hole circle
+		(at 10.16 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "d9b4459f-6d88-5211-b773-428e39e2b209")
+	)
+	(pad "6" thru_hole circle
+		(at 12.7 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3991c3f7-f0b3-5804-a651-fabcf4e8c799")
+	)
+	(embedded_fonts no)
+)
