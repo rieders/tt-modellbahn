@@ -55,7 +55,7 @@ Kupfer–Rand ≥ 0,25 mm. Gleis, VR, ACK und Ausgänge 0,4 mm, wo es passt; A2/
 | C2 | 10 µF/6,3 V | 0402 | C15525 | Basic | 1 |
 | C3 | 100 nF | 0402 | C1525 | Basic | 1 |
 
-25 Teile in 13 Positionen; Extended mit Ladegebühr: ATtiny1616 und NX3008NBKS. Preise und Gesamtkosten folgen in der Sammelbestellung (Block 7).
+25 Teile in 13 Positionen; Extended mit Ladegebühr: ATtiny1616 und NX3008NBKS. Preise und Gesamtkosten: [`docs/sammelbestellung_jlcpcb.md`](../../../docs/sammelbestellung_jlcpcb.md).
 
 ## Panel 6 × 1
 

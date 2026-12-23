@@ -110,11 +110,26 @@ Rev-1-Unterlagen (KiCad, Gerber, Doku) in `lichtknoten/hardware/rev1/`. Firmware
 Pakets sind bewusst nicht übernommen.
 
 ## Block 6 – Adapterplatine Flash-Halterung
-Nicht begonnen (`flash-halterung/hardware/` fehlt).
-**Vorgabe (22.12.):** Deckel mit Aussparungen über den Lötpads (beide Enden), damit der Decoder auch mit angelöteten Litzen geflasht werden kann.
+
+**Erledigt und committet (23.12.):** `flash-halterung/hardware`
+- Platine 55 × 34,8 × 1,6 mm, nur THT: 5 Pogo-Pins P75 (Bohrung 1,15 mm), XH-10 wie J6 der Rev M, 4 Test-LEDs mit 470 Ω (optional),
+  Lötaugen für Stahlstifte. Pin-Lage aus `wagendecoder_mass.scad`. Leiterbahnen fest in `tools/platine.py` (kein Autorouter).
+  ERC 0, DRC 0 Fehler (12 Druckwarnungen am Stecker), Gerber erzeugt.
+- Halterung: Adapterplatine auf Säulen der Bodenplatte, Basis führt nur die Pin-Köpfe, XH-Buchse hinten, Lötlehre als Druckteil.
+- Deckel über den Lötpads beider Enden ausgespart (2,5 mm), Litzen laufen nach vorn bzw. links heraus.
+  `loetpads` neu in `wagendecoder_mass.scad`, geprüft durch `pruefe_mass.py`.
+- `tools/pruefe.py`: 5 Kollisionsprüfungen ohne Befund, Gegenproben schlagen an. STLs exportiert (`.gitignore` erlaubt sie jetzt).
+
+**Offen:** Messwert des Pogo-Rohrs fehlt noch (max. 1,05 mm bei Bohrung 1,15 mm; sonst `tools/footprints.py` anpassen, neu erzeugen, DRC).
+**Adapterplatine erst danach bestellen.** Noch nichts gedruckt.
 
 ## Block 7 – Sammelbestellung JLCPCB
-Nicht begonnen (erst nach Freigabe der Blöcke 2–6).
+
+**Erledigt und committet (23.12.):** `docs/sammelbestellung_jlcpcb.md` (Rev M, Wagendecoder, Lokpuffer, Adapter; ohne Lichtknoten Rev 2)
+und `docs/sammelbestellung_lcsc_warenkorb.csv`. Grob 135–185 € inkl. Versand und Abgaben, Rohplatinen und Versand geschätzt.
+
+**Nächster Schritt:** STOPP – Nutzer prüft und bestellt selbst.
+**Preisvergleich:** LCSC bleibt (ca. 60–70 € inkl. Zoll). In der EU kosten allein die POSCAPs 126 € (DigiKey). Mouser und Farnell waren nicht abrufbar.
 
 ## Sonstiges
 - `lichtknoten/tt-lichtknoten-firmware*` (Ordner/ZIPs) im Firmware-Repo per `.gitignore` ausgeschlossen, nicht gelöscht.
