@@ -3,7 +3,7 @@
 Übergabe zwischen Sitzungen. Nach jedem abgeschlossenen Block aktualisieren.
 Firmware-Details stehen im privaten Repo `tt-firmware` (README/`docs/bedienung.md` dort).
 
-Stand: 2026-12-22
+Stand: 2026-12-23
 
 ## Block 1 – Lok-Teststand Firmware (Env `steckbrett_module`)
 
@@ -101,8 +101,13 @@ Bestückungsplan mit Pin 1/Kathoden: `wagendecoder/hardware/rev1/docs/bestueckun
 Drossel-Ersatz bei LCSC: FNR4030S220MT (C167883) im Warenkorb, flach FNR4020S220MT (C167838) als Option. Bauhöhe 5,2 / 2,7 mm passt.
 Committet als „Lokpuffer Rev A: Layout, Panel, Aufbau“.
 
-## Block 5 – Licht- und Soundknoten Rev 2
-Nicht begonnen (`lichtknoten/docs/rev2_konzept.md` fehlt).
+## Block 5 – Licht- und Soundknoten Rev 2 (zurückgestellt)
+
+**Entschieden (23.12.):** Rev 2 wird erst nach Aufbau und Test von Rev 1 weiterentwickelt und kommt **nicht** in die Sammelbestellung.
+
+**Erledigt:** Konzept `lichtknoten/docs/rev2_konzept.md` committet (Fragen am Ende bleiben offen).
+Rev-1-Unterlagen (KiCad, Gerber, Doku) in `lichtknoten/hardware/rev1/`. Firmware, Firmware-Tests und Router-Skripte des
+Pakets sind bewusst nicht übernommen.
 
 ## Block 6 – Adapterplatine Flash-Halterung
 Nicht begonnen (`flash-halterung/hardware/` fehlt).
