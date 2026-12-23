@@ -101,7 +101,7 @@ Python für Schaltplan und Fertigung: System-Python. Für alles mit `pcbnew`: `"
 | Bilder | `python -I tools\layout_bilder.py` · `… --pcb panel\wagendecoder_panel.kicad_pcb` |
 
 Ausgabe in `fertigung/`: `wagendecoder_panel_gerber.zip`, `wagendecoder_panel_bom_v2.csv`,
-`wagendecoder_panel_cpl_v2.csv` (für die Bestellung, Übersicht: [`fertigung/README.md`](fertigung/README.md)) sowie dieselben Dateien für die Einzelplatine.
+`wagendecoder_panel_cpl_v3.csv` (für die Bestellung, Übersicht: [`fertigung/README.md`](fertigung/README.md)) sowie dieselben Dateien für die Einzelplatine.
 
 ## Offen
 

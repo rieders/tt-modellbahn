@@ -26,7 +26,7 @@ Gemeinsame Optionen: FR-4, 2 Lagen, Grün, Druck weiß, **HASL (with lead free)*
 | Assembly Side / Menge | Top Side / 2 |
 | Tooling holes | „Added by Customer“ (4 Werkzeuglöcher sind im Panel) |
 | Confirm Parts Placement | Yes (0,45 $) |
-| BOM / CPL | [`wagendecoder_panel_bom_v2.csv`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_bom_v2.csv) / [`wagendecoder_panel_cpl_v2.csv`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_cpl_v2.csv). **Nicht** die Dateien ohne `_panel`, die gelten nur für die Einzelplatine |
+| BOM / CPL | [`wagendecoder_panel_bom_v2.csv`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_bom_v2.csv) / [`wagendecoder_panel_cpl_v3.csv`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_cpl_v3.csv). **Nicht** die Dateien ohne `_panel`, die gelten nur für die Einzelplatine |
 
 Teile für 12 Decoder, JLCPCB-Teile-API vom 2026-12-23. Alle 13 Positionen sind auf Lager. Summe mit Verschnitt laut API: **23,14 $**.
 
@@ -47,10 +47,10 @@ Teile für 12 Decoder, JLCPCB-Teile-API vom 2026-12-23. Alle 13 Positionen sind 
 **Drehungen prüfen:** In der Vorschau muss es aussehen wie im [Bestückungsplan](../wagendecoder/hardware/rev1/docs/bestueckungsplan.png):
 
 - U2: Pin 1 unten links.
-- U1: breite Lasche rechts.
-- Q1: Drain rechts.
+- U1: drei Beine links, breite Lasche rechts, Pin 1 (GND) oben links. Die Beine müssen auf den Pads liegen.
+- Q1: Drain (einzelnes Bein) rechts, Pin 1 oben links.
 - Q2/Q3: Pin 1 unten links.
-- D1–D5: Kathodenring unten.
+- D1–D5: Kathodenring unten, bei allen fünf Dioden.
 
 ## Kosten
 
@@ -160,7 +160,7 @@ Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Ve
 1. Alle vier Platinen sind bestellfertig (Pogo-Rohr gemessen, Bohrung der Adapterplatine 1,20 mm).
 2. jlcpcb.com → „Order now“ → Rev M hochladen, Optionen setzen, in den Warenkorb.
 3. Wagendecoder-Panel hochladen, **0,8 mm**, „Panel by Customer“ 1 × 6. „PCB Assembly“ einschalten, Optionen wie oben.
-4. `wagendecoder_panel_bom_v2.csv` und `wagendecoder_panel_cpl_v2.csv` hochladen. Prüfen: 13 Positionen zugeordnet, Menge U2 = 12 (bei 2 bestückten Panels), alle auf Lager, nur 2 Extended-Teile mit Gebühr.
+4. `wagendecoder_panel_bom_v2.csv` und `wagendecoder_panel_cpl_v3.csv` hochladen. Prüfen: 13 Positionen zugeordnet, Menge U2 = 12 (bei 2 bestückten Panels), alle auf Lager, nur 2 Extended-Teile mit Gebühr.
 5. Vorschau mit dem Prüfbild (Lage) und dem Bestückungsplan (Drehung) vergleichen, dann in den Warenkorb.
 6. Lokpuffer-Panel hochladen (**0,8 mm**, „Panel by Customer“ 1 × 6), dann die Adapterplatine (1,6 mm).
 7. LCSC-Teile: Warenkorb-CSV bei lcsc.com im BOM-Tool hochladen, Mengen prüfen. Beim Versand nachsehen, ob „Combine shipping with JLCPCB order“ angeboten wird.

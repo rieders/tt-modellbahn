@@ -8,6 +8,7 @@ jedes Pad muss an derselben Stelle auch in F_Cu im ZIP stehen. Damit ist der gem
 """
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -28,6 +29,17 @@ BILD = os.path.join(PROJ, 'docs', 'panel_bestueckung_check.png')
 KICAD_PY = os.environ.get('KICAD_PYTHON', r'C:\Program Files\KiCad\10.0\bin\python.exe')
 N = 6
 TOL = 0.002          # mm
+
+# Pinlage in Nulllage (0°) laut EasyEDA/LCSC-Bibliothek, die JLCPCB verwendet; mm, y nach oben, abgerufen 2026-12-23.
+# Gedreht um den CPL-Winkel (gegen den Uhrzeigersinn) muss jeder Pin in Richtung seines Pads zeigen.
+JLC_NULLLAGE = {
+    'U1': ('C14289', {'1': (1.36, -1.50), '3': (1.36, 1.50)}),
+    'U2': ('C507118', {'1': (-0.80, -1.41), '6': (1.41, -0.80), '11': (0.80, 1.41), '16': (-1.41, 0.80)}),
+    'Q1': ('C20917', {'1': (1.00, -0.95), '2': (1.00, 0.95), '3': (-1.00, 0.0)}),
+    'Q2': ('C396098', {'1': (0.90, -0.65), '3': (0.90, 0.65), '4': (-0.90, 0.65), '6': (-0.90, -0.65)}),
+    'D': ('C64886', {'1': (-1.17, 0.0), '2': (1.17, 0.0)}),       # 1 = Kathode
+}
+JLC_NULLLAGE['Q3'] = JLC_NULLLAGE['Q2']
 
 # Gerber-Koordinaten: y nach oben, also −y der Platine
 AUSLESEN = r'''
@@ -89,7 +101,7 @@ def main():
     decoder = baender[1:-1]
 
     # ---- Anzahl, Bezeichner, BOM
-    panel, einzel = cpl('wagendecoder_panel_cpl_v2.csv'), cpl('wagendecoder_cpl_jlcpcb.csv')
+    panel, einzel = cpl('wagendecoder_panel_cpl_v3.csv'), cpl('wagendecoder_cpl_jlcpcb.csv')
     refs = [t[0] for t in panel]
     soll = {f'{t[0]}_{i}' for t in einzel for i in range(1, N + 1)}
     pruefe(len(panel) == N * len(einzel), f'Platzierungen: {len(panel)} = {N} × {len(einzel)}')
@@ -150,6 +162,23 @@ def main():
                        f'{"oben" if p1[0][1] > 0 else "unten"} ({p1[0][0]:+.2f}/{p1[0][1]:+.2f} mm), '
                        f'CPL {d[f"{r}_1"][3]:.0f}° (Korrektur +{k:.0f}°)')
 
+    # ---- Drehung gegen die JLCPCB-Bibliothek
+    verdreht, n = [], 0
+    for ref, x, y, rot, _ in panel:
+        r = ref.split('_')[0]
+        lib = JLC_NULLLAGE.get(r) or JLC_NULLLAGE.get(r[0])
+        if not lib:
+            continue                      # Widerstände und Kondensatoren: ungepolt
+        n += 1
+        for pin, (px, py) in lib[1].items():
+            q = next(p for p in teile[ref]['pads'] if p[0] == pin)
+            soll_w = math.degrees(math.atan2(q[2] - y, q[1] - x))
+            ist_w = math.degrees(math.atan2(py, px)) + rot
+            if abs((ist_w - soll_w + 180) % 360 - 180) > 20:
+                verdreht.append(ref)
+                break
+    pruefe(not verdreht, f'Drehung passt zur JLCPCB-Nulllage bei {n - len(verdreht)} von {n} gepolten Teilen {verdreht}')
+
     # ---- Bild
     fig, ax = plt.subplots(figsize=(15, 21), dpi=130)
     for a, b in linien:
@@ -163,7 +192,7 @@ def main():
         ax.text(x0 - 0.6, (u + o) / 2, f'Decoder {i}', rotation=90, ha='right', va='center', fontsize=12)
     for ref, x, y, rot, _ in panel:
         for p in teile[ref]['pads']:
-            eins = p[0] == '1' and ref[0] in 'UQ'
+            eins = p[0] == '1' and ref[0] in 'UQD'
             ax.add_patch(Rectangle((p[3], p[4]), p[5] - p[3], p[6] - p[4], fc='#d62728' if eins else '#d9b45b',
                                    ec='none', alpha=1 if eins else 0.75, zorder=2))
         ax.plot(x, y, '+', color='#1f3fbf', ms=7, mew=1.3, zorder=4)
@@ -178,7 +207,7 @@ def main():
     ax.set_xlabel('X in mm (Gerber-Koordinaten)')
     ax.set_ylabel('Y in mm (Gerber-Koordinaten)')
     ax.set_title(f'Wagendecoder-Panel: Gerber-Umriss und {len(panel)} CPL-Positionen (blau +)\n'
-                 'gelb = Pads, rot = Pin 1 von U1, U2, Q1–Q3', fontsize=14)
+                 'gelb = Pads, rot = Pin 1 von U1, U2, Q1–Q3 und Kathode der Dioden', fontsize=14)
     fig.tight_layout()
     fig.savefig(BILD)
     print('Bild:', os.path.relpath(BILD, PROJ))

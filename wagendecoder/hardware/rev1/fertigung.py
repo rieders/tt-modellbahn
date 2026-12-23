@@ -12,7 +12,7 @@ Ausgabe in fertigung/:
     <projekt>_gerber.zip        Upload-Datei für JLCPCB
     <projekt>_bom_jlcpcb.csv    BOM für die Bestückung: nur SMD, nur bestückte Teile
     <projekt>_cpl_jlcpcb.csv    Bestückungsdaten (CPL): nur SMD
-    <projekt>_panel_bom_v2.csv, <projekt>_panel_cpl_v2.csv    dasselbe für das Panel (das wird bestellt)
+    <projekt>_panel_bom_v2.csv, <projekt>_panel_cpl_v3.csv    dasselbe für das Panel (das wird bestellt)
     <projekt>_tht_selbst.csv    THT-Teile zum Selbstlöten (nicht bei JLCPCB)
 Außerdem: <projekt>_schaltplan.pdf im Projektordner (im README verlinkt).
 
@@ -39,7 +39,8 @@ PCB = os.path.join(HIER, 'panel', PROJEKT + '_panel.kicad_pcb') if PANEL else os
 AUS = os.path.join(HIER, 'fertigung')
 NAME = PROJEKT + ('_panel' if PANEL else '')     # Präfix der Ausgabedateien
 # Panel-Dateien heißen bewusst anders als die der Einzelplatine (Verwechslung beim Hochladen, 2026-12-23)
-ENDUNG = '_v2.csv' if PANEL else '_jlcpcb.csv'
+ENDUNG_BOM = '_v2.csv' if PANEL else '_jlcpcb.csv'
+ENDUNG_CPL = '_v3.csv' if PANEL else '_jlcpcb.csv'      # v3: U1 (SOT-89) um 180° gedreht
 GERBER_LAGEN = ['F.Cu', 'B.Cu', 'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen',
                 'F.Mask', 'B.Mask', 'Edge.Cuts']
 CLI = kicad_cli()
@@ -116,7 +117,7 @@ def stuecklisten_schreiben():
     tht = [t for t in teile if t['art'] != 'smd' and not t['dnp']]
     dnp = [t for t in teile if t['dnp']]
 
-    bom = os.path.join(AUS, NAME + '_bom' + ENDUNG)
+    bom = os.path.join(AUS, NAME + '_bom' + ENDUNG_BOM)
     kopien = ['_1', '_2', '_3', '_4', '_5', '_6'] if PANEL else ['']
     with open(bom, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
@@ -169,6 +170,7 @@ DREH_KORREKTUR = [
     (r'^SOT-23', 180),            # SOT-23, SOT-23-5, SOT-23-6
     (r'^TSOT-23', 180),
     (r'^SOT-363|^SOT-353|^SC-70', 180),
+    (r'^SOT-89', 180),            # JLCPCB-Vorschau 2026-12-23 und EasyEDA-Footprint C14289
     (r'^SOT-223', 180),
     (r'^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$)', 270),     # VQFN-20 (ATtiny1616)
     (r'^SOIC-', 270),
@@ -188,7 +190,7 @@ def cpl():
     tmp = os.path.join(tempfile.gettempdir(), NAME + '_pos.csv')
     lauf('pcb', 'export', 'pos', '-o', tmp, '--format', 'csv', '--units', 'mm', '--side', 'both',
          '--smd-only', '--exclude-dnp', PCB)
-    ziel = os.path.join(AUS, NAME + '_cpl' + ENDUNG)
+    ziel = os.path.join(AUS, NAME + '_cpl' + ENDUNG_CPL)
     n, korrigiert = 0, OrderedDict()
     with open(tmp, encoding='utf-8', newline='') as f, open(ziel, 'w', encoding='utf-8', newline='') as g:
         w = csv.writer(g)
