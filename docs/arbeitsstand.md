@@ -129,7 +129,7 @@ und `docs/sammelbestellung_lcsc_warenkorb.csv`. Grob 135–185 € inkl. Versand
 
 **Nächster Schritt:** STOPP – Nutzer prüft und bestellt selbst.
 **Panel-Bestückung (23.12.):** In der JLCPCB-Vorschau lagen BOM/CPL der Einzelplatine auf dem Panel-Gerber. Eindeutig benannte Dateien
-`wagendecoder_panel_bom_v2.csv` / `_cpl_v3.csv` erzeugt (150 Teile; v3: U1 um 180° korrigiert), geprüft mit `tools/panel_pruefung.py`,
+`wagendecoder_panel_bom_v2.csv` / `_cpl_v4.csv` erzeugt (150 Teile; v3: U1 um 180° korrigiert, v4: U1 um X −0,62 mm verschoben), geprüft mit `tools/panel_pruefung.py`,
 auch gegen die Pinlage der JLCPCB-Bibliothek. Neu hochladen und Vorschau vergleichen.
 
 **Preisvergleich:** LCSC bleibt (ca. 60–70 € inkl. Zoll). In der EU kosten allein die POSCAPs 126 € (DigiKey). Mouser und Farnell waren nicht abrufbar.

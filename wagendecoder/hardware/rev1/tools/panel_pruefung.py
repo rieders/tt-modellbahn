@@ -101,7 +101,7 @@ def main():
     decoder = baender[1:-1]
 
     # ---- Anzahl, Bezeichner, BOM
-    panel, einzel = cpl('wagendecoder_panel_cpl_v3.csv'), cpl('wagendecoder_cpl_jlcpcb.csv')
+    panel, einzel = cpl('wagendecoder_panel_cpl_v4.csv'), cpl('wagendecoder_cpl_jlcpcb.csv')
     refs = [t[0] for t in panel]
     soll = {f'{t[0]}_{i}' for t in einzel for i in range(1, N + 1)}
     pruefe(len(panel) == N * len(einzel), f'Platzierungen: {len(panel)} = {N} × {len(einzel)}')
@@ -178,6 +178,26 @@ def main():
                 verdreht.append(ref)
                 break
     pruefe(not verdreht, f'Drehung passt zur JLCPCB-Nulllage bei {n - len(verdreht)} von {n} gepolten Teilen {verdreht}')
+
+    # ---- Lage der Pins: JLCPCB-Pins nach Drehung und Verschiebung gegen die Pads
+    # Padmitten weichen je nach Bibliothek etwas ab (längere Pads); verglichen wird deshalb der Mittelwert über die Pins.
+    groesste, schief = {}, []
+    for ref, x, y, rot, _ in panel:
+        r = ref.split('_')[0]
+        lib = JLC_NULLLAGE.get(r) or JLC_NULLLAGE.get(r[0])
+        if not lib:
+            continue
+        c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        ab = []
+        for pin, (px, py) in lib[1].items():
+            q = next(p for p in teile[ref]['pads'] if p[0] == pin)
+            ab.append((x + px * c - py * s - q[1], y + px * s + py * c - q[2]))
+        a = math.hypot(sum(v[0] for v in ab) / len(ab), sum(v[1] for v in ab) / len(ab))
+        groesste[r] = max(groesste.get(r, 0), a)
+        if a > 0.15:
+            schief.append(ref)
+    pruefe(not schief, 'JLCPCB-Pins liegen im Mittel höchstens 0,15 mm neben den Pads: '
+           + ', '.join(f'{r} {a:.2f}' for r, a in sorted(groesste.items())) + f' {schief}')
 
     # ---- Bild
     fig, ax = plt.subplots(figsize=(15, 21), dpi=130)

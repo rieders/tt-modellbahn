@@ -12,7 +12,7 @@ Ausgabe in fertigung/:
     <projekt>_gerber.zip        Upload-Datei für JLCPCB
     <projekt>_bom_jlcpcb.csv    BOM für die Bestückung: nur SMD, nur bestückte Teile
     <projekt>_cpl_jlcpcb.csv    Bestückungsdaten (CPL): nur SMD
-    <projekt>_panel_bom_v2.csv, <projekt>_panel_cpl_v3.csv    dasselbe für das Panel (das wird bestellt)
+    <projekt>_panel_bom_v2.csv, <projekt>_panel_cpl_v4.csv    dasselbe für das Panel (das wird bestellt)
     <projekt>_tht_selbst.csv    THT-Teile zum Selbstlöten (nicht bei JLCPCB)
 Außerdem: <projekt>_schaltplan.pdf im Projektordner (im README verlinkt).
 
@@ -20,6 +20,7 @@ kicad-cli wird über PATH, die Umgebungsvariable KICAD_CLI oder
 C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe gefunden (tools/kicad_pfad.py).
 """
 import csv
+import math
 import os
 import re
 import subprocess
@@ -40,7 +41,7 @@ AUS = os.path.join(HIER, 'fertigung')
 NAME = PROJEKT + ('_panel' if PANEL else '')     # Präfix der Ausgabedateien
 # Panel-Dateien heißen bewusst anders als die der Einzelplatine (Verwechslung beim Hochladen, 2026-12-23)
 ENDUNG_BOM = '_v2.csv' if PANEL else '_jlcpcb.csv'
-ENDUNG_CPL = '_v3.csv' if PANEL else '_jlcpcb.csv'      # v3: U1 (SOT-89) um 180° gedreht
+ENDUNG_CPL = '_v4.csv' if PANEL else '_jlcpcb.csv'      # v3: U1 (SOT-89) um 180° gedreht, v4: U1 0,62 mm nach links
 GERBER_LAGEN = ['F.Cu', 'B.Cu', 'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen',
                 'F.Mask', 'B.Mask', 'Edge.Cuts']
 CLI = kicad_cli()
@@ -186,12 +187,29 @@ def dreh_korrektur(package):
     return 0
 
 
+# Versatz KiCad-Ursprung → Ursprung des JLCPCB-Footprints: mm im KiCad-Footprint bei 0°, y nach oben.
+# SOT-89 (EasyEDA-Footprint C14289, abgerufen 2026-12-23): Bei KiCad liegt der Ursprung in der Gehäusemitte, bei JLCPCB
+# 0,624 mm daneben auf der Pinseite. Die verbreiteten Tabellen führen dafür nur die Drehung (Versatz 0/0).
+VERSATZ = [
+    (r'^SOT-89', (-0.62, 0.0)),
+]
+
+
+def versatz(package, rot):
+    """Versatz in Platinenkoordinaten; rot = Drehung des KiCad-Footprints (ohne Drehkorrektur)."""
+    for muster, (dx, dy) in VERSATZ:
+        if re.search(muster, package):
+            c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+            return dx * c - dy * s, dx * s + dy * c
+    return 0.0, 0.0
+
+
 def cpl():
     tmp = os.path.join(tempfile.gettempdir(), NAME + '_pos.csv')
     lauf('pcb', 'export', 'pos', '-o', tmp, '--format', 'csv', '--units', 'mm', '--side', 'both',
          '--smd-only', '--exclude-dnp', PCB)
     ziel = os.path.join(AUS, NAME + '_cpl' + ENDUNG_CPL)
-    n, korrigiert = 0, OrderedDict()
+    n, korrigiert, verschoben = 0, OrderedDict(), OrderedDict()
     with open(tmp, encoding='utf-8', newline='') as f, open(ziel, 'w', encoding='utf-8', newline='') as g:
         w = csv.writer(g)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
@@ -201,12 +219,19 @@ def cpl():
             if k:
                 korrigiert.setdefault((z['Package'], k), []).append(z['Ref'])
             rot = (float(z['Rot']) + k) % 360
-            w.writerow([z['Ref'], f"{float(z['PosX']):.4f}mm", f"{float(z['PosY']):.4f}mm", seite,
+            dx, dy = versatz(z['Package'], float(z['Rot']))
+            if dx or dy:
+                if seite != 'Top':
+                    raise SystemExit(f"{z['Ref']}: Versatz ist nur für die Oberseite geprüft")
+                verschoben.setdefault((z['Package'], round(dx, 3), round(dy, 3)), []).append(z['Ref'])
+            w.writerow([z['Ref'], f"{float(z['PosX']) + dx:.4f}mm", f"{float(z['PosY']) + dy:.4f}mm", seite,
                         f"{rot:.1f}"])
             n += 1
     print(f'CPL: {n} SMD-Bauteile → {os.path.relpath(ziel, HIER)}')
     for (pkg, k), refs in korrigiert.items():
         print(f'  Drehung +{k}°: {pkg} ({", ".join(sorted(refs, key=ref_sort))})')
+    for (pkg, dx, dy), refs in verschoben.items():
+        print(f'  Versatz X {dx:+.2f} / Y {dy:+.2f} mm: {pkg} ({", ".join(sorted(refs, key=ref_sort))})')
     print('Hinweis: Drehungen in der JLCPCB-Bestückungsvorschau prüfen (Bibliotheksnullage kann abweichen).')
 
 

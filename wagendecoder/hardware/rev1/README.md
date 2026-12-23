@@ -73,7 +73,8 @@ Bezeichner im Panel: `C1_1` … `C1_6` (BOM und CPL passend).
 
 ![Bestückungsplan](docs/bestueckungsplan.png)
 
-Bild: `python -I tools\bestueckungsplan.py` (Lage aus der Platine gelesen). `fertigung.py` korrigiert nach den verbreiteten Tabellen: SOT-23 und SOT-363 +180°, VQFN +270°, alle anderen 0°.
+Bild: `python -I tools\bestueckungsplan.py` (Lage aus der Platine gelesen). `fertigung.py` korrigiert nach den verbreiteten Tabellen: SOT-23, SOT-363 und SOT-89 +180°, VQFN +270°, alle anderen 0°.
+U1 (SOT-89) wird zusätzlich um X −0,62 / Y 0,00 mm verschoben, weil der Ursprung des JLCPCB-Footprints C14289 0,624 mm neben der Gehäusemitte liegt.
 Die EasyEDA-Footprints ließen sich nicht automatisch abfragen. Bitte in der JLCPCB-Vorschau prüfen:
 
 | Teil | Erwartung auf der Platine (Draufsicht, Bild oben) |
@@ -101,7 +102,7 @@ Python für Schaltplan und Fertigung: System-Python. Für alles mit `pcbnew`: `"
 | Bilder | `python -I tools\layout_bilder.py` · `… --pcb panel\wagendecoder_panel.kicad_pcb` |
 
 Ausgabe in `fertigung/`: `wagendecoder_panel_gerber.zip`, `wagendecoder_panel_bom_v2.csv`,
-`wagendecoder_panel_cpl_v3.csv` (für die Bestellung, Übersicht: [`fertigung/README.md`](fertigung/README.md)) sowie dieselben Dateien für die Einzelplatine.
+`wagendecoder_panel_cpl_v4.csv` (für die Bestellung, Übersicht: [`fertigung/README.md`](fertigung/README.md)) sowie dieselben Dateien für die Einzelplatine.
 
 ## Offen
 
