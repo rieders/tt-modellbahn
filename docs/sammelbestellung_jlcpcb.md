@@ -146,7 +146,7 @@ Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Ve
 
 | Teil | Menge | Hinweis |
 |---|---|---|
-| Pogo-Pin P75-B1 | 5 | Von der Lochprobe her vorhanden? **Rohr-Ø messen: höchstens 1,05 mm** |
+| Pogo-Pin P75-B1 | 5 | vorhanden, Rohr-Ø 1,05 mm gemessen |
 | Neodym-Magnet 5 × 1 mm | 8 | Flash-Halterung |
 | Senkschraube M2 × 6 | 4 | Flash-Halterung |
 | Filament 1,75 mm, 75 mm | 1 | Scharnierstift |
@@ -154,7 +154,7 @@ Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Ve
 
 ## Bestellen, Schritt für Schritt
 
-1. Pogo-Pin nachmessen (Adapterplatine: Bohrung 1,15 mm).
+1. Alle vier Platinen sind bestellfertig (Pogo-Rohr gemessen, Bohrung der Adapterplatine 1,20 mm).
 2. jlcpcb.com → „Order now“ → Rev M hochladen, Optionen setzen, in den Warenkorb.
 3. Wagendecoder-Panel hochladen, **0,8 mm**, „Panel by Customer“ 1 × 6. „PCB Assembly“ einschalten, Optionen wie oben.
 4. BOM und CPL hochladen. Prüfen: 13 Positionen zugeordnet, alle auf Lager, nur 2 Extended-Teile mit Gebühr.

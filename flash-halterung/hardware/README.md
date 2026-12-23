@@ -6,7 +6,7 @@ XH-10-Buchse zum Programmierpult. Nur THT, unbestückt bestellt, selbst gelötet
 | | |
 |---|---|
 | Platine | 55 × 34,8 mm, 1,6 mm, 2 Lagen |
-| P1–P5 | Pogo-Pins P75, eingelötet, Bohrung 1,15 mm, Lage aus [`wagendecoder_mass.scad`](../../wagendecoder/hardware/wagendecoder_mass.scad) |
+| P1–P5 | Pogo-Pins P75, eingelötet, Bohrung 1,20 mm, Lage aus [`wagendecoder_mass.scad`](../../wagendecoder/hardware/wagendecoder_mass.scad) |
 | J1 | JST-XH 10-polig 90° (S10B-XH-A-1, LCSC C491718), Belegung wie J6 der Trägerplatine Rev M |
 | D1–D4, R1–R4 | Test-LEDs 3 mm mit 470 Ω, **optional** |
 | S1, S2 | Lötaugen für Stahlstifte Ø 1,0 mm statt der gedruckten Passstifte, optional |
@@ -32,8 +32,8 @@ Das Kabel verbindet Pin 1 mit Pin 1 usw. **Vor dem ersten Einstecken durchmessen
 
 ## Festlegungen
 
-- **Bohrung 1,15 mm:** Das Rohr des P75 hat laut Händlerangaben 1,02 mm (kein Hersteller-Datenblatt gefunden, vor dem Bestellen nachmessen).
-  JLCPCB fertigt durchkontaktierte Löcher mit +0,13/−0,08 mm. 1,15 mm ergibt mindestens 1,07 mm; bei 1,10 mm könnte der Pin klemmen.
+- **Bohrung 1,20 mm:** Das Rohr des P75-B1 misst 1,05 mm (nachgemessen 2026-12-23).
+  JLCPCB fertigt durchkontaktierte Löcher mit +0,13/−0,08 mm. 1,20 mm ergibt 1,12–1,33 mm, der Pin passt also immer. Pad 1,9 mm, Restring 0,35 mm.
 - **LEDs:** Die Trägerplatine Rev M steuert sie nicht an (J6 Pin 6–9 offen), sie bleiben dort ohne Funktion.
   Rev A hat 270 Ω auf der Trägerplatine; zusammen mit 470 Ω fließen dann ca. 1,8 mA (Low-Current-LED).
 - **Leiterbahnen:** Gleis 1,0 mm, VCC 0,5 mm, Signale 0,3 mm, GND-Fläche beidseitig.

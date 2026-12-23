@@ -564,7 +564,7 @@ module litzen_koerper() {
         else translate([x, deckel_y0 - 5, H + 1]) rotate([-90, 0, 0]) cylinder(d = 1, h = y - deckel_y0 + 5, $fn = 16);
     }
 }
-// Bestückte Adapterplatine: Platine, Bauteile, Lötstellen, Pogo-Pins (Rohr 1,02 mm), LED-Beine
+// Bestückte Adapterplatine: Platine, Bauteile, Lötstellen, Pogo-Pins (Rohr 1,05 mm), LED-Beine
 module adapter_koerper() {
     translate([ax0, ay0, 0]) {
         translate([0, 0, z_ad]) difference() {
@@ -573,7 +573,7 @@ module adapter_koerper() {
         }
         for (b = adapter_teile) translate([b[0], b[1], z_ao]) cube([b[2], b[3], b[4]]);
         for (l = adapter_loet) translate([l[0], l[1], z_ad - 1.5]) cylinder(d = l[2], h = 1.51, $fn = 16);
-        for (p = adapter_pogo) translate([p[0], p[1], z_ad - pogo_loet]) cylinder(d = 1.02, h = pogo_laenge, $fn = 24);
+        for (p = adapter_pogo) translate([p[0], p[1], z_ad - pogo_loet]) cylinder(d = 1.05, h = pogo_laenge, $fn = 24);
         for (p = adapter_led) translate([p[0], p[1], z_ao]) {
             for (sx = [-1.27, 1.27]) translate([sx - 0.3, -0.3, 0]) cube([0.6, 0.6, H - 1.2 - z_ao - 3]);
             translate([0, 0, H - 1.2 - z_ao - 1.0]) cylinder(d = led_kragen_d, h = 0.98, $fn = 24);

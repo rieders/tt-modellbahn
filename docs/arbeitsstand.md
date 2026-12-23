@@ -112,7 +112,7 @@ Pakets sind bewusst nicht übernommen.
 ## Block 6 – Adapterplatine Flash-Halterung
 
 **Erledigt und committet (23.12.):** `flash-halterung/hardware`
-- Platine 55 × 34,8 × 1,6 mm, nur THT: 5 Pogo-Pins P75 (Bohrung 1,15 mm), XH-10 wie J6 der Rev M, 4 Test-LEDs mit 470 Ω (optional),
+- Platine 55 × 34,8 × 1,6 mm, nur THT: 5 Pogo-Pins P75 (Rohr 1,05 mm gemessen, Bohrung 1,20 mm), XH-10 wie J6 der Rev M, 4 Test-LEDs mit 470 Ω (optional),
   Lötaugen für Stahlstifte. Pin-Lage aus `wagendecoder_mass.scad`. Leiterbahnen fest in `tools/platine.py` (kein Autorouter).
   ERC 0, DRC 0 Fehler (12 Druckwarnungen am Stecker), Gerber erzeugt.
 - Halterung: Adapterplatine auf Säulen der Bodenplatte, Basis führt nur die Pin-Köpfe, XH-Buchse hinten, Lötlehre als Druckteil.
@@ -120,8 +120,7 @@ Pakets sind bewusst nicht übernommen.
   `loetpads` neu in `wagendecoder_mass.scad`, geprüft durch `pruefe_mass.py`.
 - `tools/pruefe.py`: 5 Kollisionsprüfungen ohne Befund, Gegenproben schlagen an. STLs exportiert (`.gitignore` erlaubt sie jetzt).
 
-**Offen:** Messwert des Pogo-Rohrs fehlt noch (max. 1,05 mm bei Bohrung 1,15 mm; sonst `tools/footprints.py` anpassen, neu erzeugen, DRC).
-**Adapterplatine erst danach bestellen.** Noch nichts gedruckt.
+**Bestellfertig.** Offen: Halterung drucken und erproben.
 
 ## Block 7 – Sammelbestellung JLCPCB
 

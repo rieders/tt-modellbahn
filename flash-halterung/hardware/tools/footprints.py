@@ -41,10 +41,10 @@ class Fp:
 
 def alle(ordner):
     os.makedirs(ordner, exist_ok=True)
-    # Pogo-Pin P75: Rohr Ø 1,02 mm. JLCPCB fertigt durchkontaktierte Löcher mit +0,13/−0,08 mm;
-    # 1,15 mm ergibt also mindestens 1,07 mm (bei 1,10 mm könnte der Pin klemmen).
-    p = Fp('Pogo_P75', 'Pogo-Pin P75 (Rohr 1,02 mm) stehend eingeloetet, Bohrung 1,15 mm')
-    p.tht(1.9, 1.15)
+    # Pogo-Pin P75-B1: Rohr Ø 1,05 mm (gemessen 2026-12-23). JLCPCB fertigt durchkontaktierte Löcher mit +0,13/−0,08 mm;
+    # 1,20 mm ergibt also mindestens 1,12 mm. Restring: (1,9 − 1,2) / 2 = 0,35 mm.
+    p = Fp('Pogo_P75', 'Pogo-Pin P75 (Rohr 1,05 mm) stehend eingeloetet, Bohrung 1,20 mm')
+    p.tht(1.9, 1.2)
     # Stahlstift Ø 1,0 mm als Ersatz für die gedruckten Passstifte (optional)
     s = Fp('Stahlstift_D1.0', 'Loetauge fuer Stahlstift 1,0 mm (Passstift, optional), Bohrung 1,15 mm')
     s.tht(1.9, 1.15)
