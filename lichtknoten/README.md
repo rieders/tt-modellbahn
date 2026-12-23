@@ -2,7 +2,7 @@
 
 Licht- und Soundknoten: Arduino Nano am BiDiBus plus ESP32, steuert WS2812-LEDs und Sound. Hier liegen Hardware, Gehäuse und Doku – die Firmware ist nicht öffentlich.
 
-**Status:** Rev 1 im Bau
+**Status:** Rev 1 im Bau ([Unterlagen](hardware/rev1/)), Rev 2 nur als [Konzept](docs/rev2_konzept.md) – zurückgestellt bis nach dem Test von Rev 1
 
 ## Inhalt
 
