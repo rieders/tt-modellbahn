@@ -5,6 +5,7 @@ Aufruf (aus dem Projektordner, mit dem Python von KiCad 10):
 
 Prüft:
   - Platinenmaße, Passlöcher und Testpads (Lage, Unterseite) gegen ../wagendecoder_mass.scad
+  - Lötpads für Litzen (Lage und Größe, Oberseite) gegen loetpads
   - alle bestückten Teile innerhalb von bauteile_gegenseite (x, y und Höhe)
 Schreibt ../wagendecoder_bauteile.scad (erzeugt, nicht von Hand ändern):
   bauteile_ist = [[x, y, l, b, h, "Ref"], …] – Courtyard-Quader in SCAD-Koordinaten (y von unten),
@@ -83,6 +84,12 @@ def main():
     netz = {ref: fps[ref].Pads()[0].GetNetname() for ref in ('TP1', 'TP2', 'TP3', 'TP4', 'TP5')}
     if netz != {'TP1': 'GLEIS_A', 'TP2': 'GLEIS_B', 'TP3': 'UPDI', 'TP4': 'GND', 'TP5': '+3V3'}:
         fehler.append(f'Testpad-Netze: {netz}')
+
+    # Lötpads (Reihenfolge egal)
+    ist = sorted((*(round(v, 2) for v in lage(r)), *(round(pcbnew.ToMM(v), 2) for v in f.Pads()[0].GetSize()))
+                 for r, f in fps.items() if r.startswith('J') and not f.IsFlipped())
+    if ist != sorted(tuple(float(v) for v in p) for p in scad_wert(txt, 'loetpads')):
+        fehler.append(f'loetpads: Layout {ist}')
 
     # Bauteilquader
     zonen = scad_wert(txt, 'bauteile_gegenseite')

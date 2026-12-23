@@ -46,6 +46,14 @@ pads_updi = [             // UPDI, GND, VCC (Raster 2,54 mm)
     [13.58, 4.0],
 ];
 
+// --- Lötpads für Litzen (Seite OHNE Testpads): [x, y, Länge, Breite] (Pad-Mitte) ---
+// Der Deckel der Halterung lässt darüber Platz für Lötstellen und Litzen.
+loetpads = [
+    [ 4.8, 6.5, 1.5, 1.8], [ 7.3, 6.5, 1.5, 1.8], [ 9.8, 6.5, 1.5, 1.8], [12.3, 6.5, 1.5, 1.8],  // GlA VS GND V+
+    [ 4.8, 1.5, 1.5, 1.8], [ 7.3, 1.5, 1.5, 1.8], [ 9.8, 1.5, 1.5, 1.8], [12.3, 1.5, 1.5, 1.8],  // A4 A3 A2 A1
+    [44.8, 4.0, 1.5, 1.8],                                                                       // GlB
+];
+
 // --- Bauteilzonen: [x, y, Länge, Breite, Höhe] --------------------------
 // Auf der Seite OHNE Testpads (bei pads_unten = true: Oberseite).
 // Dort spart der Deckel der Halterung Platz aus.

@@ -2,7 +2,7 @@
 
 Aufruf (aus flash-halterung/):
     python -I tools/pruefe.py          # Kollisionen Deckel/Basis ↔ Platine und echte Bauteile
-    python -I tools/pruefe.py --stl    # zusätzlich basis, deckel, boden, druckplatte nach gehaeuse/
+    python -I tools/pruefe.py --stl    # zusätzlich basis, deckel, boden, loetlehre, druckplatte nach gehaeuse/
 
 Voraussetzung: wagendecoder/hardware/wagendecoder_bauteile.scad ist aktuell
 (wagendecoder/hardware/rev1/tools/pruefe_mass.py, läuft mit dem Python von KiCad).
@@ -15,13 +15,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ORDNER = os.path.dirname(HIER)
 SCAD = os.path.join(ORDNER, 'gehaeuse', 'flash_halterung_wagendecoder.scad')
 GRENZE = 0.05
-PRUEFUNGEN = {'kollision_deckel': 'Deckel (geschlossen) ↔ Bauteile', 'kollision_basis': 'Basis ↔ Platine/Bauteile'}
-STL = ('basis', 'deckel', 'boden', 'druckplatte')
+PRUEFUNGEN = {'kollision_deckel': 'Deckel (geschlossen) ↔ Bauteile', 'kollision_basis': 'Basis ↔ Platine/Bauteile',
+              'kollision_litzen': 'Deckel ↔ Lötstellen und Litzen', 'kollision_boden': 'Basis ↔ Boden',
+              'kollision_adapter': 'Basis/Boden ↔ bestückte Adapterplatine'}
+STL = ('basis', 'deckel', 'boden', 'loetlehre', 'druckplatte')
 
 
 def openscad():
@@ -73,9 +76,11 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     fehler = 0
     with tempfile.TemporaryDirectory() as tmp:
+        pfade = {t: os.path.join(tmp, t + '.stl') for t in PRUEFUNGEN}
+        with ThreadPoolExecutor(3) as pool:
+            logs = dict(zip(PRUEFUNGEN, pool.map(lambda t: lauf(t, pfade[t]), PRUEFUNGEN)))
         for teil, text in PRUEFUNGEN.items():
-            stl = os.path.join(tmp, teil + '.stl')
-            log = lauf(teil, stl)
+            stl, log = pfade[teil], logs[teil]
             ks = [k for k in koerper(stl) if k[0] > GRENZE]
             print(f'{"FEHLER" if ks else "ok    "} {text}' + (' (leer)' if 'empty' in log else ''))
             for vol, lo, hi in ks:

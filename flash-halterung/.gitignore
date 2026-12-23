@@ -1,4 +1,7 @@
-# STL-Dateien erst committen, wenn die Maße vom echten Wagendecoder-Layout stammen.
-# Ausnahme: Lochprobe (unabhängig vom Layout).
+# Nur die Druckteile einchecken (Maße aus Layout Rev 1 und Adapterplatine), keine Zwischenexporte.
 *.stl
 !gehaeuse/flash_halterung_lochprobe.stl
+!gehaeuse/flash_halterung_basis.stl
+!gehaeuse/flash_halterung_deckel.stl
+!gehaeuse/flash_halterung_boden.stl
+!gehaeuse/flash_halterung_loetlehre.stl
