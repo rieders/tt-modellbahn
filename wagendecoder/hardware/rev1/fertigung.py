@@ -4,12 +4,15 @@
     python fertigung.py --nur-bom  nur Stücklisten (geht auch ohne Platine)
     python fertigung.py --panel    Panel 6 × 1 (panel/wagendecoder_panel.kicad_pcb aus tools/panel.py):
                                    Gerber, BOM und CPL mit Bezeichnern C1_1 … C1_6
+    python fertigung.py --panel --nur-bestueckung
+                                   nur BOM und CPL des Panels, Gerber-ZIP bleibt unverändert
 
 Ausgabe in fertigung/:
     gerber/                     Gerber + Bohrdaten (Excellon, PTH/NPTH getrennt)
     <projekt>_gerber.zip        Upload-Datei für JLCPCB
     <projekt>_bom_jlcpcb.csv    BOM für die Bestückung: nur SMD, nur bestückte Teile
     <projekt>_cpl_jlcpcb.csv    Bestückungsdaten (CPL): nur SMD
+    <projekt>_panel_bom_v2.csv, <projekt>_panel_cpl_v2.csv    dasselbe für das Panel (das wird bestellt)
     <projekt>_tht_selbst.csv    THT-Teile zum Selbstlöten (nicht bei JLCPCB)
 Außerdem: <projekt>_schaltplan.pdf im Projektordner (im README verlinkt).
 
@@ -35,6 +38,8 @@ PANEL = '--panel' in sys.argv
 PCB = os.path.join(HIER, 'panel', PROJEKT + '_panel.kicad_pcb') if PANEL else os.path.join(HIER, PROJEKT + '.kicad_pcb')
 AUS = os.path.join(HIER, 'fertigung')
 NAME = PROJEKT + ('_panel' if PANEL else '')     # Präfix der Ausgabedateien
+# Panel-Dateien heißen bewusst anders als die der Einzelplatine (Verwechslung beim Hochladen, 2026-12-23)
+ENDUNG = '_v2.csv' if PANEL else '_jlcpcb.csv'
 GERBER_LAGEN = ['F.Cu', 'B.Cu', 'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen',
                 'F.Mask', 'B.Mask', 'Edge.Cuts']
 CLI = kicad_cli()
@@ -111,14 +116,14 @@ def stuecklisten_schreiben():
     tht = [t for t in teile if t['art'] != 'smd' and not t['dnp']]
     dnp = [t for t in teile if t['dnp']]
 
-    bom = os.path.join(AUS, NAME + '_bom_jlcpcb.csv')
+    bom = os.path.join(AUS, NAME + '_bom' + ENDUNG)
     kopien = ['_1', '_2', '_3', '_4', '_5', '_6'] if PANEL else ['']
     with open(bom, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
+        w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'] + (['Quantity'] if PANEL else []))
         for (wert, fp, lcsc), refs in gruppiere(smd, lambda t: (t['wert'], t['fp'], t['lcsc'])).items():
             w.writerow([wert, ','.join(r + k for k in kopien for r in sorted(refs, key=ref_sort)),
-                        fp.split(':')[-1], lcsc])
+                        fp.split(':')[-1], lcsc] + ([len(refs) * len(kopien)] if PANEL else []))
     ohne_lcsc = sorted({t['ref'] for t in smd if not t['lcsc']}, key=ref_sort)
 
     tht_datei = os.path.join(AUS, NAME + '_tht_selbst.csv')
@@ -183,7 +188,7 @@ def cpl():
     tmp = os.path.join(tempfile.gettempdir(), NAME + '_pos.csv')
     lauf('pcb', 'export', 'pos', '-o', tmp, '--format', 'csv', '--units', 'mm', '--side', 'both',
          '--smd-only', '--exclude-dnp', PCB)
-    ziel = os.path.join(AUS, NAME + '_cpl_jlcpcb.csv')
+    ziel = os.path.join(AUS, NAME + '_cpl' + ENDUNG)
     n, korrigiert = 0, OrderedDict()
     with open(tmp, encoding='utf-8', newline='') as f, open(ziel, 'w', encoding='utf-8', newline='') as g:
         w = csv.writer(g)
@@ -213,7 +218,8 @@ def main():
     if not os.path.isfile(PCB):
         print(f'Keine Platine ({os.path.basename(PCB)}) – Gerber, Bohrdaten und CPL übersprungen.')
         return
-    gerber_und_bohrdaten()
+    if '--nur-bestueckung' not in sys.argv:
+        gerber_und_bohrdaten()
     cpl()
 
 

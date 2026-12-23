@@ -128,6 +128,9 @@ Pakets sind bewusst nicht übernommen.
 und `docs/sammelbestellung_lcsc_warenkorb.csv`. Grob 135–185 € inkl. Versand und Abgaben, Rohplatinen und Versand geschätzt.
 
 **Nächster Schritt:** STOPP – Nutzer prüft und bestellt selbst.
+**Panel-Bestückung (23.12.):** In der JLCPCB-Vorschau lagen BOM/CPL der Einzelplatine auf dem Panel-Gerber. Eindeutig benannte Dateien
+`wagendecoder_panel_bom_v2.csv` / `_cpl_v2.csv` erzeugt (150 Teile), geprüft mit `tools/panel_pruefung.py`. Neu hochladen und Vorschau vergleichen.
+
 **Preisvergleich:** LCSC bleibt (ca. 60–70 € inkl. Zoll). In der EU kosten allein die POSCAPs 126 € (DigiKey). Mouser und Farnell waren nicht abrufbar.
 
 ## Sonstiges
