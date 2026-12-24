@@ -49,7 +49,7 @@ Die Pinbelegung ist dieselbe wie bei `steckbrett_module`.
 | 16 / 21 | ENC_A / ENC_B | KY-040 CLK / DT |
 | 17 / 18 | UPDI TX (4,7 k) / RX | UPDI, Flash-Halterung |
 | 43 / 44 | SCL / SDA | INA219 (0x40), I2C-Stiftleiste |
-| 3, 10 | Reserve | nur Testpunkte (IO3 Strapping-Pin, IO10 RailCom) |
+| 3 / 10 | Gleistaster GRÜN (EIN) / ROT (AUS) | Lötösen TP10 / TP11, Taster im Gehäuse nach GND ([Verdrahtung](docs/aufbau.md#gleistaster-grün--gleis-ein-rot--gleis-aus)) |
 
 Am Pololu sind fest verdrahtet:
 

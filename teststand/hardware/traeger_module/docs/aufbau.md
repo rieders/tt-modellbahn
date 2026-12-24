@@ -34,6 +34,7 @@ Erzeugt aus dem Schaltplan: `fertigung/traeger_module_tht_selbst.csv`. Reichelt-
 | J3, J4, U1 | Stiftleiste 1×40 RM 2,54 | 1 | SL 1X40G 2,54 | ca. 0,20 | prüfen; 4 + 5 Stifte, 4 Einzelstifte für das LM2596-Modul |
 | TP1–TP11 | Lötösen Printmontage, 100er | 1 | RLP 100 | 1,94 | 9 Testpunkte + 2 für die Bananenbuchsen-Litzen |
 | – | Bananenbuchse 4 mm rot / schwarz | je 1 | BB 4 RT / BB 4 SW | 0,50 | im Gehäuse |
+| – | Drucktaster PBS-110, M7, Schließer, grün / rot | je 1 | prüfen | – | im Gehäuse, Litzen fertig angelötet; Gleis EIN / Gleis AUS |
 | U1 | LM2596-Modul | 1 | DEBO DCDC DOWN 1 | 2,80 | Lochbild mit dem Footprint vergleichen |
 | – | Abstandsbolzen M2,5 × 11 mm + 4 Schrauben M2,5 × 5 | 2 | prüfen | – | INA219 hinten abstützen; Länge = Höhe Modul-Unterseite über Platine nachmessen |
 
@@ -103,6 +104,35 @@ D4 liegt mit R8 (4,7 kΩ) direkt zwischen Gleis A und B, also hinter der Endstuf
 
 Im Analogbetrieb wird die LED mit dem Tastgrad heller; bei kleinem Tempo ist sie nur schwach zu sehen. Welche Farbe „vorwärts“ ist, hängt von der Einbaulage von D4 ab: einmal ausprobieren und im Deckel vermerken.
 
+## Gleistaster (GRÜN = Gleis EIN, ROT = Gleis AUS)
+
+Zwei Taster (Schließer, nicht rastend) im Deckel, vorn links. Die Platine bleibt unverändert: Beide freien GPIOs liegen
+bereits auf Lötösen, am T-Display wird nichts gelötet.
+
+| Taster | Signal | Lötöse (Druck) | Lage auf der Platine x \| y | T-Display |
+|---|---|---|---|---|
+| ROT „AUS“, Ader 1 | GPIO10 | TP11 („IO10“) | 79,0 \| 41,0 mm | Leiste P2, Pin 8 (U2 Pin 20) |
+| ROT „AUS“, Ader 2 | GND | TP7 („GND“) | 83,5 \| 36,5 mm | – |
+| GRÜN „EIN“, Ader 1 | GPIO3 | TP10 („IO3“) | 74,5 \| 41,0 mm | Leiste P2, Pin 9 (U2 Pin 21) |
+| GRÜN „EIN“, Ader 2 | GND | TP6 („GND“) | 79,0 \| 36,5 mm | – |
+
+Lage: von der linken hinteren Platinenecke, x nach rechts, y nach vorn. Die Lötösen sitzen rechts neben dem LM2596-Modul in zwei Reihen.
+
+| x (mm) | 65,5 | 70,0 | 74,5 | 79,0 | 83,5 |
+|---|---|---|---|---|---|
+| hintere Reihe (y 36,5) | V_IN | 5V | 3V3 | **GND** (TP6, GRÜN 2) | **GND** (TP7, ROT 2) |
+| vordere Reihe (y 41,0) | CS | VM | **IO3** (GRÜN 1) | **IO10** (ROT 1) | – |
+
+- Kein Vorwiderstand und kein Pull-up nötig: Die Firmware schaltet den internen Pull-up ein, gedrückt = LOW.
+- Die Adern je Taster verdrillen und ca. 15 cm lang lassen, damit sich der Deckel abnehmen lässt. Nicht neben die Litzen der Bananenbuchsen legen.
+- **IO3 liegt direkt vor 3V3 und neben VM (Motorspannung):** vor dem Einschalten durchmessen (offen; gedrückt Durchgang nach GND, nie nach 3V3, VM oder V_IN).
+- **Warum ROT an GPIO10:** GPIO3 ist beim ESP32-S3 ein Strapping-Pin (Auswahl der JTAG-Quelle). Er wird nur ausgewertet,
+  wenn die eFuse `EFUSE_STRAP_JTAG_SEL` gesetzt ist, was ab Werk nicht der Fall ist. Der wichtigere Taster liegt trotzdem am unkritischen Pin.
+  GPIO17 und GPIO18 sind mit UPDI belegt.
+- GPIO10 war für RailCom vorgesehen. Rev M hat keinen RailCom-Detektor; kommt er in einer späteren Revision, braucht ROT dort einen anderen Pin.
+- **ROT ist ein Bedien-Halt über die Firmware, keine Sicherheitsabschaltung.** Ein abgerissener Draht fällt nicht auf (Schließer).
+  Nach dem Einbau und danach ab und zu prüfen: Gleis an, ROT drücken, die Gleis-LED muss ausgehen.
+
 ## Messpunkte
 
 | Druck | Netz | Sollwert |
@@ -113,7 +143,7 @@ Im Analogbetrieb wird die LED mit dem Tastgrad heller; bei kleinem Tempo ist sie
 | GND (2×) | Masse | – |
 | CS | Strommessung Pololu (2,5 V/A) | 0 V ohne Last |
 | VM | Motorspannung hinter dem Verpolschutz des Pololu | ≈ V_IN |
-| IO3, IO10 | Reserve (IO3 Strapping-Pin, IO10 RailCom später) | – |
+| IO3, IO10 | Gleistaster GRÜN (IO3) und ROT (IO10), siehe „Gleistaster“ | 3,3 V, gedrückt 0 V |
 | A rot / B schw. | Gleisausgang | Lötösen für die Litzen zu den Bananenbuchsen |
 
 ## Mechanik (für Phase 3, Pult-Gehäuse)

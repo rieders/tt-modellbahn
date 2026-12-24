@@ -10,6 +10,7 @@
 //   - Frontstreifen vor der Platine 30 mm statt 11 mm tief (rand_v): darin der Drehgeber KY-040
 //     (Modul am Deckel, Dupont-Kabel zu J4) und die Bananenbuchsen A/B (Litzen zu den Lötösen
 //     TP1/TP2). Die Lichttest-Taster F0/F1 entfallen.
+//   - Gleistaster GRÜN (EIN) und ROT (AUS) vorn im Frontstreifen auf Sockeln, Litzen zu TP10/TP11/TP6/TP7.
 //   - Hohe Teile (Q1 stehend, C3, LM2596, Dupont-Stecker auf J4; J3 = I2C-Reserve ohne Stecker) ragen über die Deckelunterseite:
 //     Taschen im Deckel, wo die Deckelstärke reicht, sonst Hauben auf dem Deckel (automatisch aus
 //     den Bauteilhöhen, siehe haube()/tasche()).
@@ -23,7 +24,7 @@
 
 include <traeger_module_mass.scad>
 
-teil = "zusammenbau"; // [zusammenbau, schnitt, wanne, deckel, stifte, knopf, druckplatte, kollision_deckel, kollision_wanne, kollision_einbau, kollision_einbau_deckel, kollision_stifte, kollision_deckel_wanne, kollision_halter]
+teil = "zusammenbau"; // [zusammenbau, schnitt, wanne, deckel, stifte, knopf, druckplatte, kollision_deckel, kollision_wanne, kollision_einbau, kollision_einbau_unter, kollision_einbau_deckel, kollision_stifte, kollision_deckel_wanne, kollision_halter]
 
 /* [FDM] */
 fdm_plus = 0.3;  // kleine Löcher: Nennmaß + fdm_plus (gedruckte Bohrungen fallen kleiner aus)
@@ -87,6 +88,19 @@ banane_loch   = 6.0 + fdm_plus;   // Einbauloch laut Datenblatt der Buchse (nach
 banane_koerper_d = 10.0;          // Mutter und Lötfahne unter dem Deckel (Hüllzylinder)
 banane_tiefe  = 18.0;             // Einbautiefe unter der Deckelunterseite inkl. Litze
 
+/* [Gleistaster PBS-110 (M7), auf Sockeln im Deckel; Litzen zu TP10 (IO3), TP11 (IO10), TP6/TP7 (GND)] */
+gleistaster  = [["EIN", [20.5, 93.0]], ["AUS", [39.0, 93.0]]];   // GRÜN links, ROT rechts
+taster_loch  = 7.4;    // Einbauloch 7,0 mm + Spiel + FDM-Untermaß (wie pult.scad)
+taster_mutter_d = 11.6;   // Mutter SW 10 über Eck (Hüllzylinder für Mutter und Körper)
+taster_koerper_t = 14.0;  // Tiefe von Mutter und Körper unter der Sockelfläche
+taster_tiefe = 20.0;      // Tiefe einschließlich Lötfahnen
+taster_fahnen_d = 8.0;    // Lötfahnen (Hüllzylinder)
+taster_litze = 5.0;       // Litzenbogen von den Lötfahnen nach hinten, Litzen seitlich angelötet
+// Unter dem Deckel sind dort nur ca. 16 mm bis zum Wannenboden, deshalb Sockel
+sockel_h     = 6.5;    // Sockelfläche über der Deckelfläche
+sockel_innen = 14.4;   // Platz für Mutter und Steckschlüssel SW 10
+sockel_wand  = 1.6;
+
 /* [LEDs THT 3 mm, Lichtschacht über der Kuppe] */
 led_loch     = 3.0 + 0.3 + fdm_plus;   // Schacht innen: LED 3 mm + Luft + FDM
 led_schacht_d = led_loch + 2.0;
@@ -149,6 +163,12 @@ assert(wanne_z_max <= 250, "Wanne zu hoch");
 // Führungsrohre BOOT/KEY: über der T-Display-Platine und trotz Lagetoleranz neben dem Glas
 assert(taste_quer + rohr_d / 2 <= td_b / 2, "Führungsrohr ragt über die Längskante des T-Display");
 assert(taste_x + rohr_d / 2 + td_tol <= glas_x, "Führungsrohr kann das Displayglas treffen");
+
+// Gleistaster: Luft zwischen Lötfahnen (vorderste Kante) und Wannenboden, senkrecht zur Platine
+taster_luft_boden = min([for (t = gleistaster) let(yq = pcb_t - t[1][1] - taster_fahnen_d / 2)
+    h_innen + sockel_h - taster_tiefe - (boden - z0 - yq * sin(neigung)) / cos(neigung)]);
+echo(str("Gleistaster: Luft Lötfahnen → Boden ", taster_luft_boden, " mm"));
+assert(taster_luft_boden >= 2, "Gleistaster: weniger als 2 mm bis zum Wannenboden");
 
 // ------------------------------------------------------------------ Platinen-Koordinatensystem
 module pk() { translate([0, 0, z0]) rotate([neigung, 0, 0]) children(); }
@@ -276,6 +296,13 @@ module haube_aussen(b) kasten_uv(b[1] - haube_rand - haube_wand, b[2] - haube_ra
                                  b[4] + haube_rand + haube_wand, h_innen, b[5] + luft_oben + deckel_d);
 for (b = pcb_bauteile) if (zu_hoch(b)) echo(str(b[0], ": ", b[5], " mm → ", tasche(b) ? "Tasche" : "Haube"));
 
+// Sockel: hinten rund, vorn gerade bis zur Deckelkante (Fläche für die Beschriftung)
+module sockel_aussen(t) {
+    d = sockel_innen + 2 * sockel_wand;
+    bei(t[1][0], t[1][1], h_innen) cylinder(d = d, h = deckel_d + sockel_h);
+    kasten_uv(t[1][0] - d / 2, t[1][1], t[1][0] + d / 2, pcb_t - yv, h_innen, h_innen + deckel_d + sockel_h);
+}
+
 module deckel_lokal() {
     difference() {
         union() {
@@ -302,6 +329,7 @@ module deckel_lokal() {
             for (l = leds) bei(l[1][0], l[1][1], led_kuppe_w - led_greift) cylinder(d = led_schacht_d, h = h_innen - (led_kuppe_w - led_greift) + 0.01);
             // Hauben über Bauteilen, die höher sind, als eine Tasche erlaubt
             for (b = pcb_bauteile) if (haube(b)) haube_aussen(b);
+            for (t = gleistaster) sockel_aussen(t);
             // Deckeldome hinten: drücken über H1/H2 auf die Platine
             for (h = pcb_loecher) if (h[0] == "H1" || h[0] == "H2") bei(h[1], h[2], 0.05) cylinder(d = 7, h = h_innen - 0.04);
         }
@@ -313,6 +341,13 @@ module deckel_lokal() {
         // Drehgeber KY-040 und Bananenbuchsen
         bei(enc_pos[0], enc_pos[1], h_innen - 1) cylinder(d = enc_bohrung, h = 10);
         for (t = bananen) bei(t[1][0], t[1][1], h_innen - 1) cylinder(d = banane_loch, h = 10);
+        // Gleistaster: Sockel innen hohl, Deckelstärke deckel_d bleibt (Gewinde ca. 8 mm)
+        for (t = gleistaster) {
+            bei(t[1][0], t[1][1], h_innen - 3) cylinder(d = sockel_innen, h = 3 + sockel_h);
+            bei(t[1][0], t[1][1], h_innen) cylinder(d = taster_loch, h = sockel_h + 10);
+            bei(t[1][0], 101.6, h_innen + sockel_h + deckel_d - 0.6) linear_extrude(1)
+                text(t[0], size = 2.8, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
+        }
         // Schrauben (Senkkopf)
         for (s = deckelschrauben) bei(s[0], s[1], -1) {
             cylinder(d = schraube_d, h = h_innen + 10);
@@ -330,7 +365,8 @@ module deckel_lokal() {
         schrift_deckel("Gleis", leds[1][1][0], leds[1][1][1] + 4.5, 2.2);
         for (k = klemmen) schrift_deckel(k[0], (k[1][0] + k[2][0]) / 2, k[1][1] + 9, 2.2);
         schrift_deckel("12–15 V", pos_dc[0], 9, 2.2);
-        for (t = bananen) schrift_deckel(t[0], t[1][0], t[1][1] + banane_koerper_d / 2 + 4.5, 3.0);
+        // A/B außen neben den Buchsen, davor stehen die Sockel der Gleistaster
+        for (i = [0, 1]) schrift_deckel(bananen[i][0], bananen[i][1][0] + (i == 0 ? -8.5 : 8.5), bananen[i][1][1], 3.0);
     }
 }
 module deckel() pk() deckel_lokal();
@@ -382,7 +418,16 @@ module ky040_lokal() ky_rahmen() difference() {
     translate([ky_loch[0], ky_loch[1] - ky_enc_ab, -5]) cylinder(d = ky_loch_d, h = 10);
 }
 module bananen_lokal() for (t = bananen) bei(t[1][0], t[1][1], h_innen - banane_tiefe) cylinder(d = banane_koerper_d, h = banane_tiefe - 0.01);
-module einbau_lokal() { ky040_lokal(); bananen_lokal(); }
+// Gleistaster: Mutter/Körper, Lötfahnen, Litzenbogen nach hinten
+module taster_lokal() for (t = gleistaster) {
+    w = h_innen + sockel_h;
+    bei(t[1][0], t[1][1], w - taster_koerper_t) cylinder(d = taster_mutter_d, h = taster_koerper_t - 0.01);
+    bei(t[1][0], t[1][1], w - taster_tiefe) cylinder(d = taster_fahnen_d, h = taster_tiefe - 1);
+    kasten_uv(t[1][0] - 3, t[1][1] - taster_fahnen_d / 2 - taster_litze, t[1][0] + 3, t[1][1], w - taster_tiefe, w - taster_koerper_t);
+}
+module taster_kappen() for (t = gleistaster) color(t[0] == "EIN" ? "green" : "red")
+    pk() bei(t[1][0], t[1][1], h_innen + deckel_d + sockel_h) { cylinder(d = 10, h = 1.5); cylinder(d = 6, h = 6); }
+module einbau_lokal() { ky040_lokal(); bananen_lokal(); taster_lokal(); }
 module halter_dummy() translate([dock_x0 + dock_rand + spiel, wanne_y_min + 4 + dock_rand + spiel, boden]) cube([halter_b, halter_l, halter_h]);
 
 // ------------------------------------------------------------------ Ausgabe
@@ -396,6 +441,7 @@ module zusammenbau(schnitt = false) {
             color("steelblue", 0.55) deckel();
             color("orange") stifte_eingebaut();
             color("black") knopf_eingebaut();
+            taster_kappen();
             color("white", 0.4) halter_dummy();
         }
         if (schnitt) translate([td_x0 + 30, -500, -500]) cube([1000, 1000, 1000]);
@@ -422,6 +468,10 @@ else if (teil == "druckplatte") druckplatte();
 else if (teil == "kollision_deckel") intersection() { deckel(); pk() union() { bauteile_lokal(); platine_lokal(); } }
 else if (teil == "kollision_wanne") intersection() { wanne(); pk() union() { bauteile_lokal(); platine_lokal(); einbau_lokal(); } }
 else if (teil == "kollision_einbau") intersection() { pk() einbau_lokal(); pk() union() { bauteile_lokal(); platine_lokal(); } }
+else if (teil == "kollision_einbau_unter") {   // Einbauteile untereinander
+    intersection() { pk() taster_lokal(); pk() union() { ky040_lokal(); bananen_lokal(); } }
+    intersection() { pk() bananen_lokal(); pk() ky040_lokal(); }
+}
 else if (teil == "kollision_einbau_deckel") intersection() { pk() einbau_lokal(); deckel(); }
 else if (teil == "kollision_stifte") intersection() { stifte_eingebaut(); pk() union() { bauteile_lokal(); platine_lokal(); } }
 else if (teil == "kollision_deckel_wanne") intersection() { deckel(); wanne(); }
