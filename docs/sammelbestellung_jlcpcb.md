@@ -67,10 +67,10 @@ Mit „geschätzt“ markierte Werte habe ich nicht abfragen können.
 | Röntgenprüfung QFN: 12 × 0,82 (die Preisseite nennt sie für QFN; ob sie bei Economic anfällt, zeigt der Warenkorb) | 0–9,84 |
 | Teile Wagendecoder | 23,14 |
 | **JLCPCB Ware** | **ca. 55–75** |
-| LCSC-Teile zum Selbstlöten (siehe unten) | 33,24 |
+| LCSC-Teile zum Selbstlöten (siehe unten) | 31,04 |
 | Versand (geschätzt, je nach Versandart) | 10–30 |
 | 19 % Einfuhrumsatzsteuer auf Ware + Versand | 19–26 |
-| **Summe vor Zoll** | **ca. 117–164 $** |
+| **Summe vor Zoll** | **ca. 115–162 $** |
 
 ### Zoll seit 1. Juli 2026
 
@@ -94,7 +94,7 @@ Die Zahl der Positionen legt JLCPCB bzw. LCSC fest. Meine Schätzung:
 
 ## Vergleich: LCSC oder EU-Händler
 
-Für die 12 Positionen aus dem LCSC-Warenkorb, abgefragt am 2026-12-23, Beträge inkl. 19 % Umsatzsteuer:
+Für die damals 12 Positionen aus dem LCSC-Warenkorb (noch mit JST-XH-Teilen, seit 2026-12-26 Mini-SPOX von Reichelt), abgefragt am 2026-12-23, Beträge inkl. 19 % Umsatzsteuer:
 
 | | A: LCSC im JLCPCB-Paket | B: DigiKey / Reichelt |
 |---|---|---|
@@ -115,7 +115,7 @@ Das gilt auch bei ungünstigem Kurs (1 $ = 1 €: A ca. 75 €). Kommt LCSC als 
 
 ## Einkaufsliste zum Selbstlöten
 
-### LCSC – ca. 33 $
+### LCSC – ca. 31 $
 
 Upload im LCSC-BOM-Tool: [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellung_lcsc_warenkorb.csv).
 
@@ -129,18 +129,16 @@ Upload im LCSC-BOM-Tool: [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellun
 | C8598 | B5819W | 20 | 0,48 | Lokpuffer |
 | C14663 | 100 nF 0603 | 100 | 0,45 | Lokpuffer |
 | C25804 | 10 k 0603 | 100 | 0,17 | Lokpuffer |
-| C491718 | JST S10B-XH-A-1 | 5 | 1,38 | Rev M (J6) und Adapter (J1), Bedarf 2 |
 | C84007 | DC-Buchse DC-005C-20A | 5 | 1,16 | Rev M (J1), Bedarf 1 |
-| C144408 | JST XHP-10 | 5 | 0,25 | Kabel Pult ↔ Halterung, Bedarf 2 |
-| C140573 | JST SXH-001T-P0.6 | 50 | 0,57 | Crimpkontakte, Bedarf 20 |
 
-Die Preise der vier Steckerteile stammen aus der JLCPCB-Teile-API, Preis und Mindestmenge bei LCSC können abweichen.
+Der Preis der DC-Buchse stammt aus der JLCPCB-Teile-API, Preis und Mindestmenge bei LCSC können abweichen.
 
-### Reichelt – ca. 17 €
+### Reichelt – ca. 25 €
 
 | Wofür | Teile | € |
 |---|---|---|
 | Rev M, 1 Stück | alle Positionen der Tabelle „Reichelt“ in [`aufbau.md`](../teststand/hardware/traeger_module/docs/aufbau.md), dazu 2 Abstandsbolzen M2,5 | ca. 16 |
+| Kabel Pult ↔ Halterung | 2 × MOLEX 22057105 (J6, Adapter J1), 2 × MOLEX 50375103, 25 × MOLEX 8701040, siehe [`bestellliste_deutschland.md`](bestellliste_deutschland.md) | 7,77 |
 | Adapter, 1 Stück (optional) | 4 × LED 3 mm rot Low-Current, 4 × METALL 470 (Bestellnummern prüfen) | ca. 1 |
 
 Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Versand kommt dazu.
@@ -153,7 +151,8 @@ Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Ve
 | Neodym-Magnet 5 × 1 mm | 8 | Flash-Halterung |
 | Senkschraube M2 × 6 | 4 | Flash-Halterung |
 | Filament 1,75 mm, 75 mm | 1 | Scharnierstift |
-| Litze für das Kabel, 10-adrig | ca. 0,5 m | Gleisadern mind. 0,22 mm² |
+| Litze für das Kabel, 10-adrig | ca. 0,5 m | Gleisadern 0,22 mm² (AWG 24); Mini-SPOX-Kontakte fassen AWG 28–22 |
+| Crimpzange für offene Crimphülsen, AWG 28–20 | 1 | für Mini-SPOX und JST PH |
 
 ## Bestellen, Schritt für Schritt
 

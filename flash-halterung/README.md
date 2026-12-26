@@ -7,7 +7,7 @@ Halterung mit Pogo-Pins zum Programmieren und Testen von Platinen, konstruiert i
 ## Inhalt
 
 - `gehaeuse/` – 3D-Druck-Teile (OpenSCAD), Bauraum max. 220 × 220 mm
-- [`hardware/`](hardware/README.md) – Adapterplatine (Pogo-Pins, LEDs, XH-10-Buchse)
+- [`hardware/`](hardware/README.md) – Adapterplatine (Pogo-Pins, LEDs, Buchse zum Pult)
 - `tools/pruefe.py` – Kollisionsprüfung gegen die echten Bauteile des Layouts, STL-Export
 - `docs/` – Dokumentation, Fotos, Aufbauanleitung
 
@@ -20,7 +20,7 @@ Fünf Pogo-Pins (P75) kontaktieren von unten 2 Gleispads und 3 UPDI-Pads (UPDI, 
 eingelötet, die Basis führt nur ihre Köpfe. Die Adapterplatine steht auf Säulen der Bodenplatte.
 Der Klappdeckel drückt die Platine auf die Pins, zwei Magnetpaare halten ihn zu. Die Magnete sitzen verdeckt hinter 0,4 mm Wand (Einbau per Druckpause).
 Optional gibt es rastende Schnapphaken links und rechts (`schnapper = true`), falls die Magnetkraft gegen die fünf Pogo-Pins nicht reicht.
-Vorn sitzen 4 Test-LEDs (optional), hinten die XH-10-Buchse für das Kabel zum Programmierpult (Lok-Teststand).
+Vorn sitzen 4 Test-LEDs (optional), hinten die 10-polige Buchse (Molex Mini-SPOX) für das Kabel zum Programmierpult (Lok-Teststand).
 
 **Flashen mit angelöteten Litzen:** Der Deckel ist über den Lötpads beider Enden ausgespart (2,5 mm hoch). Die Litzen von A1–A4
 und GlB laufen nach vorn, die von GlA, VS, GND und V+ nach links heraus. Litzen vor dem Schließen flach in diese Richtungen legen.
@@ -111,13 +111,27 @@ Ist die Rastung zu stramm, `schnapper_nase` verkleinern oder `schnapper_d` dünn
 
 | Anzahl | Teil | Hinweis |
 |---|---|---|
-| 1 | Adapterplatine mit Buchse S10B-XH-A-1 | siehe [`hardware/`](hardware/README.md) |
+| 1 | Adapterplatine mit Buchse Molex Mini-SPOX 22-05-7105 | siehe [`hardware/`](hardware/README.md) |
 | 5 | Pogo-Pin P75-B1 | in die Adapterplatine gelötet |
 | 8 | Neodym-Magnet 5 × 1 mm | je Tasche 2 gestapelt (4 Taschen), Polung beachten |
 | 4 | LED 3 mm, 4 × 470 Ω | optional (Rev M steuert sie nicht an) |
 | 4 | Senkschraube M2 × 6 | Boden |
 | 1 | Stück 1,75-mm-Filament, ca. 75 mm | Scharnierstift, Enden anschmelzen |
-| 1 | Kabel 10-adrig, 2 × XHP-10, 20 × SXH-001T-P0.6 | 1:1 belegt |
+| 1 | Kabel 10-adrig, 2 × Molex 50-37-5103, 20 × Crimpkontakt 08-70-1040 | 1:1 belegt, siehe [Kabel zum Pult](#kabel-zum-pult) |
+
+### Kabel zum Pult
+
+Verbindet J1 der Adapterplatine mit J6 der Trägerplatine Rev M. An beiden Enden sitzt das Mini-SPOX-Gehäuse 50-37-5103.
+
+- **Belegung 1:1:** Kontakt 1 an Kontakt 1 usw., nach der eingeprägten „1“ am Gehäuse. Vor dem ersten Einstecken durchmessen:
+  Vertauscht läge Gleisspannung auf UPDI oder VCC. An der Rev M sind Pin 6–9 offen, ohne Test-LEDs reichen die Adern 1–5 und 10.
+- **Litze:** AWG 28–22 (0,08–0,35 mm²), Isolierung höchstens 1,9 mm. Gleisadern 0,22 mm² (AWG 24).
+- **Zugentlastung nötig:** Ab 9 Polen hat das Gehäuse keine Rastnasen (Molex-Zeichnung SD-5264-N), der Stecker hält nur durch Reibung.
+  Kabel an beiden Enden abfangen, z. B. mit Kabelbinder oder Schelle, und beim Ziehen am Gehäuse anfassen, nicht an den Litzen.
+- **Crimpzange nötig** für offene Crimphülsen (Leiter- und Isolationscrimp). Zangen für Aderendhülsen oder isolierte Kabelschuhe gehen nicht.
+  Original ist die Molex 63811-5200 (AWG 28–22, abisolieren 3,3–3,8 mm). Eine einfache Zange für JST/Dupont AWG 28–20 sollte reichen,
+  für diesen Kontakt aber nicht belegt: erst Probecrimps machen und kräftig daran ziehen.
+- **Lage in der Halterung:** Die Öffnung passt unverändert. Die Buchse sitzt 1 mm hinter der Außenwand, der Stecker steht 4 mm heraus.
 
 ### Aufbau
 

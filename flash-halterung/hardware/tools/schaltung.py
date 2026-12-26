@@ -10,9 +10,9 @@ LED3 = 'LED_THT:LED_D3.0mm'
 XH10 = 'Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal'
 
 # ------------------------------------------------------------------ Stecker, Belegung wie J6 der Trägerplatine Rev M
-J_PULT = Part('J1', 'Connector_Generic:Conn_01x10', 'Pult (XH-10)',
+J_PULT = Part('J1', 'Connector_Generic:Conn_01x10', 'Pult (10-pol)',
               {1: 'GLEIS_A', 2: 'GLEIS_B', 3: 'UPDI', 4: 'GND', 5: 'VCC', 6: 'L1', 7: 'L2', 8: 'L3', 9: 'L4', 10: 'GND'},
-              XH10, 'C491718', mpn='S10B-XH-A-1 (LCSC)', note='THT')
+              XH10, mpn='MOLEX 22057105', note='THT')   # Mini-SPOX, passt in den XH-Footprint
 
 
 def POGO(ref, net, name):
@@ -36,7 +36,7 @@ PASS = [Part(f'S{i}', 'Connector:TestPoint', 'Stahlstift 1,0', {1: None}, 'flash
 PWR = [Part('#FLG01', 'power:PWR_FLAG', 'PWR_FLAG', {1: 'GND'}, in_bom=False)]
 
 blatt = Sheet('Adapter', 'adapter.kicad_sch', 2, [
-    Block('Stecker zum Pult (JST-XH 10, 1:1 wie J6 Rev M)', 20, 30, 120, [J_PULT] + PWR),
+    Block('Stecker zum Pult (Mini-SPOX 10, 1:1 wie J6 Rev M)', 20, 30, 120, [J_PULT] + PWR),
     Block('Pogo-Pins P75 auf die Testpads des Wagendecoders', 160, 30, 200, POGOS),
     Block('Test-LEDs (optional)', 20, 130, 200, R_LED + D_LED),
     Block('Optionale Stahlstifte in den Passlöchern', 240, 130, 100, PASS),

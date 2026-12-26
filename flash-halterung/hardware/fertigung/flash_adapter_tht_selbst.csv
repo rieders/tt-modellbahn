@@ -1,5 +1,5 @@
 Bezeichner,Anzahl,Wert,Bestellbezeichnung,LCSC
 "D1,D2,D3,D4",4,rot 2 mA,LED 3mm rot Low-Current,
-J1,1,Pult (XH-10),S10B-XH-A-1 (LCSC),C491718
+J1,1,Pult (10-pol),MOLEX 22057105,
 "R1,R2,R3,R4",4,470R,METALL 470,
 "P1,P2,P3,P4,P5",5,Pogo-Pin P75,P75-B1,

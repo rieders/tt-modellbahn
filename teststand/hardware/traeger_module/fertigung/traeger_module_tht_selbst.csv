@@ -15,7 +15,7 @@ Anzahl,Bezeichner,Wert,Hersteller-Nr.,LCSC,Footprint,Hinweis
 1,J3,I2C,Stiftleiste 1×4 (von 1×40),,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,
 1,J4,KY-040,Stiftleiste 1×5 (von 1×40),,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,
 1,J5,UPDI,JST PH3P ST90,,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,
-1,J6,Flash-Halterung,S10B-XH-A-1 (LCSC),C491718,Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal,
+1,J6,Flash-Halterung,MOLEX 22057105,,Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal,
 1,Q1,IRF4905,IRF 4905,,Package_TO_SOT_THT:TO-220-3_Vertical,
 4,"R1,R3,R4,R5",10k,"METALL 10,0K",,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,
 1,R2,6k8,"METALL 6,80K",,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,

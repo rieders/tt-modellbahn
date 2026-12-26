@@ -131,7 +131,7 @@ J_UPDI = Part(ref('J'), 'Connector_Generic:Conn_01x03', 'UPDI', {1: 'UPDI', 2: '
 J_FL = Part(ref('J'), 'Connector_Generic:Conn_01x10', 'Flash-Halterung',
             {1: 'GLEIS_A', 2: 'GLEIS_B', 3: 'UPDI', 4: 'GND', 5: 'VCC_TGT', 6: None, 7: None, 8: None, 9: None,
              10: 'GND'},
-            'Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal', 'C491718', mpn='S10B-XH-A-1 (LCSC)', note='THT')
+            'Connector_JST:JST_XH_S10B-XH-A-1_1x10_P2.50mm_Horizontal', mpn='MOLEX 22057105', note='THT')   # Mini-SPOX, passt in den XH-Footprint
 # CS-Tiefpass direkt am ADC-Pin (GPIO1): 1 k Serie, 47 nF nach GND.
 # tau = (2,49 k auf dem Modul + 1 k) × 47 nF ≈ 0,16 ms; ACK (≥ 5 ms) und Überstrom (5-ms-Takt) unkritisch.
 R_CS = R('1k', 'I_SENSE', 'I_SENSE_F', 'METALL 1,00K', 'THT, liegend unter dem T-Display')
@@ -144,7 +144,7 @@ blatt_steuerung = Sheet('Steuerung', 'steuerung.kicad_sch', 4, [
     Block('I2C-Stiftleiste (SCL = GPIO43, SDA = GPIO44)', 170, 30, 90, [J_I2C]),
     Block('Drehencoder KY-040 (Dupont 1×5)', 270, 30, 140, [J_ENC, R_SW]),
     Block('UPDI (SerialUPDI: TX über 4,7 k, RX direkt), VCC über Lötbrücke', 170, 100, 240, [R_UTX, JP_VCC, J_UPDI]),
-    Block('Flash-Halterung (JST-XH 10), TLED1–4 offen', 20, 160, 150, [J_FL]),
+    Block('Flash-Halterung (Mini-SPOX 10), TLED1–4 offen', 20, 160, 150, [J_FL]),
     Block('Testpunkte (Lötösen)', 180, 160, 230, TPS),
 ], notes=[(20, 215, 'Pull-ups I2C: auf dem INA219-Modul (10 k). Pull-ups CLK/DT: auf dem KY-040-Modul.\n'
                     'GPIO3 = Strapping-Pin, GPIO10 = Reserve RailCom: nur Testpunkte.\n'

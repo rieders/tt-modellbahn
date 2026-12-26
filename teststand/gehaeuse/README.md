@@ -123,7 +123,7 @@ Für die [Trägerplatine Rev M](../hardware/traeger_module/README.md). Folgendes
 
   Die Lage des Displays bleibt dadurch wie bei Rev A. Das LM2596-Modul steht 2,6 mm neben der T-Display-Platine und ca. 1 mm über der Displayoberfläche; die Tasche liegt außerhalb des Fensters.
 - **LEDs (THT 3 mm):** Power (D2) und Gleis (D4, Duo-LED). Der Lichtschacht greift 2,5 mm über die LED-Kuppe. Beschriftung „POWER“ und „Gleis“.
-- **Rückwand:** DC-Buchse „12–15 V“ und eine Gleisklemme „GLEIS“. Rechts Flash (JST-XH) und UPDI (JST-PH). Keine Qwiic-Öffnung.
+- **Rückwand:** DC-Buchse „12–15 V“ und eine Gleisklemme „GLEIS“. Rechts Flash (Molex Mini-SPOX, Öffnung 28,5 mm breit, ab 0,5 mm unter der Platinenoberseite) und UPDI (JST-PH). Keine Qwiic-Öffnung.
 - **Lüftung** über dem Pololu DRV8876.
 - **Kleine Löcher** = Nennmaß + `fdm_plus` (0,3 mm):
 
@@ -147,7 +147,10 @@ python -I tools\pruefe.py --modul --stl      # STLs pult_module_*.stl nach stl/
 
 ### Kabel zur Flash-Halterung (offen)
 
-Geprüft mit gesteckten Steckern nach JST-Datenblatt und 8 mm Biegebereich der Litzen, gegen die echte Halterung statt des
+Stecker an J6 und J1: Molex Mini-SPOX 22-05-7105 mit Gehäuse 50-37-5103 (seit 2026-12-26 statt JST-XH). Kabel 1:1, mit Zugentlastung,
+weil das 10-polige Gehäuse nicht rastet; Aufbau und Crimpzange: [`flash-halterung/README.md`](../../flash-halterung/README.md#kabel-zum-pult).
+
+Geprüft mit gesteckten Steckern nach Molex-Zeichnung und JST-Datenblatt und 8 mm Biegebereich der Litzen, gegen die echte Halterung statt des
 Quaders 72 × 39 × 25 mm. Angenommene Lage: J1 der Halterung zeigt vom Pult weg.
 
 ![Draufsicht](../docs/pult_module_kabel_draufsicht.png)
@@ -156,13 +159,13 @@ Quaders 72 × 39 × 25 mm. Angenommene Lage: J1 der Halterung zeigt vom Pult weg
 
 | Prüfung (Ist-Zustand) | Ergebnis |
 |---|---|
-| XHP-10 an J6 | steht nur 2,8 mm über die Buchse und endet 0,3 mm innerhalb der Wandaußenfläche: frei |
+| Mini-SPOX an J6 | steht 0,9 mm aus der Wand: frei; in der Öffnung 0,55 mm Luft je Seite und 0,7 mm darunter |
 | PHR-3 an J5 | steht 2,0 mm über die Buchse, 1,4 mm versenkt: frei |
-| Stecker in den Wandöffnungen | nur **0,1 mm** Luft je Seite in der Breite (27,5 zu 27,3 mm und 8,0 zu 7,8 mm), gedruckt zu eng |
-| Litzen an J6 (8 mm) ↔ Halterung | **Kollision**, 4,2 mm Überschneidung (Spalt 3,5 mm, Bedarf 7,7 mm) |
+| PHR-3 in der Wandöffnung | nur **0,1 mm** Luft je Seite in der Breite (8,0 zu 7,8 mm), gedruckt zu eng |
+| Litzen an J6 (8 mm) ↔ Halterung | **Kollision**, 5,4 mm Überschneidung (Spalt 3,5 mm, Bedarf 8,9 mm) |
 | Litzen an J5 (8 mm) ↔ Halterung | **Kollision**, 3,1 mm Überschneidung |
-| XHP-10 an J1 ↔ Muldenrand | frei, 4,9 mm darüber |
-| Rundkabel Ø 6, Radius innen 10 mm | **Kollision**: braucht 15,7 mm vor der Pultwand, vorhanden sind 3,5 mm |
+| Mini-SPOX an J1 ↔ Halterung, Muldenrand | frei, 4,8 mm über dem Rand; steht 4 mm aus der Halterung |
+| Rundkabel Ø 6, Radius innen 10 mm | **Kollision**: braucht 16,9 mm vor der Pultwand, vorhanden sind 3,5 mm |
 | Kabelauslass hinten | 10 mm breit und nach oben offen: reicht für Rundkabel, nicht für flach liegendes Flachkabel (ca. 12,7 mm). Er liegt aber an der Schmalseite, an der keine Buchse sitzt, und hilft daher nicht |
 | Halterung in der Mulde | Halterung 39,4 mm, Mulde 39,4 mm: **kein Spiel** in der Breite; in der Länge 0,2 mm je Seite |
 
@@ -170,10 +173,12 @@ Varianten (`python -I tools/pruefe.py --modul --varianten`), noch nicht umgesetz
 
 | Variante | Luft am Kabel | Wanne | Hinweis |
 |---|---|---|---|
-| a) Kanal 15 mm | −0,7 mm (Kollision) | 164 × 117 mm | zu schmal für Radius 10 mm |
-| a) Kanal 18 mm ([Bild](../docs/pult_module_kabel_variante_a.png), [schräg](../docs/pult_module_kabel_variante_a_schraeg.png)) | 2,3 mm | 167 × 117 mm | Weg 142 mm um die Halterung; rechts stehen Stecker und Kabel 16 mm über die Mulde hinaus |
-| b) gedreht, Kanal 21 mm ([Bild](../docs/pult_module_kabel_variante_b.png), [schräg](../docs/pult_module_kabel_variante_b_schraeg.png)) | 2,5 mm (Litzen) | 170 × 117 mm | Weg 36 mm, Radius innen nur 6,7 mm: lose Litzen statt Mantelkabel |
-| b) gedreht, Kanal 23 mm, Mulde 24 mm nach hinten | 4,5 mm (Litzen) | 172 × 117 mm | Weg 23 mm, Radius innen 11 mm |
+| a) Kanal 15 mm | −1,9 mm (Kollision) | 164 × 117 mm | zu schmal für Radius 10 mm |
+| a) Kanal 18 mm | 1,1 mm (eng) | 167 × 117 mm | reichte nur für den kürzeren JST-XH-Stecker |
+| a) Kanal 19,5 mm ([Bild](../docs/pult_module_kabel_variante_a.png), [schräg](../docs/pult_module_kabel_variante_a_schraeg.png)) | 2,6 mm | 168 × 117 mm | Weg 143 mm um die Halterung; rechts stehen Stecker und Kabel 17 mm über die Mulde hinaus |
+| b) gedreht, Kanal 21 mm | 0,1 mm (Litzen, eng) | 170 × 117 mm | reichte nur für den kürzeren JST-XH-Stecker |
+| b) gedreht, Kanal 23,5 mm ([Bild](../docs/pult_module_kabel_variante_b.png), [schräg](../docs/pult_module_kabel_variante_b_schraeg.png)) | 2,6 mm (Litzen) | 172 × 117 mm | Weg 37 mm, Radius innen nur 6,8 mm: lose Litzen statt Mantelkabel |
+| b) gedreht, Kanal 23 mm, Mulde 24 mm nach hinten | 2,1 mm (Litzen) | 172 × 117 mm | Weg 21 mm, Radius innen 8,5 mm |
 
 Variante c) (Kabel innen) ist nicht modelliert: J6 sitzt an der Platinenkante, für Stecker und Bogen müsste die Pultwand selbst ca. 16–18 mm nach rechts.
 Wanne und Deckel würden entsprechend breiter.
@@ -181,7 +186,7 @@ Wanne und Deckel würden entsprechend breiter.
 Bei b) geht der Klappdeckel bei 60°, 100° und 120° frei auf. Die Pinreihen liegen sich dort gespiegelt gegenüber, das 1:1-Kabel macht also eine halbe Drehung.
 
 **Offen (Rev M):**
-- Entscheidung zur Kabelvariante; dabei auch die Wandöffnungen für J5/J6 und die Muldenbreite um je ca. 0,3–0,5 mm je Seite vergrößern.
+- Entscheidung zur Kabelvariante; dabei auch die Wandöffnung für J5 (J6 ist erledigt) und die Muldenbreite um je ca. 0,3–0,5 mm je Seite vergrößern.
 - Gleistaster nachmessen (Gewinde, Körper, Tiefe).
 - `banane_loch`: Einbauloch der Bananenbuchsen laut Datenblatt bzw. nachmessen.
 - Bauteilhöhen in `tools/pcb_mass_module.py` nachmessen, wenn die Teile da sind: Lötösen, PTC, Q1, Dupont-Stecker.

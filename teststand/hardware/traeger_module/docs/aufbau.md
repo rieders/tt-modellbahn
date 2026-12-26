@@ -31,6 +31,7 @@ Erzeugt aus dem Schaltplan: `fertigung/traeger_module_tht_selbst.csv`. Reichelt-
 | A1 | Buchsenleiste 1×6 gerade | 1 | BKL 10120948 | 0,47 | INA219 |
 | J2 | Anschlussklemme 2-pol RM 5,08 | 1 | AKL 101-02 | 0,26 | Kabeleinführung zur Rückwand |
 | J5 | JST-PH 3-pol 90° | 1 | JST PH3P ST90 | 0,24 | |
+| J6 | Molex Mini-SPOX 10-pol 90°, 22-05-7105 | 1 | MOLEX 22057105 | 0,49 | passt in den JST-XH-Footprint; Steckseite zur rechten Kante, Pin 1 auf dem eckigen Pad |
 | J3, J4, U1 | Stiftleiste 1×40 RM 2,54 | 1 | SL 1X40G 2,54 | ca. 0,20 | prüfen; 4 + 5 Stifte, 4 Einzelstifte für das LM2596-Modul |
 | TP1–TP11 | Lötösen Printmontage, 100er | 1 | RLP 100 | 1,94 | 9 Testpunkte + 2 für die Bananenbuchsen-Litzen |
 | – | Bananenbuchse 4 mm rot / schwarz | je 1 | BB 4 RT / BB 4 SW | 0,50 | im Gehäuse |
@@ -43,7 +44,6 @@ Erzeugt aus dem Schaltplan: `fertigung/traeger_module_tht_selbst.csv`. Reichelt-
 | Bezeichner | Teil | LCSC | Bemerkung |
 |---|---|---|---|
 | J1 | DC-Buchse 5,5/2,1 Print, DC-005C-20A | C84007 | wie Rev A |
-| J6 | JST-XH 10-pol 90°, S10B-XH-A-1 | C491718 | wie Rev A, Öffnung zur rechten Kante |
 
 ### Schon vorhanden
 
@@ -56,7 +56,8 @@ Von flach nach hoch, damit die Platine beim Löten auf dem Tisch aufliegt:
 1. Widerstände R1–R7 (R7 unter dem T-Display, flach aufliegend), Z-Diode D1 (Ring zum „K“), Schottky D3 (Ring zum „K“).
 2. Lötösen TP1–TP11 (von oben einstecken, unten verlöten).
 3. LEDs D2 und D4 (siehe unten), Kerkos C2, C4, C5, C6 (C6 unter dem T-Display: Körper höchstens 5 mm über der Platine, notfalls schräg legen), PTC F1, LED D2 (kurzes Bein = Kathode ans eckige Pad, Höhe nach Gehäuse).
-4. Stiftleisten J3 (1×4) und J4 (1×5), JST J5 und J6, DC-Buchse J1 (bündig an der Hinterkante).
+4. Stiftleisten J3 (1×4) und J4 (1×5), JST J5, Mini-SPOX J6, DC-Buchse J1 (bündig an der Hinterkante).
+   J6 hat in den 0,95-mm-Löchern etwas Spiel: erst einen Pin anlöten, bündig und parallel zur Kante ausrichten, dann den Rest.
 5. Buchsenleisten: 2 × 1×12 (T-Display), 2 × 1×7 (Pololu), 1 × 1×6 (INA219).
    Tipp: Modul einstecken, dann die Leisten löten. Sie stehen dann gerade und im richtigen Abstand.
 6. Elkos C1 und C3 (Polung!), Klemme J2, Q1 stehend (Lasche nach hinten, Kühlkörper nicht nötig).

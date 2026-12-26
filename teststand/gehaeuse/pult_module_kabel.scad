@@ -1,11 +1,14 @@
 // =====================================================================
 // Kabelprüfung Pult Rev M ↔ angedockte Flash-Halterung (nur Prüfung, kein Druckteil)
 // =====================================================================
-// Gesteckte Stecker an J6 (XHP-10), J5 (PHR-3) und J1 der Halterung (XHP-10) samt Biegebereich der
+// Gesteckte Stecker an J6 (Mini-SPOX), J5 (PHR-3) und J1 der Halterung (Mini-SPOX) samt Biegebereich der
 // Litzen, dazu die echte Halterung statt des Quaders halter_dummy(). Aufruf über tools/pruefe.py --modul.
 //
-// Steckermaße: JST-Datenblätter eXH.pdf und ePH.pdf, "Assembly layout, side entry type":
-//   XH: Buchse 11,5 mm tief, gesteckt 14,3 mm → Gehäuse steht 2,8 mm über die Buchsenkante; 27,3 × 5,7 mm
+// Mini-SPOX (Molex-Zeichnungen 52680001-SD und SD-5264-N): Buchse 22-05-7105, Gehäuse 50-37-5103.
+//   Steckseite 6,6 mm vor der Pinreihe (JST-XH: 7,6), Steckerende 11,6 mm davor (JST-XH: 10,4); Flansch 27,4 × 4,7 mm,
+//   Unterkante 0,22 mm über der Platine. Die Platinen haben weiter den JST-XH-Footprint: Bezug bleibt dessen
+//   Buchsenkante (7,6 mm). Davon aus reicht der Stecker 1,0 mm nach innen und 4,0 mm nach außen.
+// JST-PH (Datenblatt ePH.pdf, "Assembly layout, side entry type"):
 //   PH: Buchse  7,6 mm tief, gesteckt  9,6 mm → Gehäuse steht 2,0 mm über die Buchsenkante;  7,8 × 4,8 mm
 //
 // Lage der Halterung: "aussen" = Ist-Zustand, J1 zeigt vom Pult weg (LEDs zur Pultwand);
@@ -26,26 +29,26 @@ biege_l      = 8;         // Biegebereich der Litzen hinter dem Steckergehäuse
 kabel_d      = 6;         // Rundkabel
 kabel_r      = 10;        // Mindestbiegeradius innen
 
-/* [Stecker: Überstand ab Buchsenkante, Breite, Höhe, Litzenreihe] */
-xhp = [2.8, 27.3, 5.7, 22.5 + 1.9];
-phr = [2.0, 7.8, 4.8, 4.0 + 1.5];
+/* [Stecker: Überstand ab Bezugskante, Breite, Höhe, Litzenreihe, Unterkante über Platine, Beginn innerhalb der Kante] */
+spox = [4.0, 27.4, 4.7, 22.5 + 1.9, 0.22, 1.0];
+phr  = [2.0, 7.8, 4.8, 4.0 + 1.5, 0.3, 0];
 
 /* [Flash-Halterung: Maße aus flash_halterung_wagendecoder.scad, pruefe.py vergleicht sie mit dem Körper] */
 fh_l = 72.0;  fh_t = 39.4;  fh_h = 26.8;     // L, T, Boden + Basis + Deckel
 fh_boden = 2.0;                              // Bodenplatte liegt unter z = 0
 fh_achse = [36.4, 21.8];                     // Scharnierachse (y, z)
-j1_mitte = 36.0;                             // Mitte der XH-Buchse (x), Buchsenkante bündig mit y = T
-j1_z     = 5.6;                              // Unterkante der Buchse
+j1_mitte = 36.0;                             // Mitte von J1 (x), JST-XH-Bezugskante bündig mit y = T
+j1_z     = 5.6;                              // Oberseite der Adapterplatine
 
 // Buchsenkante = Courtyard abzüglich 0,5 mm
 j6_kante = kasten_flash[2] - 0.5;  j6_v = (kasten_flash[1] + kasten_flash[3]) / 2;
 j5_kante = kasten_updi[2] - 0.5;   j5_v = (kasten_updi[1] + kasten_updi[3]) / 2;
 
 // ------------------------------------------------------------------ Stecker (Pult, Platinenkoordinaten)
-module stecker_uv(kante, v, m) kasten_uv(kante, v - m[1] / 2, kante + m[0], v + m[1] / 2, 0.3, 0.3 + m[2]);
-module litzen_uv(kante, v, m) kasten_uv(kante + m[0] + 0.001, v - m[3] / 2, kante + m[0] + biege_l, v + m[3] / 2, 0.3, 0.3 + m[2]);
-module j6_stecker() pk() stecker_uv(j6_kante, j6_v, xhp);
-module j6_litzen()  pk() litzen_uv(j6_kante, j6_v, xhp);
+module stecker_uv(kante, v, m) kasten_uv(kante - m[5], v - m[1] / 2, kante + m[0], v + m[1] / 2, m[4], m[4] + m[2]);
+module litzen_uv(kante, v, m) kasten_uv(kante + m[0] + 0.001, v - m[3] / 2, kante + m[0] + biege_l, v + m[3] / 2, m[4], m[4] + m[2]);
+module j6_stecker() pk() stecker_uv(j6_kante, j6_v, spox);
+module j6_litzen()  pk() litzen_uv(j6_kante, j6_v, spox);
 module j5_stecker() pk() stecker_uv(j5_kante, j5_v, phr);
 module j5_litzen()  pk() litzen_uv(j5_kante, j5_v, phr);
 
@@ -60,8 +63,8 @@ module fh_unten() { fh_basis(); translate([0, 0, -fh_boden]) fh_bodenplatte(); }
 module fh_deckel() translate([0, fh_achse[0], fh_achse[1]]) rotate([-winkel, 0, 0])
     translate([0, -fh_achse[0], -fh_achse[1]]) fh_klappe();
 module halterung() dock_lage() { fh_unten(); fh_deckel(); }
-module j1_stecker() dock_lage() translate([j1_mitte - xhp[1] / 2, fh_t, j1_z + 0.3]) cube([xhp[1], xhp[0], xhp[2]]);
-module j1_litzen()  dock_lage() translate([j1_mitte - xhp[3] / 2, fh_t + xhp[0] + 0.001, j1_z + 0.3]) cube([xhp[3], biege_l - 0.001, xhp[2]]);
+module j1_stecker() dock_lage() translate([j1_mitte - spox[1] / 2, fh_t - spox[5], j1_z + spox[4]]) cube([spox[1], spox[0] + spox[5], spox[2]]);
+module j1_litzen()  dock_lage() translate([j1_mitte - spox[3] / 2, fh_t + spox[0] + 0.001, j1_z + spox[4]]) cube([spox[3], biege_l - 0.001, spox[2]]);
 
 // Mulde allein, um kanal/versatz_y verschoben (Ist-Zustand: 0)
 module mulde() translate([kanal, versatz_y, 0]) dock();
@@ -94,9 +97,9 @@ module rohr(p) for (i = [0 : len(p) - 2]) hull() for (q = [p[i], p[i + 1]]) tran
 function laenge(p, i = 0) = i >= len(p) - 1 ? 0 : norm(p[i + 1] - p[i]) + laenge(p, i + 1);
 function bogen(m, r, a0, a1, z0, z1, n = 10) = [for (i = [0 : n]) let(a = a0 + (a1 - a0) * i / n)
     [m[0] + r * cos(a), m[1] + r * sin(a), z0 + (z1 - z0) * i / n]];
-j6_p = concat([j6_kante + xhp[0]], welt(pcb_t - j6_v, 0.3 + xhp[2] / 2));      // Steckerende J6 (Welt)
-j1_x = j1_lage == "wand" ? hx - fh_t / 2 - xhp[0] : hx + fh_t / 2 + xhp[0];    // Steckerende J1
-j1_p = [j1_x, hy, boden + fh_boden + j1_z + 0.3 + xhp[2] / 2];
+j6_p = concat([j6_kante + spox[0]], welt(pcb_t - j6_v, spox[4] + spox[2] / 2));      // Steckerende J6 (Welt)
+j1_x = j1_lage == "wand" ? hx - fh_t / 2 - spox[0] : hx + fh_t / 2 + spox[0];    // Steckerende J1
+j1_p = [j1_x, hy, boden + fh_boden + j1_z + spox[4] + spox[2] / 2];
 hinten = hy + fh_l / 2;                                                        // hintere Stirnseite der Halterung
 // aussen: J6 → im Kanal nach hinten → hinter der Halterung nach rechts → außen nach vorn zu J1
 weg_aussen = let(x0 = j6_p[0], xk = x0 + r_m, yq = max(hinten + 2 + kabel_d / 2, j6_p[1] + 2 * r_m), xr = j1_p[0] + r_m)
@@ -115,18 +118,19 @@ weg = j1_lage == "wand" ? weg_wand : weg_aussen;
 
 // ------------------------------------------------------------------ Maße
 spalt = hx - fh_t / 2 - u_max;                       // Pultwand außen → Halterung
-bedarf_litzen = j6_kante + xhp[0] + biege_l - u_max; // Biegebereich 8 mm vor der Pultwand
-bedarf_kabel = j6_kante + xhp[0] + kabel_r + kabel_d - u_max;
+bedarf_litzen = j6_kante + spox[0] + biege_l - u_max; // Biegebereich 8 mm vor der Pultwand
+bedarf_kabel = j6_kante + spox[0] + kabel_r + kabel_d - u_max;
 if (teil == "kabel_masse") {
     echo(str("MASS Spalt Pultwand → Halterung: ", spalt));
-    echo(str("MASS Steckerende J6 gegen Wandaußenfläche (- = versenkt): ", j6_kante + xhp[0] - u_max));
+    echo(str("MASS Steckerende J6 gegen Wandaußenfläche (- = versenkt): ", j6_kante + spox[0] - u_max));
     echo(str("MASS Steckerende J5 gegen Wandaußenfläche (- = versenkt): ", j5_kante + phr[0] - u_max));
-    echo(str("MASS Luft J6-Stecker in der Wandöffnung je Seite (Breite): ", (kasten_flash[3] - kasten_flash[1] - 1 - xhp[1]) / 2));
+    echo(str("MASS Luft J6-Stecker in der Wandöffnung je Seite (Breite): ", (flash_oeffnung[1] - flash_oeffnung[0] - spox[1]) / 2));
+    echo(str("MASS Luft J6-Stecker über der Unterkante der Wandöffnung: ", spox[4] - flash_oeffnung[2]));
     echo(str("MASS Luft J5-Stecker in der Wandöffnung je Seite (Breite): ", (kasten_updi[3] - kasten_updi[1] - 1 - phr[1]) / 2));
-    echo(str("MASS Luft J1-Stecker über dem Muldenrand (Höhe): ", fh_boden + j1_z + 0.3 - dock_tiefe));
+    echo(str("MASS Luft J1-Stecker über dem Muldenrand (Höhe): ", fh_boden + j1_z + spox[4] - dock_tiefe));
     echo(str("MASS Platzbedarf vor der Pultwand, Litzen 8 mm: ", bedarf_litzen));
     echo(str("MASS Platzbedarf vor der Pultwand, Rundkabel R innen 10: ", bedarf_kabel));
-    echo(str("MASS Überstand J1-Stecker + Rundkabelbogen über die Halterung: ", xhp[0] + kabel_r + kabel_d));
+    echo(str("MASS Überstand J1-Stecker + Rundkabelbogen über die Halterung: ", spox[0] + kabel_r + kabel_d));
     echo(str("MASS Spiel Halterung in der Mulde je Seite, quer: ", (halter_b + 2 * spiel - fh_t) / 2));
     echo(str("MASS Spiel Halterung in der Mulde je Seite, längs: ", (halter_l + 2 * spiel - fh_l) / 2));
     echo(str("MASS Kabelauslass: Breite 10, Randhöhe ", dock_tiefe, ", Abstand zur Halterung ", spiel + dock_rand));
@@ -135,7 +139,7 @@ if (teil == "kabel_masse") {
     echo(str("MASS J6 Mitte (y, z): ", j6_p[1], ", ", j6_p[2], "   J1 Mitte: ", j1_p[1], ", ", j1_p[2]));
     echo(str("MASS Wanne gesamt: ", dock_x1 + kanal - u_min, " × ", max(wanne_y_max, wanne_y_min + 4 + versatz_y + halter_l + 2 * (dock_rand + spiel)) - wanne_y_min));
     echo(str("MASS Litzenluft (Biegebereich 8 mm bis Gegenseite): ", j1_lage == "wand"
-        ? spalt - bedarf_litzen - xhp[0] - biege_l : spalt - bedarf_litzen));
+        ? spalt - bedarf_litzen - spox[0] - biege_l : spalt - bedarf_litzen));
     echo(str("HALTER_SOLL ", fh_t, " ", fh_l, " ", fh_h));
     echo(str("KABEL_D ", kabel_d));
     echo(str("WEG ", weg));

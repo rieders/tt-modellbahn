@@ -3865,7 +3865,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C491718"
+		(property "LCSC" ""
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3877,7 +3877,7 @@
 				)
 			)
 		)
-		(property "MPN" "S10B-XH-A-1 (LCSC)"
+		(property "MPN" "MOLEX 22057105"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

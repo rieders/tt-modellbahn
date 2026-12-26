@@ -112,10 +112,10 @@ Pakets sind bewusst nicht übernommen.
 ## Block 6 – Adapterplatine Flash-Halterung
 
 **Erledigt und committet (23.12.):** `flash-halterung/hardware`
-- Platine 55 × 34,8 × 1,6 mm, nur THT: 5 Pogo-Pins P75 (Rohr 1,05 mm gemessen, Bohrung 1,20 mm), XH-10 wie J6 der Rev M, 4 Test-LEDs mit 470 Ω (optional),
+- Platine 55 × 34,8 × 1,6 mm, nur THT: 5 Pogo-Pins P75 (Rohr 1,05 mm gemessen, Bohrung 1,20 mm), 10-polige Buchse wie J6 der Rev M (seit 26.12. Molex Mini-SPOX 22-05-7105 statt JST-XH, Platine unverändert), 4 Test-LEDs mit 470 Ω (optional),
   Lötaugen für Stahlstifte. Pin-Lage aus `wagendecoder_mass.scad`. Leiterbahnen fest in `tools/platine.py` (kein Autorouter).
   ERC 0, DRC 0 Fehler (12 Druckwarnungen am Stecker), Gerber erzeugt.
-- Halterung: Adapterplatine auf Säulen der Bodenplatte, Basis führt nur die Pin-Köpfe, XH-Buchse hinten, Lötlehre als Druckteil.
+- Halterung: Adapterplatine auf Säulen der Bodenplatte, Basis führt nur die Pin-Köpfe, Buchse J1 hinten, Lötlehre als Druckteil.
 - Deckel über den Lötpads beider Enden ausgespart (2,5 mm), Litzen laufen nach vorn bzw. links heraus.
   `loetpads` neu in `wagendecoder_mass.scad`, geprüft durch `pruefe_mass.py`.
 - `tools/pruefe.py`: 5 Kollisionsprüfungen ohne Befund, Gegenproben schlagen an. STLs exportiert (`.gitignore` erlaubt sie jetzt).

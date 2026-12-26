@@ -2751,7 +2751,7 @@
 				)
 			)
 		)
-		(property "Value" "Pult (XH-10)"
+		(property "Value" "Pult (10-pol)"
 			(at 11.25 8.8 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2797,7 +2797,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C491718"
+		(property "LCSC" ""
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2808,7 +2808,7 @@
 				)
 			)
 		)
-		(property "MPN" "S10B-XH-A-1 (LCSC)"
+		(property "MPN" "MOLEX 22057105"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)

@@ -236,7 +236,7 @@ Preise brutto inkl. 19 % MwSt., Einzelstück, abgefragt am **2026-12-21** auf re
 | Teil | Bezugsquelle | ca. |
 |---|---|---|
 | J1 DC-Buchse 5,5/2,1 für Printmontage (DC-005, Footprint aus Rev A) | LCSC C84007 (DC-005C-20A) oder AliExpress; Reichelt hat nur Einbaubuchsen (HEBL 21) | 0,30 € |
-| J3 JST-XH-10, 90° (S10B-XH-A) | LCSC C491718, wie Rev A. Reichelt führt XH-10 nur gerade (JST XH10P ST, 0,28 €). | 0,40 € |
+| J3 JST-XH-10, 90° (S10B-XH-A) | LCSC C491718, wie Rev A. Reichelt führt XH-10 nur gerade (JST XH10P ST, 0,28 €). **Ersetzt (2026-12-26):** Molex Mini-SPOX 22-05-7105, Reichelt MOLEX 22057105, gleiches Lochbild. | 0,49 € |
 | J6 Qwiic JST-SH-4 (SMD) | LCSC C160404, nur falls bestückt | 0,25 € |
 
 **Schon vorhanden** (laut Rev-A-Stückliste): T-Display, Pololu, INA219, KY-040, Netzteil MW GST25E15 (15 V / 1,66 A), Einschmelzmuttern, M3-Schrauben.

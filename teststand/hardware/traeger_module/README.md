@@ -17,7 +17,7 @@ Rev M hat dieselbe Größe und dieselben Befestigungslöcher, das Pult-Gehäuse 
 | Platine | 100 × 72 mm, 2 Lagen, FR-4 1,6 mm, 1 oz, HASL bleifrei |
 | Befestigung | 4 × M3 wie Rev A: (4\|4), (96\|4), (4\|41,5), (96\|68) |
 | Eingang | 12–15 V DC, Buchse 5,5/2,1, PTC 1,6 A, Verpolschutz P-FET IRF4905 |
-| Gleis | Klemme RM 5,08 + Lötösen für 4-mm-Bananenbuchsen + Flash-Halterung (JST-XH 10) |
+| Gleis | Klemme RM 5,08 + Lötösen für 4-mm-Bananenbuchsen + Flash-Halterung (Molex Mini-SPOX 10-pol) |
 | Bedienung | KY-040 (Stiftleiste 1×5), I2C-Stiftleiste 1×4, UPDI (JST-PH 3) |
 | Anzeige | Power-LED, Duo-LED Gleisspannung (aus / gelb = DCC / rot-grün = Analog) |
 | Kosten | ca. 15 € Rohplatinen (5 Stück) + ca. 15 € Teile, ohne Module |

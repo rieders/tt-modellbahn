@@ -2436,7 +2436,7 @@
 		)
 		(uuid "13d1a11d-2431-5f31-badb-cb0759ccb74f")
 	)
-	(text "Flash-Halterung (JST-XH 10), TLED1–4 offen"
+	(text "Flash-Halterung (Mini-SPOX 10), TLED1–4 offen"
 		(exclude_from_sim no)
 		(at 20 160 0)
 		(effects
@@ -4319,7 +4319,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C491718"
+		(property "LCSC" ""
 			(at 38.1 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -4330,7 +4330,7 @@
 				)
 			)
 		)
-		(property "MPN" "S10B-XH-A-1 (LCSC)"
+		(property "MPN" "MOLEX 22057105"
 			(at 38.1 187.96 0)
 			(hide yes)
 			(show_name no)

@@ -1133,7 +1133,7 @@
 		)
 		(uuid "ac97ea6d-e028-54ec-8ee7-2853d02b5c86")
 	)
-	(text "Stecker zum Pult (JST-XH 10, 1:1 wie J6 Rev M)"
+	(text "Stecker zum Pult (Mini-SPOX 10, 1:1 wie J6 Rev M)"
 		(exclude_from_sim no)
 		(at 20 30 0)
 		(effects
@@ -2390,7 +2390,7 @@
 				)
 			)
 		)
-		(property "Value" "Pult (XH-10)"
+		(property "Value" "Pult (10-pol)"
 			(at 38.1 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2433,7 +2433,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C491718"
+		(property "LCSC" ""
 			(at 38.1 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -2444,7 +2444,7 @@
 				)
 			)
 		)
-		(property "MPN" "S10B-XH-A-1 (LCSC)"
+		(property "MPN" "MOLEX 22057105"
 			(at 38.1 58.42 0)
 			(hide yes)
 			(show_name no)

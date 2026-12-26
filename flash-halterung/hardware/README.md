@@ -1,13 +1,13 @@
 # Adapterplatine Flash-Halterung (Rev 1)
 
 Kleine Platine in der Basis der [Flash-Halterung](../README.md): Sie trägt die fünf Pogo-Pins, die Test-LEDs und die
-XH-10-Buchse zum Programmierpult. Nur THT, unbestückt bestellt, selbst gelötet.
+10-polige Buchse (Molex Mini-SPOX) zum Programmierpult. Nur THT, unbestückt bestellt, selbst gelötet.
 
 | | |
 |---|---|
 | Platine | 55 × 34,8 mm, 1,6 mm, 2 Lagen |
 | P1–P5 | Pogo-Pins P75, eingelötet, Bohrung 1,20 mm, Lage aus [`wagendecoder_mass.scad`](../../wagendecoder/hardware/wagendecoder_mass.scad) |
-| J1 | JST-XH 10-polig 90° (S10B-XH-A-1, LCSC C491718), Belegung wie J6 der Trägerplatine Rev M |
+| J1 | Molex Mini-SPOX 10-polig 90° (22-05-7105, Reichelt MOLEX 22057105), sitzt im JST-XH-Footprint; Belegung wie J6 der Trägerplatine Rev M |
 | D1–D4, R1–R4 | Test-LEDs 3 mm mit 470 Ω, **optional** |
 | S1, S2 | Lötaugen für Stahlstifte Ø 1,0 mm statt der gedruckten Passstifte, optional |
 | H1–H4 | 2,7 mm für die Zapfen der Bodenplatte |
@@ -28,7 +28,10 @@ Schaltplan: [`flash_adapter_schaltplan.pdf`](flash_adapter_schaltplan.pdf) · Te
 | 4 | GND | 9 | LED 4 |
 | 5 | VCC (3,3 V) | 10 | GND (LED-Masse) |
 
-Das Kabel verbindet Pin 1 mit Pin 1 usw. **Vor dem ersten Einstecken durchmessen:** Vertauscht läge Gleisspannung (12–15 V) auf UPDI, VCC oder den LED-Pins.
+**Einbaulage:** Steckseite zur Platinenkante, Pin 1 auf dem eckigen Pad. Andersherum passt die Buchse zwar in die Löcher, zeigt dann aber zur Platinenmitte.
+Die Löcher (0,95 mm) lassen dem 0,7-mm-Pin etwas Spiel: erst einen Pin anlöten, ausrichten, dann den Rest.
+
+Das Kabel verbindet Pin 1 mit Pin 1 usw. ([Aufbau, Zugentlastung, Crimpzange](../README.md#kabel-zum-pult)). **Vor dem ersten Einstecken durchmessen:** Vertauscht läge Gleisspannung (12–15 V) auf UPDI, VCC oder den LED-Pins.
 
 ## Festlegungen
 

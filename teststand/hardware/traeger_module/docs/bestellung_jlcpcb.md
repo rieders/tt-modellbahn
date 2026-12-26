@@ -52,6 +52,7 @@ Rev M hat **keine Bestückung** bei JLCPCB. Alle Teile werden selbst gelötet (s
 
 ## Zusammen mit Rev A und LCSC bestellen
 
-- Die DC-Buchse (DC-005C-20A, LCSC C84007) und die JST-XH-10-Buchse 90° (S10B-XH-A-1, LCSC C491718) gibt es nicht bei Reichelt. Sie stehen auch in der Rev-A-Stückliste (`../traeger_tdisplay/fertigung/traeger_tdisplay_tht_selbst.csv`).
+- Die DC-Buchse (DC-005C-20A, LCSC C84007) gibt es nicht bei Reichelt. Sie steht auch in der Rev-A-Stückliste (`../traeger_tdisplay/fertigung/traeger_tdisplay_tht_selbst.csv`).
 - Wenn Rev A und Rev M gleichzeitig bei JLCPCB bestellt werden, die LCSC-Teile im selben Zeitraum bei LCSC bestellen und beim Bezahlen „Combine shipping with JLCPCB order“ wählen. Dann fällt nur einmal Versand an.
-- Menge je Trägerplatine: 1 × C84007, 1 × C491718. Lieber 2–3 Stück bestellen, Stückpreis ca. 0,10–0,40 $.
+- J6 ist bei Rev M eine Molex Mini-SPOX 22-05-7105 von Reichelt (MOLEX 22057105), sie passt in den JST-XH-Footprint. Rev A bleibt bei der JST-XH.
+- Menge je Trägerplatine: 1 × C84007. Lieber 2–3 Stück bestellen, Stückpreis ca. 0,10–0,40 $.

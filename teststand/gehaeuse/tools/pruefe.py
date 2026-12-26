@@ -44,31 +44,33 @@ PRUEFUNGEN = {
     'kollision_halter': 'Flash-Halterung ↔ Wanne',
 }
 KABEL_PRUEFUNGEN = {   # Stecker und Biegebereich der Litzen (8 mm) in der Ist-Lage
-    'kabel_j6_stecker_wand': 'XHP-10 an J6 ↔ Pultwand/Mulde',
+    'kabel_j6_stecker_wand': 'Mini-SPOX an J6 ↔ Pultwand/Mulde',
     'kabel_j6_litzen_wand': 'Litzen an J6 ↔ Pultwand/Mulde',
-    'kabel_j6_halter': 'XHP-10 + Litzen an J6 ↔ Flash-Halterung',
+    'kabel_j6_halter': 'Mini-SPOX + Litzen an J6 ↔ Flash-Halterung',
     'kabel_j5_stecker_wand': 'PHR-3 an J5 ↔ Pultwand/Mulde',
     'kabel_j5_litzen_wand': 'Litzen an J5 ↔ Pultwand/Mulde',
     'kabel_j5_halter': 'PHR-3 + Litzen an J5 ↔ Flash-Halterung',
-    'kabel_j1_halter': 'XHP-10 + Litzen an J1 ↔ Flash-Halterung',
-    'kabel_j1_wanne': 'XHP-10 + Litzen an J1 ↔ Mulde/Pult',
+    'kabel_j1_halter': 'Mini-SPOX + Litzen an J1 ↔ Flash-Halterung',
+    'kabel_j1_wanne': 'Mini-SPOX + Litzen an J1 ↔ Mulde/Pult',
 }
 # Name: (Lage von J1, kanal, versatz_y, Klappdeckelwinkel)
 VARIANTEN = {
     'a) Kanal 15 mm': ('aussen', 11.5, 0, ()),
     'a) Kanal 18 mm': ('aussen', 14.5, 0, ()),
+    'a) Kanal 19,5 mm': ('aussen', 16, 0, ()),
     'b) gedreht, Kanal 15 mm': ('wand', 11.5, 0, (60, 100, 120)),
     'b) gedreht, Kanal 21 mm': ('wand', 17.5, 0, (60, 100, 120)),
+    'b) gedreht, Kanal 23,5 mm': ('wand', 20, 0, (60, 100, 120)),
     'b) gedreht, Kanal 23 mm, Mulde 24 mm nach hinten': ('wand', 19.5, 24, (60, 100, 120)),
 }
 KABEL_BILDER = [  # Datei, Teil, Projektion, Kamera, Definitionen
     ('pult_module_kabel_draufsicht.png', 'kabel_ansicht_weg', 'o', '125,15,20,0,0,0,330', ()),
     ('pult_module_kabel_schraeg.png', 'kabel_ansicht_weg', 'p', '125,15,15,50,0,150,330', ()),
-    ('pult_module_kabel_variante_a.png', 'kabel_ansicht_weg', 'o', '125,15,20,0,0,0,330', ('kanal=14.5',)),
-    ('pult_module_kabel_variante_a_schraeg.png', 'kabel_ansicht_weg', 'p', '125,15,15,50,0,150,330', ('kanal=14.5',)),
-    ('pult_module_kabel_variante_b.png', 'kabel_ansicht_weg', 'o', '125,15,20,0,0,0,330', ('kanal=17.5', 'j1_lage="wand"')),
+    ('pult_module_kabel_variante_a.png', 'kabel_ansicht_weg', 'o', '125,15,20,0,0,0,330', ('kanal=16',)),
+    ('pult_module_kabel_variante_a_schraeg.png', 'kabel_ansicht_weg', 'p', '125,15,15,50,0,150,330', ('kanal=16',)),
+    ('pult_module_kabel_variante_b.png', 'kabel_ansicht_weg', 'o', '125,15,20,0,0,0,330', ('kanal=20', 'j1_lage="wand"')),
     ('pult_module_kabel_variante_b_schraeg.png', 'kabel_ansicht_weg', 'p', '125,15,15,50,0,150,330',
-     ('kanal=17.5', 'j1_lage="wand"')),
+     ('kanal=20', 'j1_lage="wand"')),
 ]
 BILDER = [  # Datei, Teil, Kamera (7 Werte: Translation, Rotation, Abstand; 6 Werte: Auge, Ziel)
     ('pult_zusammenbau.png', 'zusammenbau', '70,30,20,58,0,25,420'),
@@ -143,7 +145,7 @@ def kabelweg(log, stls):
     erg = {}
     for name, stl in stls.items():
         # Am Steckerausgang liegt das Kabel zwangsläufig an: erste/letzte 4 mm ausnehmen. Der Pultkörper
-        # hat hier keine Öffnungen, das Kabel tritt aber aus der 27 mm breiten Flash-Öffnung aus: dort 14 mm.
+        # hat hier keine Öffnungen, das Kabel tritt aber aus der 28,5 mm breiten Flash-Öffnung aus: dort 14 mm.
         l = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(fein, axis=0), axis=1))])
         mitte = fein[(l > (14 if name == 'Pult' else 4)) & (l < l[-1] - 4)]
         m, p = abstand(mitte, dreiecke(stl))
@@ -169,7 +171,7 @@ def pruefe_kabel(tmp, pool, varianten):
         soll = [float(x) for x in re.search(r'HALTER_SOLL ([\d.]+) ([\d.]+) ([\d.]+)', log).groups()]
         if any(abs(a - b) > 0.05 for a, b in zip(ist, soll)):
             raise SystemExit(f'Flash-Halterung misst {ist}, pult_module_kabel.scad rechnet mit {soll}')
-        print(f'\nFlash-Halterung {ist[0]} × {ist[1]} × {ist[2]} mm, angedockt; Stecker nach JST-Datenblatt')
+        print(f'\nFlash-Halterung {ist[0]} × {ist[1]} × {ist[2]} mm, angedockt; Stecker nach Molex- und JST-Datenblatt')
         for z in re.findall(r'MASS (.*?)"', log):
             print('   ', z)
         for teil, text in KABEL_PRUEFUNGEN.items():

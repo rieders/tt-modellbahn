@@ -43,7 +43,7 @@ wand     = 2.2;
 boden    = 2.5;
 deckel_d = 2.5;
 rand_l   = 1.5;   // Platine → Innenwand links (USB-Buchse endet 0,5 mm vor der Außenfläche)
-rand_r   = 1.0;   // rechts (JST-XH/PH)
+rand_r   = 1.0;   // rechts (J6 Mini-SPOX, J5 JST-PH)
 rand_h   = 0.5;   // hinten (DC-Buchse, Klemmen)
 rand_v   = 30.0;  // vorn: Drehgeber KY-040, Bananenbuchsen, Deckeldome
 spiel    = 0.2;
@@ -200,6 +200,10 @@ module einsaetze_lokal() {
     }
 }
 
+// Wandöffnung für J6 (Molex Mini-SPOX 22-05-7105 mit Gehäuse 50-37-5103): v0, v1, w0, w1.
+// Flansch 27,4 mm breit → 28,5 mm. Die Stecker-Unterkante liegt nur 0,2 mm über der Platine → Öffnung ab w = -0,5.
+flash_oeffnung = [kasten_flash[1], kasten_flash[3], -0.5, 8.5];
+
 module oeffnungen_lokal() {
     // DC-Buchse (rund, senkrecht zur Rückwand)
     translate([pos_dc[0], V(0) - 1, dc_achse]) rotate([-90, 0, 0]) cylinder(d = 9.5, h = 20);
@@ -208,8 +212,8 @@ module oeffnungen_lokal() {
     // USB-C T-Display
     translate([u_min - 1, V(td_mitte_y) - usb_b / 2, td_w + td_pcb_d + usb_mitte - usb_h / 2])
         cube([td_usb_x - u_min + 1, usb_b, usb_h]);
-    // JST-XH Flash-Halterung und JST-PH UPDI (rechts)
-    kasten_uv(pcb_b - 3, kasten_flash[1] + 0.5, u_max + 1, kasten_flash[3] - 0.5, 0.3, 8.5);
+    // Mini-SPOX Flash-Halterung und JST-PH UPDI (rechts)
+    kasten_uv(pcb_b - 3, flash_oeffnung[0], u_max + 1, flash_oeffnung[1], flash_oeffnung[2], flash_oeffnung[3]);
     kasten_uv(pcb_b - 3, kasten_updi[1] + 0.5, u_max + 1, kasten_updi[3] - 0.5, 0.3, 7.5);
 }
 
@@ -227,7 +231,7 @@ module beschriftung_wand() {
 }
 
 module dock() {
-    // Andockplatz Flash-Halterung: Mulde am Boden rechts, Kabel nach hinten zur JST-XH-Öffnung
+    // Andockplatz Flash-Halterung: Mulde am Boden rechts, Kabel nach hinten zur J6-Öffnung
     y0 = wanne_y_min + 4;
     tl = halter_l + 2 * (dock_rand + spiel);
     difference() {
