@@ -2,9 +2,8 @@
 
 Stand 2026-12-07. Preise in USD und ohne Gewähr; maßgeblich ist der Rechner auf jlcpcb.com beim Bestellen.
 
-> **Achtung, Gerber veraltet (2026-12-31):** Pad 3 der DC-Buchse J1 (DC-005C, unbeschaltet) lag gespiegelt auf der falschen Seite.
-> Footprint und Platine sind korrigiert, die Dateien in `fertigung/` und die Layoutbilder in diesem Ordner noch **nicht**.
-> Vor einer Bestellung `python -I fertigung.py` und `python -I tools/layout_bilder.py` ausführen.
+> **Gerber aktuell, Stand ec14795+1** (2026-12-31): Fertigungsdaten, Layout- und Bestückungsbild passen zur Platine mit
+> korrigiertem Pad 3 der DC-Buchse J1.
 
 ## Dateien
 

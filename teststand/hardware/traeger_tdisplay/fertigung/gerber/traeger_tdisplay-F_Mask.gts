@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.8*%
-%TF.CreationDate,2026-12-07T19:47:41+01:00*%
+%TF.CreationDate,2026-12-31T16:02:07+01:00*%
 %TF.ProjectId,traeger_tdisplay,74726165-6765-4725-9f74-646973706c61,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-07 19:47:41*
+G04 Created by KiCad (PCBNEW 10.0.8) date 2026-12-31 16:02:07*
 %MOMM*%
 %LPD*%
 G01*
@@ -114,7 +114,7 @@ X113000000Y-113550000D03*
 D16*
 X113000000Y-106900000D03*
 D17*
-X117700000Y-111000000D03*
+X108300000Y-111000000D03*
 D11*
 X168175000Y-149500000D03*
 X169825000Y-149500000D03*

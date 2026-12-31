@@ -3,9 +3,8 @@
 **Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A fertig (ERC ohne Befund). Layout Rev A geroutet und nachgebessert (2026-12-07): DRC 0 Fehler, 0 offene Verbindungen, bestellfertig (siehe [Layout](#layout-rev-a) und [Bestellung](docs/bestellung_jlcpcb.md)).
 Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md)
 
-> **Achtung, Gerber veraltet (2026-12-31):** Pad 3 der DC-Buchse J1 (DC-005C, unbeschaltet) lag gespiegelt auf der falschen Seite.
-> Footprint und Platine sind korrigiert, die Dateien in `fertigung/` und die Layoutbilder in `docs/` noch **nicht**.
-> Vor einer Bestellung `python -I fertigung.py` und `python -I tools/layout_bilder.py` ausführen.
+> **Gerber aktuell, Stand ec14795+1** (2026-12-31): Fertigungsdaten, Layout- und Bestückungsbild passen zur Platine mit
+> korrigiertem Pad 3 der DC-Buchse J1.
 
 ## Blockschaltbild
 
@@ -257,7 +256,7 @@ python pruefe.py --lcsc  # zusätzlich LCSC-Nummern/Lager über die JLCPCB-API p
 |---|---|
 | ![Oberseite](docs/layout_rev_a_oben.png) | ![Unterseite](docs/layout_rev_a_unten.png) |
 
-Bestückungsdruck (3D-Ansicht aus `kicad-cli pcb render`): [`docs/bestueckung_rev_a_oben.png`](docs/bestueckung_rev_a_oben.png). Bestellung: [`docs/bestellung_jlcpcb.md`](docs/bestellung_jlcpcb.md).
+Bestückungsdruck (3D-Ansicht aus `kicad-cli pcb render --side top --quality high -w 2384 -h 1680`): [`docs/bestueckung_rev_a_oben.png`](docs/bestueckung_rev_a_oben.png). Bestellung: [`docs/bestellung_jlcpcb.md`](docs/bestellung_jlcpcb.md).
 
 Ablauf (KiCad-Python `"C:\Program Files\KiCad\10.0\bin\python.exe" -I …`, aus dem Projektordner):
 
