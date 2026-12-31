@@ -7,7 +7,8 @@ Ausgabe in fertigung/:
     gerber/ bzw. gerber_panel/      Gerber + Bohrdaten (Excellon, PTH/NPTH getrennt)
     lokpuffer[_panel]_gerber.zip    Upload-Datei für JLCPCB (ohne Bestückung)
     lokpuffer_lcsc_warenkorb.csv    Teile für ANZAHL Puffer (10 + 10 %), auf LCSC-Mindestmengen aufgerundet;
-                                    im LCSC-BOM-Tool hochladen (Spalten LCSC Part Number / Quantity)
+                                    im LCSC-BOM-Tool hochladen, nur LCSC-Nummer und Menge.
+                                    Bezeichner, Werte und Preise stehen in der Konsolenausgabe
 """
 import csv
 import math
@@ -35,7 +36,8 @@ ANZAHL = 11            # 10 Puffer + 10 % Reserve
 # LCSC-Mindestmengen und Preisstaffel (USD) – abgefragt 2026-12-22 über die LCSC-Produktschnittstelle.
 # Vor der Bestellung im Warenkorb kontrollieren; Preise ändern sich.
 LCSC_DATEN = {
-    'C109085': (1, [(1, 0.8124), (10, 0.6701), (30, 0.5692), (100, 0.4865)]),
+    'C427756': (1, [(1, 1.5137), (10, 1.24), (30, 1.0883), (100, 0.9184)]),       # Stand 2026-12-31
+    'C17414': (100, [(100, 0.0032), (1000, 0.0024)]),                              # Stand 2026-12-31
     'C14663': (100, [(100, 0.0045), (1000, 0.0035)]),
     'C173428': (50, [(50, 0.0158), (500, 0.013)]),
     'C25804': (100, [(100, 0.0017), (1000, 0.0013)]),
@@ -46,6 +48,8 @@ LCSC_DATEN = {
 }
 # Schaltplanteil → bei LCSC bestellbarer Ersatz mit gleichem Footprint (4 × 4 mm, Anschlüsse wie SWPA4030)
 ERSATZ = {'C83472': ('C167883', 'FNR4030S220MT')}
+# Von Hand nachgelötet, nicht im Schaltplan der Rev A: LCSC-Nummer → (Bezeichner, Wert, MPN)
+HANDTEILE = {'C17414': dict(refs=['R3'], wert='10k 0805', mpn='0805W8F1002T5E', fp='')}   # Entladewiderstand, PFLICHT
 HINWEIS = {'C167883': 'Ersatz für SWPA4030S220MT (C83472, bei LCSC nicht abrufbar): Cjiang FNR4030S220MT, 22 µH, '
                       '1,2 A, 292 mΩ, 4×4×3 mm. Flacher: FNR4020S220MT (C167838, 2 mm, 455 mΩ)'}
 
@@ -83,13 +87,12 @@ def preis(staffel, n):
 
 
 def warenkorb():
-    teile = stueckliste()
+    teile = {**stueckliste(), **HANDTEILE}
     ziel = os.path.join(AUS, PROJEKT + '_lcsc_warenkorb.csv')
     summe = 0.0
     with open(ziel, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['LCSC Part Number', 'Quantity', 'Manufacture Part Number', 'Customer Part Number',
-                    'Bedarf', 'Bezeichner', 'Wert', 'Stückpreis USD', 'Summe USD', 'Hinweis'])
+        w.writerow(['LCSC Part Number', 'Quantity'])
         for lcsc, t in sorted(teile.items(), key=lambda kv: kv[1]['refs'][0]):
             bedarf = len(t['refs']) * ANZAHL
             if lcsc in ERSATZ:
@@ -99,8 +102,9 @@ def warenkorb():
             menge = int(math.ceil(menge / mind) * mind) if mind > 1 else menge
             pr = preis(staffel, menge)
             summe += pr * menge
-            w.writerow([lcsc, menge, t['mpn'] or t['wert'], 'Lokpuffer ' + ' '.join(t['refs']), bedarf,
-                        ' '.join(t['refs']), t['wert'], f'{pr:.4f}', f'{pr * menge:.2f}', HINWEIS.get(lcsc, '')])
+            w.writerow([lcsc, menge])
+            print(f'  {lcsc:>8} {menge:4} (Bedarf {bedarf:3})  {" ".join(t["refs"]):12} {t["wert"]:10} '
+                  f'{t["mpn"]:16} {pr:.4f} {pr * menge:6.2f} USD  {HINWEIS.get(lcsc, "")}')
     print(f'LCSC-Warenkorb für {ANZAHL} Puffer: {len(teile)} Positionen, ca. {summe:.2f} USD (ohne Versand) '
           f'→ {os.path.relpath(ziel, HIER)}')
 

@@ -23,8 +23,9 @@ mit einem normalen Lötkolben gut zu löten. Lageplan: [`../hardware/docs/bestue
 | unten | D1 | B5819W (Schottky) | SOD-123 | **Kathodenring** zeigt von den Lötpads weg (siehe Plan) |
 | unten | Q1 | BC817-40 | SOT-23 | zwei Beine (B, E) zeigen von den Lötpads weg, das einzelne Bein (C) zu R1 |
 | unten | R1 | 100 Ω 1 W | 2512 | – |
-| oben | C2–C5 | 100 µF/16 V POSCAP | 7343 | **Pluspol links** (zu den Lötpads); beim POSCAP markiert der Strich den **Pluspol** |
+| oben | C2–C5 | 100 µF/20 V POSCAP (Panasonic 20TQC100MD2, LCSC C427756) | 7343, 1,9 mm hoch | **Pluspol links** (zu den Lötpads); beim POSCAP markiert der Strich den **Pluspol** |
 | oben | L1 | 22 µH (SWPA4030S220MT oder Ersatz FNR4030S220MT / flach FNR4020S220MT) | 4 × 4 mm | – |
+| oben | **R3** | **10 kΩ, 1/8 W – Pflicht**, kein eigener Platz auf Rev A, siehe [Schritt 7](#3-oberseite) | 0805 | – |
 
 Achtung Verwechslungsgefahr: Bei den Dioden markiert der Ring die **Kathode**, beim POSCAP der Strich den **Pluspol (Anode)**.
 
@@ -60,16 +61,29 @@ Sichtprüfung mit Lupe: keine Brücken, alle Lötstellen glänzend.
 
 6. **C2 … C5**: Pluspol (Strich) links zu den Lötpads. Erst ein Pad vorverzinnen, Kondensator anlegen, festlöten,
    dann das zweite Pad. Die großen Pads hängen an den Sammelschienen und brauchen etwas mehr Hitze.
-7. **L1** zuletzt (höchstes Teil, nimmt viel Wärme auf): Flussmittel auf beide Pads, mit reichlich Zinn löten.
+7. **R3 (10 kΩ, 0805) – Pflicht, nicht weglassen!** Entladewiderstand zwischen VCAP und GND.
+   Ohne ihn lädt der Sperrstrom von D1 die Kondensatoren langsam über die Begrenzung hinaus, im ungünstigsten Fall bis fast auf VS.
+   - **Platz:** in der Lücke zwischen **C2 und C3**. Dort liegen der Minuspol von C2 (rechtes Pad, **GND**) und der Pluspol von C3
+     (linkes Pad, **VCAP**) nur 1,1 mm auseinander, genau die Länge für einen 0805. Einbaurichtung egal.
+   - Erst C2 und C3 fertig löten, mit wenig Zinn an den beiden Innenseiten. Flussmittel in die Lücke, R3 flach und mittig auf die beiden
+     Pads legen, ein Ende anheften, das andere löten, das erste nachlöten. Die Spitze seitlich vom Platinenrand her in die Lücke führen.
+   - R3 bleibt niedriger als die Kondensatoren und liegt über der Trennlinie: also erst kürzen, dann bestücken.
+   - Nur der Lack trennt R3 von der Massefläche darunter. Nicht daran kratzen.
+   - **Gekürzt auf 1 Kondensator** (C3 fehlt): bedrahteten 10 kΩ 1/8 W seitlich neben C2 legen, ein Draht ans Pluspol-Pad (links),
+     einer ans Minuspol-Pad (rechts) von C2. Drähte isolieren, der linke darf L1 nicht berühren.
+8. **L1** zuletzt (höchstes Teil, nimmt viel Wärme auf): Flussmittel auf beide Pads, mit reichlich Zinn löten.
 
 ## 4. Prüfen vor dem Einbau
 
 1. Multimeter (Durchgang/Widerstand): kein Kurzschluss zwischen J1 (+) und J2 (–) und zwischen dem Pluspol von C2 und J2.
    Die Kondensatoren laden sich beim Messen langsam auf – der Wert steigt, das ist normal.
-2. Labornetzteil an J1 (+) / J2 (–): 16 V, Strombegrenzung 300 mA. Erwartet: am Pluspol von C2 **11,7–13,0 V**
-   (typ. ca. 12,3 V); der Ladestrom-Stoß (max. ca. 160 mA) klingt in < 0,5 s ab, danach < 1 mA.
-3. Netzteil abschalten: Spannung an J1 bleibt kurz stehen und sinkt über eine Last (1 kΩ) ab – D1 leitet.
-4. Netzteil verpolt? Nicht anschließen – Kondensatoren und Q1 vertragen keine Verpolung.
+2. **R3 prüfen:** rote Messspitze an den Pluspol von C2, schwarze an J2 (–). Nach dem Aufladen muss das Messgerät bei **ca. 10 kΩ** stehen bleiben.
+   Steigt der Wert deutlich darüber, fehlt R3 oder hat keinen Kontakt. Dann nicht einbauen.
+3. Labornetzteil an J1 (+) / J2 (–): 16 V, Strombegrenzung 300 mA. Erwartet: am Pluspol von C2 **11,7–13,1 V**
+   (typ. ca. 12,3 V); der Ladestrom-Stoß (max. ca. 160 mA) klingt in < 0,5 s ab, danach ca. 1,5 mA (davon ca. 1,2 mA durch R3).
+   Nach 5 Minuten noch einmal messen: Die Spannung darf nicht weiter steigen.
+4. Netzteil abschalten: Spannung an J1 bleibt kurz stehen und sinkt über eine Last (1 kΩ) ab – D1 leitet.
+5. Netzteil verpolt? Nicht anschließen – Kondensatoren und Q1 vertragen keine Verpolung.
 
 ## 5. Einbau in die Lok
 

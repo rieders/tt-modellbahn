@@ -4,27 +4,29 @@
 >
 > Stiftleisten, Gehäuse und Crimpkontakte für das Kabel Pult ↔ Halterung (Molex Mini-SPOX) kommen in jedem Fall von Reichelt, siehe unten.
 
-Stand 2026-12-25. Ein Anbieter: **LCSC**. Reicht für 1 Pult (Trägerplatine Rev M), 1 Adapterplatine und 11 Lokpuffer.
+Stand 2026-12-25, Lokpuffer-Kondensatoren und R3 vom 2026-12-31. Ein Anbieter: **LCSC**. Reicht für 1 Pult (Trägerplatine Rev M), 1 Adapterplatine und 11 Lokpuffer.
 Der Wagendecoder kommt bestückt und braucht nichts.
 
-Upload im LCSC-BOM-Tool: [`bestellliste_lcsc.csv`](bestellliste_lcsc.csv) (33 Positionen, ca. **46,34 $** ohne Versand, Steuer und Zoll).
-Preise und Lagerbestand aus der JLCPCB-Teile-API vom 2026-12-25 (Preis der kleinsten Menge). Bei LCSC können Preis, Bestand und Mindestmenge abweichen.
+Upload im LCSC-BOM-Tool: [`bestellliste_lcsc.csv`](bestellliste_lcsc.csv) (34 Positionen, ca. **59,24 $** ohne Versand, Steuer und Zoll).
+Preise und Lagerbestand aus der JLCPCB-Teile-API vom 2026-12-25 (Preis der kleinsten Menge); C427756 und C17414 von LCSC, 2026-12-31, Preis der Bestellmenge. Bei LCSC können Preis, Bestand und Mindestmenge abweichen.
 
-## Teil A: Lokpuffer und DC-Buchse (40,77 $)
+## Teil A: Lokpuffer und DC-Buchse (53,67 $)
 
-Diese neun Positionen standen schon in [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellung_lcsc_warenkorb.csv).
-**Falls sie mit den Platinen bestellt wurden, die ersten neun Zeilen aus der CSV löschen.**
+Diese zehn Positionen stehen auch in [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellung_lcsc_warenkorb.csv).
+**Falls sie mit den Platinen bestellt wurden, die ersten zehn Zeilen aus der CSV löschen.** Nur für die Lokpuffer reicht
+[`lokpuffer_lcsc_warenkorb.csv`](../lokpuffer/hardware/fertigung/lokpuffer_lcsc_warenkorb.csv). Immer nur **eine** der drei Listen hochladen, sonst sind die Teile doppelt.
 
 | LCSC | Teil | Hersteller-Nr. | Wofür | Bedarf | Bestellen | $ | Hinweis |
 |---|---|---|---|---|---|---|---|
 | C14663 | 100n | 100n | Lokpuffer C1 | 11 | **100** | 0.42 |  |
-| C109085 | 100µ/16V | 16TQC100MYF | Lokpuffer C2 C3 C4 C5 | 44 | **44** | 35.31 |  |
+| C427756 | 100µ/20V | 20TQC100MD2 | Lokpuffer C2 C3 C4 C5 | 44 | **44** | 47.89 |  |
 | C8598 | B5819W | B5819W | Lokpuffer D1 | 11 | **20** | 0.47 |  |
 | C173428 | BZT52C13 | BZT52C13 | Lokpuffer D2 | 11 | **50** | 0.78 |  |
 | C167883 | 22µH | FNR4030S220MT | Lokpuffer L1 | 11 | **20** | 1.11 |  |
 | C52801 | BC817-40 | BC817-40 | Lokpuffer Q1 | 11 | **50** | 0.68 |  |
 | C35218 | 100R 1W | 100R 1W | Lokpuffer R1 | 11 | **20** | 0.68 |  |
 | C25804 | 10k | 10k | Lokpuffer R2 | 11 | **100** | 0.14 |  |
+| C17414 | 10k 0805 | 0805W8F1002T5E | Lokpuffer R3 | 11 | **100** | 0.32 | Pflicht, Handlötung |
 | C84007 | DC-005C-20A | DC-005C-20A | Rev M J1 | 1 | **5** | 1.17 |  |
 
 ## Teil B: Trägerplatine Rev M, UPDI-Kabel, Adapterplatine (5,57 $)

@@ -66,7 +66,7 @@ GND ist der Minuspol des Gleichrichters. Die LED-Vorwiderstände sitzen extern, 
 | Gate-Pulldown | 5 × 100 k | 0402 | C25741 | **Basic** | | | Ausgänge und ACK bleiben aus, bis die Firmware läuft (Flashen über VCC) |
 | UPDI-Serienwiderstand | 4,7 k | 0402 | C25900 | **Basic** | | | wie Teststand |
 
-**Nicht** auf der Platine (Begründung unter „Puffer“): POSCAP 16TQC100MYF, Drossel SWPA4030, 100 Ω / 1 W, BC817-40, BZT52C15. Diese Teile kommen aus der Lokpuffer-Liste.
+**Nicht** auf der Platine (Begründung unter „Puffer“): POSCAP 20TQC100MD2, Drossel SWPA4030, 100 Ω / 1 W, BC817-40, BZT52C15. Diese Teile kommen aus der Lokpuffer-Liste.
 
 Extended-Teile mit Ladegebühr (je ca. 3 USD pro Auftrag): **nur der ATtiny1616 und der 150-Ω-Widerstand.**
 

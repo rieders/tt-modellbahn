@@ -22,11 +22,11 @@ PAD = 'TestPoint:TestPoint_Pad_2.0x2.0mm'                  # Lötpad für Litze,
 # ------------------------------------------------------------------ Gemeinsame Bauteile (Lokpuffer + Wagendecoder)
 # Über die JLCPCB-Teile-API geprüft (pruefe.py --lcsc). Liste auch in ../../README.md und wagendecoder/README.md.
 LCSC = {
-    'POSCAP': 'C109085',     # Panasonic 16TQC100MYF, Polymer-Tantal 100 µF / 16 V, 7343-20
+    'POSCAP': 'C427756',     # Panasonic 20TQC100MD2, Polymer-Tantal 100 µF / 20 V, 7343-20 (Größe D2, 1,9 mm)
     'L22u': 'C83472',        # Sunlord SWPA4030S220MT, 22 µH, 1,3 A, 0,29 Ω, 4 × 4 × 3 mm
     'R100_2512': 'C35218',   # 100 Ω 1 W 2512, 1 %
     'BC817': 'C52801',       # Nexperia BC817-40,215, NPN 45 V / 500 mA
-    'Z13': 'C173428',        # BZT52C13, 12,35–13,65 V, SOD-123 (Abstand zur 16-V-Nennspannung der POSCAPs)
+    'Z13': 'C173428',        # BZT52C13, 12,35–13,65 V, SOD-123 (VCAP max. ca. 13,5 V, 20-V-POSCAPs)
     'B5819W': 'C8598',       # Schottky 1 A / 40 V, SOD-123 (Basic, auch auf der Trägerplatine)
     '10k': 'C25804',         # 0603 (Basic)
     '100n': 'C14663',        # 0603 X7R 50 V (Basic)
@@ -45,8 +45,8 @@ def pad(net, wert):
 
 
 def poscap(dnp=False):
-    return Part(ref('C'), 'Device:C_Polarized', '100µ/16V', {1: 'VCAP', 2: 'GND'}, C7343, LCSC['POSCAP'],
-                dnp=dnp, mpn='16TQC100MYF')
+    return Part(ref('C'), 'Device:C_Polarized', '100µ/20V', {1: 'VCAP', 2: 'GND'}, C7343, LCSC['POSCAP'],
+                dnp=dnp, mpn='20TQC100MD2')
 
 
 # ------------------------------------------------------------------ Anschluss
@@ -72,15 +72,17 @@ C_PUF = [poscap() for _ in range(4)]           # Variante a: 4 Plätze, durch Tr
 blatt = Sheet('Puffer', 'puffer.kicad_sch', 2, [
     Block('Anschluss am Decoder (nur VS und GND)', 20, 40, 100, [J_VS, J_GND]),
     Block('Entkopplung und Ladestrombegrenzung', 130, 40, 150, [L1, R_LADE, D_ENT]),
-    Block('Spannungsbegrenzung ca. 12,3 V (max. 13,0 V)', 130, 110, 150, [Q1, R_B, D_Z, C_B]),
-    Block('Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 16 V (kürzbar)', 20, 175, 200, C_PUF),
+    Block('Spannungsbegrenzung ca. 12,3 V (warm max. ca. 13,5 V)', 130, 110, 150, [Q1, R_B, D_Z, C_B]),
+    Block('Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 20 V (kürzbar)', 20, 175, 200, C_PUF),
     Block('Power-Flag (ERC)', 300, 40, 60, [Part('#FLG01', 'power:PWR_FLAG', 'PWR_FLAG', {1: 'GND'}, in_bom=False)]),
 ], notes=[(20, 240,
            'Laden: VS → L1 → R1 (100 Ω) → Q1 (Emitterfolger) → VCAP. Q1 begrenzt VCAP auf U_Z − U_BE ≈ 12,3 V\n'
-           '(D2 BZT52C13: 12,35–13,65 V → VCAP 11,7–13,0 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\n'
+           '(D2 BZT52C13: 12,35–13,65 V → VCAP 11,7–13,1 V, warm bis ca. 13,5 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\n'
            'zum ACK-Impuls oder in die Asymmetrie-Messung. Erst wenn VS unter VCAP − 0,4 V fällt, speist D1 den Decoder.\n'
            'L1 entkoppelt die Kondensatoren für schnelle Vorgänge (DCC-Flanken, Motor-PWM, ABC-Erkennung).\n'
-           'Rev A, Variante a: 4 Kondensatorplätze, an den Trennlinien auf 3, 2 oder 1 Kondensator kürzbar.')])
+           'Rev A, Variante a: 4 Kondensatorplätze, an den Trennlinien auf 3, 2 oder 1 Kondensator kürzbar.\n'
+           'PFLICHT, von Hand nachlöten (Rev A ohne Platz dafür): R3 10 k von VCAP nach GND. Ohne R3 lädt der Sperrstrom\n'
+           'von D1 die Kondensatoren über die Begrenzung hinaus. Einbau: docs/aufbau.md. Ab Rev B auf der Platine.')])
 
 BLAETTER = [blatt]
 ROOT_BLOCKS = []

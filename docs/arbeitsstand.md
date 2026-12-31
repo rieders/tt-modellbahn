@@ -101,6 +101,10 @@ Bestückungsplan mit Pin 1/Kathoden: `wagendecoder/hardware/rev1/docs/bestueckun
 Drossel-Ersatz bei LCSC: FNR4030S220MT (C167883) im Warenkorb, flach FNR4020S220MT (C167838) als Option. Bauhöhe 5,2 / 2,7 mm passt.
 Committet als „Lokpuffer Rev A: Layout, Panel, Aufbau“.
 
+**Geändert 31.12.:** Platinen Rev A sind bestellt, KW 52/2026. C2–C5 jetzt 20TQC100MD2 (100 µF/20 V, C427756) statt 16TQC100MYF, D2 bleibt BZT52C13.
+Entladewiderstand R3 10 k (VCAP → GND) ist Pflicht und wird von Hand nachgelötet. LCSC-Warenkorb ca. 53 USD.
+**TODO Rev B:** R3 ins Layout aufnehmen (Details: `lokpuffer/README.md`).
+
 ## Block 5 – Licht- und Soundknoten Rev 2 (zurückgestellt)
 
 **Entschieden (23.12.):** Rev 2 wird erst nach Aufbau und Test von Rev 1 weiterentwickelt und kommt **nicht** in die Sammelbestellung.
@@ -127,7 +131,7 @@ Pakets sind bewusst nicht übernommen.
 **Erledigt und committet (23.12.):** `docs/sammelbestellung_jlcpcb.md` (Rev M, Wagendecoder, Lokpuffer, Adapter; ohne Lichtknoten Rev 2)
 und `docs/sammelbestellung_lcsc_warenkorb.csv`. Grob 135–185 € inkl. Versand und Abgaben, Rohplatinen und Versand geschätzt.
 
-**Nächster Schritt:** STOPP – Nutzer prüft und bestellt selbst.
+**Platinen bestellt, KW 52/2026:** Rev M, Wagendecoder (mit SMT-Bestückung), Lokpuffer, Adapterplatine Flash-Halterung.
 **Panel-Bestückung (23.12.):** In der JLCPCB-Vorschau lagen BOM/CPL der Einzelplatine auf dem Panel-Gerber. Eindeutig benannte Dateien
 `wagendecoder_panel_bom_v2.csv` / `_cpl_v4.csv` erzeugt (150 Teile; v3: U1 um 180° korrigiert, v4: U1 um X −0,62 mm verschoben), geprüft mit `tools/panel_pruefung.py`,
 auch gegen die Pinlage der JLCPCB-Bibliothek. Neu hochladen und Vorschau vergleichen.

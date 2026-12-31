@@ -31,7 +31,7 @@ Die Auswahl ist vorläufig, bis der Schaltplan für Rev 1 steht.
 
 | Bauteil | Typ | LCSC | Einsatz im Wagendecoder |
 |---|---|---|---|
-| 100 µF / 16 V Polymer-Tantal | Panasonic POSCAP 16TQC100MYF (7343-20) | C109085 | Pufferkondensator |
+| 100 µF / 20 V Polymer-Tantal | Panasonic POSCAP 20TQC100MD2 (7343-20) | C427756 | Pufferkondensator |
 | Drossel 22 µH | Sunlord SWPA4030S220MT | C83472 | Entkopplung Puffer (optional) |
 | 100 Ω 1 W | 25121WF1000T4E (2512) | C35218 | Ladestrombegrenzung |
 | NPN | BC817-40,215 | C52801 | Spannungsbegrenzung Puffer (Emitterfolger) |

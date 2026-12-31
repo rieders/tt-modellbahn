@@ -84,6 +84,14 @@ def seite(ax, teile, unten):
             ax.text(px, py - 0.6 if py > 1 else py + 0.75, f'1 {PIN1_NAME.get(ref, "")}', color='red', fontsize=6.5,
                     ha='center', fontweight='bold', zorder=8,
                     bbox=dict(facecolor='white', edgecolor='none', pad=0.5, alpha=0.85))
+    if not unten:      # R3 (Handlötung, nicht im Layout der Rev A): 0805 zwischen C2 (–) und C3 (+)
+        c2 = next(p for t in teile if t['ref'] == 'C2' for p in t['pads'] if p['nr'] == '2')
+        c3 = next(p for t in teile if t['ref'] == 'C3' for p in t['pads'] if p['nr'] == '1')
+        assert c2['netz'] == 'GND' and c3['netz'] == 'VCAP'
+        mx, my = (c2['b'][0] + c3['a'][0]) / 2, c2['pos'][1]
+        ax.add_patch(Rectangle((mx - 1.0, my - 0.625), 2.0, 1.25, facecolor='#222', edgecolor='red', lw=1.2, zorder=10))
+        ax.text(mx, my, 'R3\n10k', ha='center', va='center', fontsize=5.5, color='white', fontweight='bold', zorder=11,
+                linespacing=0.95)
     for x in (18.9, 28.7, 38.5):
         ax.plot([x, x], [0, B], ls='--', color='#ddd', lw=0.8, zorder=9)
     ax.set_title('Oberseite' if not unten else 'Unterseite (gespiegelt: Platine umgedreht, Lötpads rechts)', fontsize=10)
@@ -101,7 +109,7 @@ def main():
     fig, (ao, au) = plt.subplots(2, 1, figsize=(16, 5.6), dpi=200)
     seite(ao, teile, False)
     seite(au, teile, True)
-    fig.suptitle('Lokpuffer Rev A – Bestückungsplan (rot: + Pluspol, K Kathode, 1 Basis Q1; gestrichelt: Trennlinien)',
+    fig.suptitle('Lokpuffer Rev A – Bestückungsplan (rot: + Pluspol, K Kathode, 1 Basis Q1; gestrichelt: Trennlinien; R3 = Pflicht, von Hand)',
                  fontsize=11)
     ziel = os.path.join(PROJ, 'docs', 'bestueckungsplan.png')
     os.makedirs(os.path.dirname(ziel), exist_ok=True)

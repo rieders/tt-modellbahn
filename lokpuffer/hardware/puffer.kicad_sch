@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "Lokpuffer für D&H-Decoder – Puffer")
-		(date "2026-12-22")
+		(date "2026-12-31")
 		(rev "A")
 		(company "tt-modellbahn / Lokpuffer")
 		(comment 1 "Spur TT – unbestückt, Handlötung")
@@ -1592,9 +1592,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 16 V (kürzbar)"
+	(text "Spannungsbegrenzung ca. 12,3 V (warm max. ca. 13,5 V)"
 		(exclude_from_sim no)
-		(at 20 175 0)
+		(at 130 110 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1602,7 +1602,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "16911259-dd38-5cb4-8081-e21b8c143428")
+		(uuid "35bfc6b6-982b-5c6b-9944-6bbadf613e3f")
 	)
 	(text "Entkopplung und Ladestrombegrenzung"
 		(exclude_from_sim no)
@@ -1616,7 +1616,7 @@
 		)
 		(uuid "40d9ba84-a4bd-570b-aa1c-a22fdafbfba1")
 	)
-	(text "Laden: VS → L1 → R1 (100 Ω) → Q1 (Emitterfolger) → VCAP. Q1 begrenzt VCAP auf U_Z − U_BE ≈ 12,3 V\n(D2 BZT52C13: 12,35–13,65 V → VCAP 11,7–13,0 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\nzum ACK-Impuls oder in die Asymmetrie-Messung. Erst wenn VS unter VCAP − 0,4 V fällt, speist D1 den Decoder.\nL1 entkoppelt die Kondensatoren für schnelle Vorgänge (DCC-Flanken, Motor-PWM, ABC-Erkennung).\nRev A, Variante a: 4 Kondensatorplätze, an den Trennlinien auf 3, 2 oder 1 Kondensator kürzbar."
+	(text "Laden: VS → L1 → R1 (100 Ω) → Q1 (Emitterfolger) → VCAP. Q1 begrenzt VCAP auf U_Z − U_BE ≈ 12,3 V\n(D2 BZT52C13: 12,35–13,65 V → VCAP 11,7–13,1 V, warm bis ca. 13,5 V). Liegt VS darüber, sperrt D1: der Puffer liefert nichts\nzum ACK-Impuls oder in die Asymmetrie-Messung. Erst wenn VS unter VCAP − 0,4 V fällt, speist D1 den Decoder.\nL1 entkoppelt die Kondensatoren für schnelle Vorgänge (DCC-Flanken, Motor-PWM, ABC-Erkennung).\nRev A, Variante a: 4 Kondensatorplätze, an den Trennlinien auf 3, 2 oder 1 Kondensator kürzbar.\nPFLICHT, von Hand nachlöten (Rev A ohne Platz dafür): R3 10 k von VCAP nach GND. Ohne R3 lädt der Sperrstrom\nvon D1 die Kondensatoren über die Begrenzung hinaus. Einbau: docs/aufbau.md. Ab Rev B auf der Platine."
 		(exclude_from_sim no)
 		(at 20 240 0)
 		(effects
@@ -1639,9 +1639,9 @@
 		)
 		(uuid "55a98346-2e83-5192-9c76-055da71002b7")
 	)
-	(text "Spannungsbegrenzung ca. 12,3 V (max. 13,0 V)"
+	(text "Pufferkondensatoren Polymer-Tantal 4 × 100 µF / 20 V (kürzbar)"
 		(exclude_from_sim no)
-		(at 130 110 0)
+		(at 20 175 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1649,7 +1649,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a80fc194-cef0-5e60-a52a-ea03505639d5")
+		(uuid "a7d74755-2903-5aa8-abac-29181f40e400")
 	)
 	(text "Anschluss am Decoder (nur VS und GND)"
 		(exclude_from_sim no)
@@ -2450,7 +2450,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 52.07 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2493,7 +2493,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -2504,7 +2504,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 52.07 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -2860,7 +2860,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 38.1 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2903,7 +2903,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 38.1 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -2914,7 +2914,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 38.1 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3360,7 +3360,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 66.04 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3403,7 +3403,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 66.04 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3414,7 +3414,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 66.04 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3822,7 +3822,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 24.13 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3865,7 +3865,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 24.13 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -3876,7 +3876,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 24.13 199.39 0)
 			(hide yes)
 			(show_name no)

@@ -68,7 +68,7 @@ def projekt_dateien():
 def main():
     lib = Library()
     projekt_dateien()
-    w = Writer(lib, uid('root'), 'Lokpuffer für D&H-Decoder', 'A', '2026-12-22',
+    w = Writer(lib, uid('root'), 'Lokpuffer für D&H-Decoder', 'A', '2026-12-31',
                'tt-modellbahn / Lokpuffer', ['Spur TT – unbestückt, Handlötung', 'Erzeugt aus tools/schaltung.py'])
     uuids = [uid('sheet/' + s.filename) for s in sch.BLAETTER]
     for s, u in zip(sch.BLAETTER, uuids):

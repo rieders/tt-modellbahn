@@ -264,7 +264,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -310,7 +310,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -322,7 +322,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -486,7 +486,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -532,7 +532,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -544,7 +544,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1040,7 +1040,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1086,7 +1086,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1098,7 +1098,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1262,7 +1262,7 @@
 				)
 			)
 		)
-		(property "Value" "100µ/16V"
+		(property "Value" "100µ/20V"
 			(at 0 3.1 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1308,7 +1308,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C109085"
+		(property "LCSC" "C427756"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1320,7 +1320,7 @@
 				)
 			)
 		)
-		(property "MPN" "16TQC100MYF"
+		(property "MPN" "20TQC100MD2"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

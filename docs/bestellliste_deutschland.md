@@ -73,14 +73,15 @@ Mengen je Puffer; für 11 Puffer mal 11.
 
 | Teil | je Puffer | Händler | Artikel | Bemerkung |
 |---|---|---|---|---|
-| C2–C5 POSCAP 16TQC100MYF | 4 | RS Components (Frankfurt) | [179-3366](https://de.rs-online.com/web/p/polymerkondensatoren/1793366) | ca. 1,44 € je Stück, vermutlich netto; Bestand und Packungsgröße prüfen |
+| C2–C5 POSCAP 20TQC100MD2 | 4 | RS Components | [240-3743](https://uk.rs-online.com/web/p/tantalum-capacitors/2403743P) | Preis nur bei RS UK gefunden: 50 Stück 75,70 £ netto; Preis, Bestand und Packungsgröße in Deutschland prüfen |
 | R1 100 Ω 1 W 2512 | 1 | Voelkner | Weltron CR-12JL4--100R | ca. 0,10 €; Artikelseite nicht gefunden, nur Erwähnung |
 | D1 Schottky SOD-123 | 1 | Reichelt | [1N5819HW-7-F](https://www.reichelt.com/de/en/shop/product/schottky_40v_1a_sod123_450mw-382908) | statt B5819W, 40 V / 1 A |
 | D2 Z-Diode 13 V | 1 | Reichelt | SMD ZF 13 | MiniMELF statt SOD-123, liegt noch ca. 0,5 mm je Seite auf den Pads |
 | L1 Drossel 22 µH | 1 | Reichelt | [Bourns SRN4018-220M](https://www.reichelt.com/de/en/shop/product/inductor_smd_4018_ferrite_22_h-245607) | 0,9 A, 348 mΩ, 1,8 mm hoch; Anschlussmaße prüfen |
+| **R3 10 kΩ 0805 (Pflicht)** | 1 | Reichelt | Bezeichnung nicht geprüft | Handlötung; bei nur 1 Kondensator bedrahtet, 1/8 W |
 | Q1 BC817-40, R2 10 kΩ 0603, C1 100 nF 0603 | je 1 | Reichelt | Bezeichnung nicht geprüft | Standardteile |
 
 - **RS** richtet sich laut AGB an Gewerbekunden, hat aber auch AGB für Verbraucher. Ob Privatbestellungen angenommen werden, vorher klären.
-- **Kosten:** 44 Kondensatoren für 11 Puffer ca. 75 €, 12 für 3 Puffer ca. 21 € (1,44 € netto + 19 %), jeweils plus Versand.
-- **Nicht als Ersatz nehmen:** normale Tantal-Kondensatoren wie KEMET T495D107M016 (Reichelt). Der Puffer lädt bis 13 V, das ist für 16-V-Typen
+- **Kosten:** 44 Kondensatoren für 11 Puffer kosten bei LCSC ca. 48 $. Ein geprüfter Preis aus Deutschland liegt für den 20-V-Typ nicht vor.
+- **Nicht als Ersatz nehmen:** normale Tantal-Kondensatoren wie KEMET T495D107M016 (Reichelt). Der Puffer lädt bis ca. 13,5 V, das ist für 16-V-Typen
   mit Mangandioxid zu knapp; sie können bei einem Defekt brennen. Außerdem sind andere Bauhöhen möglich.

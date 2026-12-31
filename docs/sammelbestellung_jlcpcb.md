@@ -1,17 +1,18 @@
 # Sammelbestellung JLCPCB
 
-Stand 2026-12-23. **Noch nicht bestellt.** Preise ohne Gewähr, verbindlich ist der Warenkorb.
+Stand 2026-12-31. **Alle vier Platinen sind bestellt, KW 52/2026** (Rev M, Wagendecoder mit SMT-Bestückung, Lokpuffer, Adapterplatine Flash-Halterung).
+Die Teile zum Selbstlöten (LCSC, Reichelt) sind davon nicht erfasst. Preise ohne Gewähr, verbindlich ist der Warenkorb.
 
 Nicht dabei: Licht- und Soundknoten Rev 2 (erst nach dem Test von Rev 1), Trägerplatine Rev A.
 
 ## Was bestellt wird
 
-| # | Platine | Upload-Datei | Größe | Dicke | Menge | Bestückung |
-|---|---|---|---|---|---|---|
-| 1 | Trägerplatine Rev M | [`traeger_module_gerber.zip`](../teststand/hardware/traeger_module/fertigung/traeger_module_gerber.zip) | 100,1 × 72,1 mm | 1,6 mm | 5 | nein |
-| 2 | Wagendecoder Rev 1, Panel 6 × 1 | [`wagendecoder_panel_gerber.zip`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_gerber.zip) | 50,1 × 72,1 mm | **0,8 mm** | 5 Panels | **2 Panels = 12 Decoder** |
-| 3 | Lokpuffer Rev A, Panel 6 × 1 | [`lokpuffer_panel_gerber.zip`](../lokpuffer/hardware/fertigung/lokpuffer_panel_gerber.zip) | 48,6 × 63,1 mm | **0,8 mm** | 5 Panels = 30 Stück | nein |
-| 4 | Adapterplatine Flash-Halterung | [`flash_adapter_gerber.zip`](../flash-halterung/hardware/fertigung/flash_adapter_gerber.zip) | 55,1 × 34,9 mm | 1,6 mm | 5 | nein |
+| # | Platine | Upload-Datei | Größe | Dicke | Menge | Bestückung | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Trägerplatine Rev M | [`traeger_module_gerber.zip`](../teststand/hardware/traeger_module/fertigung/traeger_module_gerber.zip) | 100,1 × 72,1 mm | 1,6 mm | 5 | nein | bestellt, KW 52/2026 |
+| 2 | Wagendecoder Rev 1, Panel 6 × 1 | [`wagendecoder_panel_gerber.zip`](../wagendecoder/hardware/rev1/fertigung/wagendecoder_panel_gerber.zip) | 50,1 × 72,1 mm | **0,8 mm** | 5 Panels | **2 Panels = 12 Decoder** (SMT) | bestellt, KW 52/2026 |
+| 3 | Lokpuffer Rev A, Panel 6 × 1 | [`lokpuffer_panel_gerber.zip`](../lokpuffer/hardware/fertigung/lokpuffer_panel_gerber.zip) | 48,6 × 63,1 mm | **0,8 mm** | 5 Panels = 30 Stück | nein | bestellt, KW 52/2026 |
+| 4 | Adapterplatine Flash-Halterung | [`flash_adapter_gerber.zip`](../flash-halterung/hardware/fertigung/flash_adapter_gerber.zip) | 55,1 × 34,9 mm | 1,6 mm | 5 | nein | bestellt, KW 52/2026 |
 
 Gemeinsame Optionen: FR-4, 2 Lagen, Grün, Druck weiß, **HASL (with lead free)**, 1 oz, Vias Tented, „Mark on PCB: Remove Mark“.
 
@@ -67,10 +68,10 @@ Mit „geschätzt“ markierte Werte habe ich nicht abfragen können.
 | Röntgenprüfung QFN: 12 × 0,82 (die Preisseite nennt sie für QFN; ob sie bei Economic anfällt, zeigt der Warenkorb) | 0–9,84 |
 | Teile Wagendecoder | 23,14 |
 | **JLCPCB Ware** | **ca. 55–75** |
-| LCSC-Teile zum Selbstlöten (siehe unten) | 31,04 |
+| LCSC-Teile zum Selbstlöten (siehe unten) | 54,21 |
 | Versand (geschätzt, je nach Versandart) | 10–30 |
-| 19 % Einfuhrumsatzsteuer auf Ware + Versand | 19–26 |
-| **Summe vor Zoll** | **ca. 115–162 $** |
+| 19 % Einfuhrumsatzsteuer auf Ware + Versand | 23–30 |
+| **Summe vor Zoll** | **ca. 142–189 $** |
 
 ### Zoll seit 1. Juli 2026
 
@@ -86,13 +87,16 @@ Die Zahl der Positionen legt JLCPCB bzw. LCSC fest. Meine Schätzung:
 | Platinen (roh und bestückt) | ca. 2 | ca. 10 € |
 | LCSC-Teile (Kondensatoren, Dioden, Transistoren, Drosseln, Widerstände, Stecker …) | ca. 5–6 | ca. 25–30 € |
 
-**Damit insgesamt grob 135–185 €** (mit 1 € ≈ 1,15 $ gerechnet, Kurs nicht geprüft).
+**Damit insgesamt grob 160–205 €** (mit 1 € ≈ 1,15 $ gerechnet, Kurs nicht geprüft).
 
 - **Versandart:** Möglichst eine wählen, bei der JLCPCB alle Abgaben beim Bezahlen einzieht (**DDP**). Sonst kassiert der Zusteller bei der Übergabe
   und berechnet eine Auslagepauschale, bei DHL, UPS und FedEx mindestens ca. 15 €.
 - **LCSC-Teile:** Trotz Aufschlag günstiger als der Kauf in der EU, siehe Vergleich.
 
 ## Vergleich: LCSC oder EU-Händler
+
+> Der Vergleich gilt für den früheren Kondensator 16TQC100MYF. Seit 2026-12-31 ist der 20TQC100MD2 (C427756) vorgesehen: 44 Stück 47,89 $ statt 25,04 $,
+> Spalte A steigt damit um ca. 25 €. Für den neuen Typ wurde der Vergleich nicht wiederholt.
 
 Für die damals 12 Positionen aus dem LCSC-Warenkorb (noch mit JST-XH-Teilen, seit 2026-12-26 Mini-SPOX von Reichelt), abgefragt am 2026-12-23, Beträge inkl. 19 % Umsatzsteuer:
 
@@ -115,13 +119,13 @@ Das gilt auch bei ungünstigem Kurs (1 $ = 1 €: A ca. 75 €). Kommt LCSC als 
 
 ## Einkaufsliste zum Selbstlöten
 
-### LCSC – ca. 31 $
+### LCSC – ca. 54 $
 
 Upload im LCSC-BOM-Tool: [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellung_lcsc_warenkorb.csv).
 
 | LCSC | Teil | Menge | $ | Wofür |
 |---|---|---|---|---|
-| C109085 | POSCAP 100 µF/16 V, 16TQC100MYF | 44 | 25,04 | 11 Lokpuffer |
+| C427756 | POSCAP 100 µF/20 V, 20TQC100MD2 | 44 | 47,89 | 11 Lokpuffer |
 | C167883 | Drossel 22 µH, FNR4030S220MT | 20 | 1,58 | Lokpuffer |
 | C173428 | BZT52C13 | 50 | 0,79 | Lokpuffer |
 | C52801 | BC817-40 | 50 | 0,69 | Lokpuffer |
@@ -129,6 +133,7 @@ Upload im LCSC-BOM-Tool: [`sammelbestellung_lcsc_warenkorb.csv`](sammelbestellun
 | C8598 | B5819W | 20 | 0,48 | Lokpuffer |
 | C14663 | 100 nF 0603 | 100 | 0,45 | Lokpuffer |
 | C25804 | 10 k 0603 | 100 | 0,17 | Lokpuffer |
+| C17414 | 10 k 0805 | 100 | 0,32 | Lokpuffer R3 (Pflicht, Handlötung) |
 | C84007 | DC-Buchse DC-005C-20A | 5 | 1,16 | Rev M (J1), Bedarf 1 |
 
 Der Preis der DC-Buchse stammt aus der JLCPCB-Teile-API, Preis und Mindestmenge bei LCSC können abweichen.
@@ -155,6 +160,8 @@ Mehrere Preise sind Schätzwerte (in `aufbau.md` mit „prüfen“ markiert). Ve
 | Crimpzange für offene Crimphülsen, AWG 28–20 | 1 | für Mini-SPOX und JST PH |
 
 ## Bestellen, Schritt für Schritt
+
+> Schritte 1–6 (Platinen) sind erledigt: bestellt, KW 52/2026. Sie bleiben als Vorlage für Nachbestellungen stehen.
 
 1. Alle vier Platinen sind bestellfertig (Pogo-Rohr gemessen, Bohrung der Adapterplatine 1,20 mm).
 2. jlcpcb.com → „Order now“ → Rev M hochladen, Optionen setzen, in den Warenkorb.
