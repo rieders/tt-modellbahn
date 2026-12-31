@@ -114,6 +114,18 @@ Danach `python fertigung.py` (Gerber, Bohrdaten, Stückliste, Schaltplan-PDF) un
 
 **Hinweis:** Das Layout ist autogeroutet. Unter dem T-Display und dem LM2596-Modul verlaufen Signalleitungen auf beiden Lagen. Die GND-Fläche ist dort in Inseln geteilt, alle sind über Vias oder THT-Pads angebunden. Bei einer Rev M2 lohnt Handrouting der Logikleitungen.
 
+## TODO nächste Platinen-Revision
+
+Die bestellte Rev M (KW 52/2026) hat Pad 3 von J1 (Schaltkontakt der DC-005C, unbeschaltet) auf der falschen Seite.
+Abhilfe beim Aufbau: Pin 3 abknipsen, siehe [`docs/aufbau.md`](docs/aufbau.md). `fertigung/` und die Bilder in `docs/` zeigen den bestellten Stand.
+
+- [x] Footprint `DC-005C` und `tools/footprints.py`: Pad 3 auf (−4,7 | 11). Abgeglichen mit EasyEDA C84007 und Datenblatt;
+      Langlöcher bleiben 1,6 × 0,9 mm (Datenblatt 1,5 × 0,8 mm, EasyEDA 2,3 × 0,8 mm).
+- [x] Platine: Footprint J1 aktualisiert, GND-Bahn auf B.Cu zwischen Pad 3 und Pad 1 verlegt (lief sonst durch das neue Pad 3).
+      DRC 0 Fehler, 0 offen, dieselben 5 Druckwarnungen. Die Platine weicht damit vom bestellten Stand ab (Platine vor der Änderung: Commit `bf9a2b2`).
+- [ ] Gerber, Layout-/Bestückungsbilder und `traeger_module_mass.scad` (Kasten J1) neu erzeugen.
+- [ ] Hinweis „Pin 3 abknipsen“ in `docs/aufbau.md` für die neue Revision entfernen.
+
 ## Offen
 
 - **Bestellfreigabe:** Die Voraussetzung ist erfüllt (Stand 2026-12-22). Der Scanner liest am Steckbrett zuverlässig aus,

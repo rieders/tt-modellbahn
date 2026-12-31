@@ -10,7 +10,8 @@ Quellen:
 - Adafruit INA219 #904: Fab-Print / Eagle-Datei (1,0" x 0,8", Löcher 0,1" vom Rand, Leiste 0,1" vom Rand)
 - LM2596-Modul: Lochbild 39,75 x 17,5 mm (Mittel aus D-SUN 39,50 x 17,15, GrabCAD 40,0 x 17,8, Messung 39,96 x 17,60)
 - PFRA 160: Datenblatt FREI/ESKA (RM 5,1 mm, Körper max. 7,4 x 3,1 mm)
-- DC-005C-20A: Datenblatt, Lötbild (Lötseite) gespiegelt auf Draufsicht.
+- DC-005C-20A: Datenblatt und EasyEDA-Footprint C84007. Das Lötbild ist mit „Copper-side view“ beschriftet, zeigt aber
+  die Bestückungsseite (Front- und Seitenansicht, EasyEDA): NICHT spiegeln, Pad 3 liegt links.
 """
 import os
 
@@ -40,6 +41,11 @@ class Fp:
     def rect(self, layer, x1, y1, x2, y2, w=0.1):
         self.items.append(f'(fp_rect (start {x1:.3f} {y1:.3f}) (end {x2:.3f} {y2:.3f}) '
                           f'(stroke (width {w}) (type solid)) (fill none) (layer "{layer}") {self._id()})')
+
+    def poly(self, layer, punkte, w=0.1):
+        pts = ' '.join(f'(xy {x:.3f} {y:.3f})' for x, y in punkte)
+        self.items.append(f'(fp_poly (pts {pts}) (stroke (width {w}) (type solid)) (fill none) '
+                          f'(layer "{layer}") {self._id()})')
 
     def circle(self, layer, x, y, r, w=0.1):
         self.items.append(f'(fp_circle (center {x:.3f} {y:.3f}) (end {x + r:.3f} {y:.3f}) '
@@ -144,18 +150,20 @@ def tdisplay():
 # ------------------------------------------------------------------ DC-005C
 def dc005c():
     """Ursprung = Mitte der Steckeröffnung an der Vorderkante. Buchse zeigt nach −y (Platinenrand).
-    Pin 1 = Mittelstift (+), Pin 2 = Hülse, Pin 3 = Schaltkontakt."""
+    Pin 1 = Mittelstift (+), Pin 2 = Hülse, Pin 3 = Schaltkontakt
+    (Draufsicht, Öffnung oben: links der Achse)."""
     f = Fp('DC-005C', 'Hohlbuchse DC-005C-20A 5,5/2,1 mm, liegend THT; Lötbild nach Datenblatt',
            'DC jack barrel 5.5 2.1 DC-005', 'through_hole')
     f.tht('1', 0, 13.55, (2.6, 1.9), (1.6, 0.9), 'rect')
     f.tht('2', 0, 6.90, (2.6, 1.9), (1.6, 0.9), 'oval')
-    f.tht('3', 4.70, 11.00, (1.9, 2.6), (0.9, 1.6), 'oval')
+    f.tht('3', -4.70, 11.00, (1.9, 2.6), (0.9, 1.6), 'oval')
     f.rect('F.Fab', -4.5, 0, 4.5, 14.2)
     f.line('F.SilkS', -4.62, -0.12, 4.62, -0.12)
-    f.line('F.SilkS', -4.62, -0.12, -4.62, 14.32)
+    f.line('F.SilkS', -4.62, -0.12, -4.62, 9.3)
     f.line('F.SilkS', -4.62, 14.32, 4.62, 14.32)
-    f.line('F.SilkS', 4.62, -0.12, 4.62, 9.3)
-    f.rect('F.CrtYd', -5.0, -0.5, 6.15, 14.7, 0.05)
+    f.line('F.SilkS', 4.62, -0.12, 4.62, 14.32)
+    # Nur im Bereich von Pad 3 bis −6,15, sonst Überlappung mit dem Schraubenloch H1
+    f.poly('F.CrtYd', [(-5.0, -0.5), (5.0, -0.5), (5.0, 14.7), (-6.15, 14.7), (-6.15, 9.2), (-5.0, 9.2)], 0.05)
     f.text('F.Fab', 0, 2.0, 'Stecker', 0.8)
     return f, (0, -1.6), (0, 16)
 

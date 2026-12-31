@@ -55,7 +55,7 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -4.62 -0.12)
-		(end -4.62 14.32)
+		(end -4.62 9.3)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -85,7 +85,7 @@
 	)
 	(fp_line
 		(start 4.62 -0.12)
-		(end 4.62 9.3)
+		(end 4.62 14.32)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -93,9 +93,10 @@
 		(layer "F.SilkS")
 		(uuid "f54d1f8c-e95c-5346-8f44-9ae2a141e093")
 	)
-	(fp_rect
-		(start -5 -0.5)
-		(end 6.15 14.7)
+	(fp_poly
+		(pts
+			(xy -5 -0.5) (xy 5 -0.5) (xy 5 14.7) (xy -6.15 14.7) (xy -6.15 9.2) (xy -5 9.2)
+		)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -154,7 +155,7 @@
 		(uuid "4f8108f8-9487-5995-a4a2-e700d3617dc2")
 	)
 	(pad "3" thru_hole oval
-		(at 4.7 11)
+		(at -4.7 11)
 		(size 1.9 2.6)
 		(drill oval 0.9 1.6)
 		(layers "*.Cu" "*.Mask")

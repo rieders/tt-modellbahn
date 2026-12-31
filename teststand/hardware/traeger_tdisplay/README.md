@@ -3,6 +3,10 @@
 **Status:** Konzept freigegeben (2026-12-06). Schaltplan Rev A fertig (ERC ohne Befund). Layout Rev A geroutet und nachgebessert (2026-12-07): DRC 0 Fehler, 0 offene Verbindungen, bestellfertig (siehe [Layout](#layout-rev-a) und [Bestellung](docs/bestellung_jlcpcb.md)).
 Pinbelegung und Board-Maße: [`../../docs/prototyp_tdisplay_s3.md`](../../docs/prototyp_tdisplay_s3.md)
 
+> **Achtung, Gerber veraltet (2026-12-31):** Pad 3 der DC-Buchse J1 (DC-005C, unbeschaltet) lag gespiegelt auf der falschen Seite.
+> Footprint und Platine sind korrigiert, die Dateien in `fertigung/` und die Layoutbilder in `docs/` noch **nicht**.
+> Vor einer Bestellung `python -I fertigung.py` und `python -I tools/layout_bilder.py` ausführen.
+
 ## Blockschaltbild
 
 ```

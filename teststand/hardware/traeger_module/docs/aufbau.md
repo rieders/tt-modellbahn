@@ -43,7 +43,7 @@ Erzeugt aus dem Schaltplan: `fertigung/traeger_module_tht_selbst.csv`. Reichelt-
 
 | Bezeichner | Teil | LCSC | Bemerkung |
 |---|---|---|---|
-| J1 | DC-Buchse 5,5/2,1 Print, DC-005C-20A | C84007 | wie Rev A |
+| J1 | DC-Buchse 5,5/2,1 Print, DC-005C-20A | C84007 | wie Rev A; vor dem Einbau Pin 3 abknipsen (siehe Lötschritt 4) |
 
 ### Schon vorhanden
 
@@ -57,6 +57,8 @@ Von flach nach hoch, damit die Platine beim Löten auf dem Tisch aufliegt:
 2. Lötösen TP1–TP11 (von oben einstecken, unten verlöten).
 3. LEDs D2 und D4 (siehe unten), Kerkos C2, C4, C5, C6 (C6 unter dem T-Display: Körper höchstens 5 mm über der Platine, notfalls schräg legen), PTC F1, LED D2 (kurzes Bein = Kathode ans eckige Pad, Höhe nach Gehäuse).
 4. Stiftleisten J3 (1×4) und J4 (1×5), JST J5, Mini-SPOX J6, DC-Buchse J1 (bündig an der Hinterkante).
+   **J1: seitliche Lötfahne (Pin 3) der DC-005C vor dem Einbau bündig abknipsen, Pad 3 bleibt leer; Pin 3 ist unbeschaltet.**
+   Grund: Auf der bestellten Rev M liegt Pad 3 spiegelverkehrt auf der falschen Seite.
    J6 hat in den 0,95-mm-Löchern etwas Spiel: erst einen Pin anlöten, bündig und parallel zur Kante ausrichten, dann den Rest.
 5. Buchsenleisten: 2 × 1×12 (T-Display), 2 × 1×7 (Pololu), 1 × 1×6 (INA219).
    Tipp: Modul einstecken, dann die Leisten löten. Sie stehen dann gerade und im richtigen Abstand.
